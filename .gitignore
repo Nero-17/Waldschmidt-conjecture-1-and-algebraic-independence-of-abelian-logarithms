@@ -1,0 +1,8 @@
+.lake/
+*.olean
+*.ilean
+*.c
+*.setup.json
+NUL
+q484-current-20261219.tgz
+_extract/
