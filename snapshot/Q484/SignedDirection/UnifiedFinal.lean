@@ -1,0 +1,136 @@
+import Q484.SignedDirection.UnifiedActual
+import Q484.SignedOrders.RowActual
+namespace Q484.Signed
+open Q484.Height Q484.Geometry WeierstrassCurve.Affine
+open scoped TensorProduct CategoryTheory.MonObj Classical
+local notation "Ω" => AlgebraicClosure ℚ
+local notation "G" => (Ω ≃ₐ[ℚ] Ω)
+
+local instance : Fact (0 < (1 : ℚ)) := ⟨one_pos⟩
+set_option maxRecDepth 8192
+set_option maxHeartbeats 45000000 in
+theorem signed_row_direction_at {p : ℕ} [Fact p.Prime] (hp : 2 < p) (a : ℤ) (ha : (p : ℤ) ∣ a)
+    [DecidableEq Ω] (Wq : WeierstrassCurve.Affine ℚ) [Module.Finite ℤ Wq.Point]
+    [TopologicalSpace (Point (Wq.baseChange Ω))] [DiscreteTopology (Point (Wq.baseChange Ω))]
+    (variety : AbelianVariety ℚ) (t : geometricPointComparison variety Wq)
+    (milne : variety.MilneFiniteFlat) (embAt : Ω →ₐ[ℚ] rationalLocalClosure (some ⟨p,Fact.out⟩))
+    (tp : variety.pointsOver (AlgebraicClosure ℚ_[p]) ≃+ Point (Wq.baseChange (AlgebraicClosure ℚ_[p]))) :
+    let pl := localDataAt (some ⟨p,Fact.out⟩) embAt
+    let E := Point (Wq.baseChange Ω)
+    let M := ↥(galoisPrimary p E)
+    letI := weierstrassAction Wq Ω
+    letI := galoisPrimaryAction p E G
+    letI := galoisPointContinuous Wq Ω
+    letI := galoisPrimary_continuous p (Point (Wq.baseChange Ω)) G
+    ∀
+    {V J W Δ : Type*}
+    
+     [AddCommGroup J] [Module (PowerSeries ℤ_[p]) J] [AddCommGroup V] [Module ℤ_[p] V],
+    let layers := cyclotomicLayer p
+    let N := ⨅ i, layers i
+    letI : N.Normal := cyclotomicInfinity_normal p
+    let hd : Antitone layers := cyclotomicLayer_antitone p
+    let hclosed : ∀ i, IsClosed (layers i : Set G) := cyclotomicLayer_closed p
+    let hN : N = ⨅ i, layers i := rfl
+    let vₚ : RationalPlace := some ⟨p,Fact.out⟩
+    letI := kummerLocalAction Wq (rationalLocalAction vₚ)
+    (∀ (i : ℕ) (y : kummerLocalPoints Wq (rationalLocalClosure vₚ)),
+      (∀ g : rationalLocalGroup vₚ, (∀ z : rationalLocalClosure vₚ, z^(p^(i+1)) = 1 → g z = z) → g • y = y) → p • y = 0 → y = 0) →
+    let L := Point (Wq.baseChange ℚ_[p])
+    let placePoint : L →+ kummerLocalPoints Wq (rationalLocalClosure vₚ) := kummerPadicPoint p Wq
+    letI : ∀ v, DistribMulAction (rationalLocalGroup v) (kummerLocalPoints Wq (rationalLocalClosure v)) :=
+      fun v => kummerLocalAction Wq (rationalLocalAction v)
+    let placeInc := fun v => kummerLocalInc Wq (pl.emb v)
+    let S := kummerSelmerGroup pl.res placeInc (galoisPrimary p E).subtype
+    let A := kummerShaGroup pl.res placeInc p
+    ∀
+    (col : Fin 2 → J →ₗ[PowerSeries ℤ_[p]] PowerSeries ℤ_[p])
+    [AddCommGroup W] [Module ℤ_[p] W] [Group Δ] [Fintype Δ]
+    (act : Δ →* (W ≃ₗ[ℤ_[p]] W)) (res : V →ₗ[ℤ_[p]] W) (hinj : Function.Injective res)
+    (fixed : ∀ g : Δ, ∀ x : V, act g (res x) = res x)
+    (c₀ : W) (gen : V) (order : Fintype.card Δ = p - 1)
+    (generate : Submodule.span ℤ_[p] (insert (res gen) (Set.range (fun g => act g c₀))) = ⊤)
+    (trace_c : ∑ g : Δ, act g c₀ = ((a : ℤ_[p]) - 2) • res gen)
+    (pair : J → W →ₗ[ℤ_[p]] ℤ_[p])
+    (specialize : ∀ i j, PowerSeries.constantCoeff (col i j) =
+      if i = 0 then -(a : ℤ_[p]) * (∑ g : Δ, pair j (act g c₀)) +
+        ∑ g : Δ, pair j (act g (res gen)) else -(∑ g : Δ, pair j (act g c₀)))
+    {D : Type*} [AddCommGroup D] [Fintype D]
+    (inc : V →+ L) (red : L →+ D) (reductionExact : Function.Exact inc red)
+    (hcard : (Fintype.card D : ℤ) = (p : ℤ) + 1 - a)
+    (integral : J → L →+ ℤ_[p])
+    (onFormal : ∀ j v, integral j (inc v) = pair j (res v)),
+    let away := cyclotomicAway N (selmerAwayGroup N vₚ pl.res (fun v => (placeInc v).comp (galoisPrimary p E).subtype))
+    let Vp := kummerLocalPoints Wq (rationalLocalClosure vₚ)
+    letI : TopologicalSpace Vp := ⊥
+    letI : DiscreteTopology Vp := ⟨rfl⟩
+    letI := localPointContinuous Wq vₚ
+    let tower := fun n => (layers n).comap (pl.res vₚ)
+    let ht : Antitone tower := fun _ _ h _ hg => hd h hg
+    let hres : ∀ g : kummerInfinityGroup tower, pl.res vₚ g.val ∈ N := fun g => by
+      rw [hN, Subgroup.mem_iInf]
+      exact fun n => (iInf_le tower n : (⨅ j, tower j) ≤ tower n) g.property
+    let fix : ∀ (x : L) (g : rationalLocalGroup vₚ), g • placePoint x = placePoint x :=
+      fun x => (kummerPadicPoint_range p Wq _).mp ⟨x,rfl⟩
+    let div : ∀ n : ℕ, ∀ x : L, ∃ y : Vp, p^n • y = placePoint x :=
+      fun n x => kummerPadicDivision p Wq variety tp milne n (placePoint x)
+    let U := kummerLayer p tower Vp
+    let up := kummerLayerUp p tower Vp ht
+    let locInf := kummerTowerRestriction p tower Vp ht N (pl.res vₚ) (placeInc vₚ) hres
+    let resK := kummerLayerRes p tower placePoint fix div
+    let V₀ := kummerLayer p (fun _ => (⊤ : Subgroup (rationalLocalGroup vₚ))) Vp
+    ∀
+    (down : ∀ n, U (n+1) →+ U n) (proj : ∀ n, J →+ U n)
+    (f : ∀ n, U n →+ U n →+ ZMod (p ^ n))
+    (adj : ∀ n t u, f (n+1) t (up n (n+1) (Nat.le_succ n) u) =
+      ↑(p * (f n (down n t) u).val))
+    (compat : ∀ n j, down n (proj (n+1) j) = proj n j)
+
+    (cor : ∀ n, U n →+ V₀ n) (base : ∀ n, J →+ V₀ n)
+    (basePair : ∀ n, V₀ n →+ kummerLayer p (fun _ => (⊤ : Subgroup (rationalLocalGroup vₚ))) Vp n →+ ZMod (p ^ n))
+    (adjBase : ∀ n v u, f n v (kummerLayerBaseRestriction p tower Vp n u) =
+      basePair n (cor n v) u)
+    (compatBase : ∀ n j, cor n (proj n j) = base n j)
+    (kummerBase : ∀ n j x, basePair n (base n j)
+      (kummerLayerRes p (fun _ => (⊤ : Subgroup (rationalLocalGroup vₚ))) placePoint fix div n x) =
+      PadicInt.toZModPow n (integral j x)),
+    let tate := (selmerSignedPairing p up down proj f adj compat).choose
+    let closedTower : ∀ j, IsClosed (tower j : Set (rationalLocalGroup vₚ)) :=
+      fun j => (hclosed j).preimage (pl.continuous_res vₚ)
+    let hloc := kummerTowerRestriction_add_zero p tower Vp ht closedTower N (pl.res vₚ)
+      (placeInc vₚ) hres (pl.continuous_res vₚ)
+      (kummerLocalEquivariant Wq (pl.res vₚ) (rationalLocalAction vₚ) (pl.emb vₚ) (pl.comm vₚ))
+    let B := fun j : Fin 2 => selmerSignedGroup away locInf tate (col j) hloc.1
+    letI : ∀ n, (tower n).Normal := fun n => by
+      change ((cyclotomicLayer p n).comap (pl.res vₚ)).Normal
+      infer_instance
+    ∀ (gammaLocal : rationalLocalGroup vₚ) (u : (PowerSeries ℤ_[p])ˣ)
+    (invariant : ∀ n v w, f n (cyclotomicLayerConj p tower Vp gammaLocal n v)
+      (cyclotomicLayerConj p tower Vp gammaLocal n w) = f n v w)
+    (equiv : ∀ n j, proj n (u.val • j) = (cyclotomicLayerConj p tower Vp gammaLocal n).symm (proj n j)),
+    let finiteCov := cyclotomic_tate_natural p tower Vp proj f gammaLocal u.val invariant equiv
+    let towerGenerator := pl.res vₚ gammaLocal
+    let cov := cyclotomic_covariance p tower Vp ht closedTower N (pl.res vₚ) (placeInc vₚ)
+      hres (pl.continuous_res vₚ)
+      (kummerLocalEquivariant Wq (pl.res vₚ) (rationalLocalAction vₚ) (pl.emb vₚ) (pl.comm vₚ))
+      down proj f adj compat gammaLocal u.val finiteCov
+    let σ := fun i : Fin 2 => cyclotomicStableEquiv (cyclotomicConj N M towerGenerator) (B i)
+      (cyclotomic_signed_stable N _ locInf tate (col i) hloc.1 towerGenerator u cov)
+    ∀
+    [Module ℤ_[p] (KummerChar A)]
+    [Module ℤ_[p] (KummerChar (Wq.Point ⊗[ℤ] ↥(kummerPrimary p)))]
+    [Module ℤ_[p] (KummerChar S)]
+    [∀ i, Module ℤ_[p] (KummerChar (B i))]
+    [∀ j, Module (PowerSeries ℤ_[p]) (KummerChar (B j))]
+    [∀ i, IsScalarTower ℤ_[p] (PowerSeries ℤ_[p]) (KummerChar (B i))]
+
+
+    (ξ : Fin 2 → PowerSeries ℤ_[p]) (lenS : ∀ j, Module.IsTorsion (PowerSeries ℤ_[p]) (KummerChar (B j)) → HasElementaryCharacteristic (KummerChar (B j)) (ξ j)) (zeroOfNonTorsion : ∀ j, ¬ Module.IsTorsion (PowerSeries ℤ_[p]) (KummerChar (B j)) → ξ j = 0)
+
+    , signedRowContinuousDirection N (selmerAwayGroup N vₚ pl.res
+      (fun v => (placeInc v).comp (galoisPrimary p E).subtype)) locInf tate col hloc.1
+        towerGenerator u Wq a hp ha hloc.2 σ ξ A := by
+  exact signed_row_direction_full hp a ha Wq variety t milne (localDataAt (some ⟨p,Fact.out⟩) embAt) tp
+
+#print axioms signed_row_direction_at
+end Q484.Signed

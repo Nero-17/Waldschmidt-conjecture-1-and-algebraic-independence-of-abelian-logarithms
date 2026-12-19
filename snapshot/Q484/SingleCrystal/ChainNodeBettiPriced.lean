@@ -1,0 +1,145 @@
+import Q484.SingleCrystal.ChainNodeBettiGround
+import Q484.SingleCrystal.ChainBettiAt
+open CategoryTheory Q484.Readout
+namespace Q484.JointCrystal
+open Q484.Height.SigmaPeriods Q484.Height Q484.HeightFull Q484.Crystal Q484.Height.MarkedProjection
+open Q484.Local Q484.Division WeierstrassCurve.Affine NumberField Finset IsDedekindDomain
+open Q484.Upper Q484.AddChange Q484.Height.ComplexFactor
+open scoped Classical NumberField
+set_option maxHeartbeats 5500000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+variable {I : Type} [LinearOrder I] [Fintype I]
+    [Fintype (Col I (PairIndex I))] [DecidableEq (Col I (PairIndex I))] {d : ℕ}
+local notation "WindowLabels" => (upperMarks (I:=I))
+local notation "NoLabels" => (fun _ : Fin 2 => Empty)
+local notation "Blk" => CurveBoxBlock I
+local notation "Idx" => I ⊕ (Bool × Fin 2)
+
+
+open Q484.Height.MarkedUnit Real
+attribute [local instance] modeLabelsFintype
+
+
+open Q484.HeightGrid Q484.Geometry Q484.AddSection Q484.AddGraph Q484.Projection.ProjectiveChart
+open AlgebraicGeometry
+open scoped CategoryTheory.MonObj
+set_option synthInstance.maxSize 8192
+set_option synthInstance.maxHeartbeats 50000
+theorem chainNodeBettiPriced {K : Type} [Field K] [NumberField K] [Algebra K ℂ]
+    (L : Type) [NontriviallyNormedField L] [CharZero L]
+    [Algebra K L] [IsUltrametricDist L] [CompleteSpace L]
+    [IsAlgClosed L]
+    (M : Bool → WeierstrassCurve K) [∀ i, (M i).IsElliptic]
+    (integral : ∀ i, ‖algebraMap K L (M i).a₁‖ ≤ 1 ∧ ‖algebraMap K L (M i).a₂‖ ≤ 1 ∧
+      ‖algebraMap K L (M i).a₃‖ ≤ 1 ∧ ‖algebraMap K L (M i).a₄‖ ≤ 1 ∧ ‖algebraMap K L (M i).a₆‖ ≤ 1)
+    (g₂ g₃ : Bool → K) (eq₂ : ∀ i, g₂ i = (M i).c₄/12) (eq₃ : ∀ i, g₃ i = (M i).c₆/216)
+    (M₀ M₁ : ManyNodeVectorModel K) (Rvec : I → M₁.E.points)
+    (m : ℤ) (hm : m ≠ 0) (ind : LinearIndependent ℤ (fun i => M₁.E.project _ (Rvec i)))
+    (T₀ : ∀ i, WindowLabels i → Type) [∀ i k, AddCommGroup (T₀ i k)]
+    (pr₀ : ∀ i k, T₀ i k →+ M₁.A.points) (κ₀ : ∀ i k, (pr₀ i k).ker ≃+ Additive Kˣ)
+    (s₀ : ∀ i k, M₁.A.points → T₀ i k) (hs₀ : ∀ i k a, pr₀ i k (s₀ i k a) = a)
+    (x₀ : ∀ i k, T₀ i k)
+    {S A X Y ζ : ℂ → ℂ} (disc : SlopeDisc S A X Y ζ ⊤)
+    {D : Type} [Field D] [Algebra K D] [IsGalois K D] [DecidableEq D]
+    [Algebra D ℂ] [IsScalarTower K D ℂ]
+    (betti : CurveBetti (markedShort (g₂ true) (g₃ true)) D)
+    (aff : ∀ z, S z ≠ 0 → ∃ he, betti.exp z = Point.some (X z) (Y z/2) he)
+    {Λ quasi : ℤ × ℤ →+ ℂ} (h : SigmaPeriods S Λ quasi)
+    (exactness : ∀ z, betti.exp z = 0 ↔ ∃ a, Λ a = z)
+    (zeros : ∀ z, S z = 0 ↔ betti.exp z = 0)
+    (ode : ∀ v, S v ≠ 0 → deriv Y v = 6 * X v ^ 2 - algebraMap K ℂ (g₂ true) / 2)
+    (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] L] (hpn : ‖(p : L)‖ = (p : ℝ)⁻¹)
+    (family₀ : ∀ σ : K →ₐ[ℚ] ℂ, letI := σ.toRingHom.toAlgebra; MarkedArchClassical M₀.E M₀.e M₀.s M₀.c (g₂ false))
+    (family₁ : ∀ σ : K →ₐ[ℚ] ℂ, letI := σ.toRingHom.toAlgebra; MarkedArchClassical M₁.E M₁.e M₁.s M₁.c (g₂ true))
+    (b₁ : M₁.A.pointsOver D ≃+ Point ((markedShort (g₂ true) (g₃ true)).baseChange D))
+    (hb₁ : letI := weierstrassAction (markedShort (g₂ true) (g₃ true)) D
+           ∀ (g : D ≃ₐ[K] D) y, b₁ (g • y) = g • b₁ y) :
+    let qm := fun (i : I) (j : upperMarks i) => m • M₁.E.project _ (Rvec j.val)
+    ∃ Csample : ℝ, 0 ≤ Csample ∧
+    ∀ {F Z : Type} [Field F] [NumberField F] [Algebra K F] [FiniteDimensional K F] [Algebra F ℂ] [IsScalarTower K F ℂ] [AddCommGroup Z] [Algebra F D] [IsScalarTower K F D] [IsGalois F D] [IsScalarTower F D ℂ],
+    let A₀ := M₀.A.pointsOver F
+    let A₁ := M₁.A.pointsOver F
+    ∀ [DistribMulAction (F ≃ₐ[K] F) Z] [DistribMulAction (F ≃ₐ[K] F) A₀]
+    [DistribMulAction (F ≃ₐ[K] F) A₁]
+    {N : ℕ} [NeZero N] (x : ℝ)
+    (idx : Fin d ≃ Col I (PairIndex I))
+    (cop : ¬p ∣ N)
+    (place : Ideal (𝓞 K)) [place.IsMaximal] [place.LiesOver (Ideal.span {(p : ℤ)})]
+    (heq : place = markedPlace (algebraMap K L))
+    (P₀ : Z) (basis : killedBy N Z ≃+ TorsionCoords I N)
+    (β₀ : killedBy N A₀ ≃+ ZMod N × ZMod N) (β₁ : killedBy N A₁ ≃+ ZMod N × ZMod N)
+    (base : I → Z →+ A₁)
+    [∀ i, ((markedShort (g₂ i) (g₃ i)).baseChange F).IsElliptic]
+    (φ₀ : A₀ →+ Point ((markedShort (g₂ false) (g₃ false)).baseChange F))
+    (φ₁ : A₁ →+ Point ((markedShort (g₂ true) (g₃ true)).baseChange F))
+    (mark : ∀ i, WindowLabels i → A₁)
+    (pv : Z →+ (I → M₁.E.ambientPoints F))
+    (hRvec : ∀ i, pv P₀ i = restrictPoints M₁.E.total (fieldPointArrow K F) (Rvec i))
+    (hbase : ∀ z i, base i z = M₁.E.project _ (pv z i))
+    (compat₀ : ∀ z x y h, φ₀ z = .some x y h →
+      ∃ hy : z.toMul.left (⊥ : PrimeSpectrum F) ∈ M₀.e ⁻¹ᵁ U K 2, pivotRatios M₀.e 2 z hy = ![x,y,1])
+    (compat₁ : ∀ z x y h, φ₁ z = .some x y h →
+      ∃ hy : z.toMul.left (⊥ : PrimeSpectrum F) ∈ M₁.e ⁻¹ᵁ U K 2, pivotRatios M₁.e 2 z hy = ![x,y,1])
+    {T : ∀ i, WindowLabels i → Type} [∀ i j, AddCommGroup (T i j)]
+    (pr : ∀ i j, T i j →+ A₁) (κ : ∀ i j, (pr i j).ker ≃+ Additive Fˣ)
+    (sec : ∀ i j, A₁ → T i j) (hsec : ∀ i j a, pr i j (sec i j a) = a)
+    (lift : ∀ i j, Z →+ T i j),
+    ∀ (d₀ : CurveBetti (markedShort (g₂ false) (g₃ false)) D)
+      (b₀ : M₀.A.pointsOver D ≃+ Point ((markedShort (g₂ false) (g₃ false)).baseChange D)),
+    ChainBettiAt (Tor:=T) M₀ M₁ basis β₀ β₁ (markedShort (g₂ false) (g₃ false))
+      (markedShort (g₂ true) (g₃ true)) base d₀ betti b₀ b₁ φ₀ φ₁ pr κ lift →
+    let inc := algebraMap K F
+    let cast := bettiPointCast (bettiComplexEq (markedShort (g₂ true) (g₃ true)) F D)
+    let u := cast.toAddMonoidHom.comp betti.exp
+    let log' := fun a => Function.invFun u (complexPointEmbedding (markedShort (g₂ true) (g₃ true)) F a)
+    (∀ i k z, pr i k (lift i k z) = base i z) →
+      (∀ i k a b, algebraMap F ℂ ((κ i k ⟨sec i k a + sec i k b - sec i k (a+b), by
+        change pr i k _ = 0
+        rw [map_sub,map_add,hsec,hsec,hsec,sub_self]⟩).toMul : F) =
+        sigmaMultiply S (log' (φ₁ a)) (log' (φ₁ b)) (log' (φ₁ (mark i k)))) →
+      let e := restrictPoints M₁.A.variety (fieldPointArrow K F)
+      ∀ (tr : ∀ i k, T₀ i k →+ T i k),
+      (∀ i k, tr i k (x₀ i k) = lift i k P₀) →
+      (∀ i k a, e (pr₀ i k a) = pr i k (tr i k a)) →
+      (∀ i k u, tr i k ((κ₀ i k).symm (Additive.ofMul u)).val =
+        ((κ i k).symm (Additive.ofMul (Units.map inc.toMonoidHom u))).val) →
+      (∀ i k, tr i k (s₀ i k (pr₀ i k (x₀ i k))) = sec i k (e (pr₀ i k (x₀ i k)))) →
+    ∀     (Ω₀ Ω : Matrix (Fin 2) (Fin 2) ℂ) (βbase : I → Fin 2 → ℂ) (gammaMark : PairIndex I → ℂ)
+    (charts : Idx → EllipticChart (Labels WindowLabels)) (periods : Idx → FW.Periods)
+    (imag : K) (g : Idx → K) (Y : ∀ i, Labels WindowLabels i → K)
+    {pole : ℕ}, 1 ≤ pole →
+    (∀ i : I, Fintype.card (Option (Bool × upperMarks i)) ≤ pole) →
+    (∀ i k, mark i k = restrictPoints M₁.A.variety (fieldPointArrow K F) (qm i k)) →
+    let τ := IsScalarTower.toAlgHom ℚ F ℂ
+    ∀ (Q : Z) (hQ : N • Q = P₀) (c : killedBy N Z ≃+ TorsionCoords I N),
+    (∀ a, (c a).1 = (basis a).1) →
+    let vec := ManyNodeVectorModel.vector M₀ M₁ β₀ β₁ pv
+    let tor := fun (r : ZMod N) z (_ : Fin 2 → A₀) (b : Fin 2 → A₁) =>
+      hpMarkedTor pr κ sec hsec (fun i j => lift i j) r z (fun _ => b)
+    ChainDoubleInput P₀ Q hQ c β₀ β₁ idx Ω₀ Ω βbase gammaMark charts periods imag g Y
+      (markedShort (g₂ false) (g₃ false)) (markedShort (g₂ true) (g₃ true))
+      (fun z i => base i z) mark φ₀ φ₁ vec tor τ →
+    ∀ q : ℕ, Fintype.card Blk*pole*q ≤ N^2 →
+    Fintype.card Blk*(1+15*(∑ i, Fintype.card (WindowLabels i))+15*(∑ i, Fintype.card (WindowLabels i)))*q ≤ N^2 →
+    ∃ Wref Wmov : WeierstrassCurve.Affine K,
+    let recv := receivingPlaces F place
+    ChainNodeReal idx.symm charts Ω₀ Ω βbase gammaMark periods g Y imag P₀ Q hQ c β₀ β₁
+      Wref Wmov τ q
+      (Fintype.card Blk + 15 * ∑ i, Fintype.card (WindowLabels i)) x Csample recv := by
+  intro qm
+  obtain ⟨Csample,hs,finish⟩ := chainNodeBettiGround (I:=I) (d:=d) L M integral g₂ g₃ eq₂ eq₃ M₀ M₁ Rvec m hm ind
+    T₀ pr₀ κ₀ s₀ hs₀ x₀ disc betti aff h exactness zeros ode p hpn family₀ family₁ b₁ hb₁
+  refine ⟨Csample,hs,?_⟩
+  intro F Z _ _ _ _ _ _ _ _ _ _ _ A₀ A₁ _ _ _ N _ x idx cop place _ _ heq
+    P₀ basis β₀ β₁ base _ φ₀ φ₁ mark pv hRvec hbase compat₀ compat₁ T _ pr κ sec hsec lift
+    d₀ b₀ matchB inc cast u log' proj' mul e tr tx tp tk ts Ω₀ Ω βbase gammaMark charts periods imag g Y
+    pole hp hc hmark τ Q hQ c hc' vec tor input q hpole hq
+  obtain ⟨inj₀,inj₁,_,cast₁,_,_,_,_,proj,_⟩ := matchB
+  exact ⟨markedShort (g₂ false) (g₃ false), markedShort (g₂ true) (g₃ true),
+    finish x idx cop place heq P₀ basis β₀ β₁ base proj φ₀ φ₁ inj₀ inj₁ mark cast₁
+      pv hRvec hbase compat₀ compat₁ pr κ sec hsec lift proj' mul tr tx tp tk ts Ω₀ Ω βbase gammaMark
+      charts periods imag g Y hpole hq hp hc hmark Q hQ c hc' input⟩
+#print axioms chainNodeBettiPriced
+end Q484.JointCrystal

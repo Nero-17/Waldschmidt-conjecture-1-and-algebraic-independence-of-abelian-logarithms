@@ -1,0 +1,92 @@
+import Q484.CrystalFull.JetModelResidueDisk
+import Q484.CrystalFull.JetModelInterpolateBall
+
+namespace Q484.CrystalFull
+open MvPowerSeries Matrix Q484.Crystal
+variable {σ ι F : Type*} [Field F] [CharZero F]
+    {K R₀ : Type} [CommRing R₀] [IsDomain R₀] [CharZero R₀] [NormedField K] [CharZero K] [IsUltrametricDist K] [CompleteSpace K]
+    [Fintype σ] [Fintype ι]
+
+    {ℓ r : ℕ} [Fact ℓ.Prime] [Algebra ℤ_[ℓ] R₀] [Algebra ℤ_[ℓ] (traceTransportBall K)]
+    [IsAdicComplete (Ideal.span {(ℓ:R₀)}) R₀]
+    [IsAdicComplete (Ideal.span {(ℓ:MvPowerSeries (Fin 5) R₀)}) (MvPowerSeries (Fin 5) R₀)]
+    [IsAdicComplete (Ideal.span {(ℓ:traceTransportBall K)}) (traceTransportBall K)]
+set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 5500000 in
+theorem jetModelInterpolated (φ : F →+* K)
+    (N : ℝ)
+    {k : Type*} [Field k] [Finite k] (π : R₀ →+* k)
+    (ker : RingHom.ker π = Ideal.span {(ℓ:R₀)}) (card : Nat.card k = ℓ^r)
+    (f : R₀ →+* K) (hf : ∀ x, ‖f x‖ ≤ 1) (inj : Function.Injective f)
+    (hπ : ‖(ℓ:K)‖ = 1/(ℓ:ℝ))
+    (L : WeierstrassCurve R₀)
+    (E₀ E : WeierstrassCurve F)
+    (hΔ : ‖φ E₀.Δ‖ = 1)
+    (h₀ : ∀ k, ‖φ (jetModelCoeffs E₀ k)‖ ≤ 1)
+    (near : ∀ k, ‖φ (jetModelCoeffs E k) - φ (jetModelCoeffs E₀ k)‖ < 1)
+    (refClose : ∀ k, ‖φ (jetModelCoeffs E₀ k) - f (jetModelCoeffs L k)‖ < 1) :
+    let i := (traceTransportBall K).subtype
+    let C := jetModelCoeffs E₀
+    ∃ u : F, u ≠ 0 ∧ ∃ ρ : ℝ, ‖φ u‖ < ρ ∧ ρ < 1 ∧
+    let D := jetModelSlope E₀ E u
+    ∃ c d : Fin 5 → traceTransportBall K, (φ ∘ C = i ∘ c) ∧ (φ ∘ D = i ∘ d) ∧
+      (jetModelFive C D).map (Polynomial.evalRingHom 0) = E₀ ∧
+      (jetModelFive C D).map (Polynomial.evalRingHom u) = E ∧
+    let hq := (jetModelResidue π ker card).1
+    let hpow := (jetModelResidue π ker card).2
+    let hu := jetModelSeriesNonunit (Fin 5) (jetModelNonunit f hf hπ)
+    let hball := jetModelBallNonunit hπ
+    ∃ good : L.IsElliptic,
+    letI := good
+
+    let J := jetModelFive c d
+    let A := (jetModelFive C D).c₄ * Polynomial.C (12:F)⁻¹
+    let B := (jetModelFive C D).c₆ * Polynomial.C (216:F)⁻¹
+    let a := fun k => i (c k) - f (jetModelCoeffs L k)
+    let v := fun k => i (d k)
+    let b₂ := Polynomial.aeval (PowerSeries.X : PowerSeries (traceTransportBall K)) J.b₂
+    let a₁ := Polynomial.aeval (PowerSeries.X : PowerSeries (traceTransportBall K)) J.a₁
+    let a₃ := Polynomial.aeval (PowerSeries.X : PowerSeries (traceTransportBall K)) J.a₃
+    let rel := trace_transport_power_related (jetModelUniversal L) r hq hpow
+    let D := (rel.matrix hu).map constantCoeff
+    let q := ℓ^r
+    let M := fun i : (Fin 5) => (traceCompleteConnection (jetModelUniversal L) hu
+      ((pderiv i : Derivation R₀ (MvPowerSeries (Fin 5) R₀) (MvPowerSeries (Fin 5) R₀)).restrictScalars ℤ_[ℓ])).map
+        (MvPowerSeries.map f)
+
+    ∃ h : (A^3-27*B^2).eval 0 ≠ 0,
+    ∃ V₀ : Matrix (Fin 2) (Fin 2) K, (∀ i j, ‖V₀ i j‖ ≤ 1) ∧
+      V₀ * D.map f = (q:K) • 1 ∧
+    ∃ P W : Matrix (Fin 2) (Fin 2) (MvPowerSeries (Fin 5) K),
+    P.map constantCoeff = 1 ∧ W.map constantCoeff = 1 ∧ P * W = 1 ∧ W * P = 1 ∧
+    (∀ t, P.map (pderiv t) = M t * P) ∧
+      (∀ (t : (Fin 5) → K) (ht : ∀ i, ‖t i‖ < 1),
+      (P.map (traceTransportValue t)).det = 1 ∧
+      P.map (traceTransportValue t) * W.map (traceTransportValue t) = 1 ∧
+      W.map (traceTransportValue t) * P.map (traceTransportValue t) = 1 ∧
+      ∃ N : ℕ, ∃ l : TraceFrobRelated ℓ (r*N) ((jetModelUniversal L).map (traceIntegralEval f hf t ht))
+        ((jetModelUniversal L).map (traceIntegralConstant f hf)),
+        ((q:K)⁻¹ • V₀)^N * (l.matrix hball).map (traceTransportBall K).subtype =
+          W.map (traceTransportValue t)) ∧
+    JetModelTail.{_,_,_,_,0,0} (σ:=σ) (ι:=ι) φ A B h i ρ (ℓ:ℝ) N a v a₁ a₃ b₂ P W := by
+  intro i C
+  have small : ‖φ (ℓ:F)‖ < 1 := by
+    rw [map_natCast,hπ]
+    exact div_lt_self one_pos (jetModelPrime ℓ)
+  obtain ⟨u,hu,hu',hd⟩ := jetModelInterpolate_parameter φ E₀ E near (ℓ:F)
+    (Nat.cast_ne_zero.mpr (Fact.out : ℓ.Prime).ne_zero) small
+  obtain ⟨ρ,hr,hr'⟩ := exists_between hu'
+  obtain ⟨c,d,eqC,eqD,hc,he⟩ := jetModelInterpolate φ E₀ E u hu h₀ hd
+  refine ⟨u,hu,ρ,hr,hr',c,d,eqC,eqD,hc,he,?_⟩
+  intro hq hpow hu₀ hball
+  have hi : ∀ x, ‖i x‖ ≤ 1 := fun x => x.property
+  have close : ∀ k, ‖i (c k) - f (jetModelCoeffs L k)‖ < 1 := by
+    intro k
+    rw [← show φ (jetModelCoeffs E₀ k) = i (c k) from congrFun eqC k]
+    exact refClose k
+  letI := jetModelInterpolate_elliptic φ E₀ c d eqC hΔ
+  refine ⟨jetModelFive_good_adic i hi f hf hq hpow (jetModelPrime ℓ) hπ L c d close,?_⟩
+  exact jetModelResidueDisk (σ:=σ) (ι:=ι) (N:=N) φ i hi ((norm_nonneg _).trans_lt hr) hr'
+    π ker card f hf inj hπ L c d _ _ eqC eqD close
+
+end Q484.CrystalFull
