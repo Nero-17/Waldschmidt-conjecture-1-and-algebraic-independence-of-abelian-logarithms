@@ -37,7 +37,7 @@ open Q484.Local AlgebraicGeometry Q484.AddChange Q484.Projection.ProjectiveChart
 variable (g₂₀ g₃₀ g₂₁ g₃₁ : K)
 local notation "W₀" => (markedShort g₂₀ g₃₀)
 local notation "W₁" => (markedShort g₂₁ g₃₁)
-local instance (priority := 2000) (T : IntermediateField K L) : DecidableEq (↥T) := Classical.typeDecidableEq _
+local instance (priority := 2000) decEqChainRootActualBettiFixedQ484 (T : IntermediateField K L) : DecidableEq (↥T) := Classical.typeDecidableEq _
 theorem chainRootActualBettiFixed
     (d₀ : CurveBetti W₀ L) (d₁ : CurveBetti W₁ L)
     [IsGalois K L] [CharZero L]

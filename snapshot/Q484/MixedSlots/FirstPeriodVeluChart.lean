@@ -4,7 +4,7 @@ import Q484.MixedSlots.FirstPeriodVeluPer
 namespace Q484.MixedSlots
 open Filter Topology Q484.Crystal.NeroFirstCopy
 
-theorem firstPeriodVeluChart
+theorem firstPeriodVeluChartDeriv
     (src dst g u : ℂ × ℂ → ℂ × ℂ)
     (df : (ℂ × ℂ) →ₗ[ℂ] (ℂ × ℂ))
     (hs : HasFDerivAt src (ContinuousLinearMap.id ℂ (ℂ × ℂ)) 0)
@@ -38,8 +38,8 @@ theorem firstPeriodVeluChartPer {G H : Type} [AddCommGroup G] [AddCommGroup H]
     (lift : ∀ᶠ v in 𝓝 (0 : ℂ × ℂ), ey (u v) = f (ex v)) :
     ∀ z, ex z = 0 → ey (df z) = 0 :=
   firstPeriodVeluPer ex ey f df u hu
-    (firstPeriodVeluChart src dst g u df hs ht hg hu hdiff graph) discrete lift
+    (firstPeriodVeluChartDeriv src dst g u df hs ht hg hu hdiff graph) discrete lift
 
-#print axioms firstPeriodVeluChart
+#print axioms firstPeriodVeluChartDeriv
 #print axioms firstPeriodVeluChartPer
 end Q484.MixedSlots

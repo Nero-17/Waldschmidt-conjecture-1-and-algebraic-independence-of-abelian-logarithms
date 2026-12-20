@@ -42,7 +42,7 @@ open Q484.Local AlgebraicGeometry Q484.AddChange Q484.Projection.ProjectiveChart
 variable (g₂₀ g₃₀ g₂₁ g₃₁ : K)
 local notation "W₀" => (markedShort g₂₀ g₃₀)
 local notation "W₁" => (markedShort g₂₁ g₃₁)
-local instance (priority := 2000) : DecidableEq (↥M) := Classical.typeDecidableEq _
+local instance (priority := 2000) decEqChainRootActualFieldQ484 : DecidableEq (↥M) := Classical.typeDecidableEq _
 theorem chainRootActualField {B : Type} [AddCommGroup B] [DistribMulAction (L ≃ₐ[K] L) B]
     (qL : B) (fix : M.fixingSubgroup ≤ divStabilizer K L N qL)
     (β₀ : killedBy N (M₀.A.pointsOver F) ≃+ ZMod N × ZMod N)

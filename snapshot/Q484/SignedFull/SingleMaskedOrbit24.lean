@@ -24,7 +24,7 @@ open Q484.Signed.Direct Q484.HeightDisk
 open NumberField IsDedekindDomain Q484.HeightGrid Q484.Division Q484.MovingCompare
 open scoped NumberField
 open Q484.HeightGrid.Direct Q484.ReceivingFull Q484.PositiveSection
-local instance {d N : ℕ} : AddCommGroup (Multiplicative (Fin d → ZMod N)) := singleMaskedAdd23 d N
+local instance singleMaskedOrbit24AddCommGroup {d N : ℕ} : AddCommGroup (Multiplicative (Fin d → ZMod N)) := singleMaskedAdd23 d N
 theorem singleMaskedOrbit24 [Nonempty (MarkParam I J)]
     [Fintype (Col I J)] [DecidableEq (Col I J)]
     (row col : J → I) (r : ℕ)
