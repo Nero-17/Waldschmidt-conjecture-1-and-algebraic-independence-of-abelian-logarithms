@@ -1,0 +1,258 @@
+import Q484.Checker.Tools
+import Q484.HeightComplex.TaylorDirections
+import Q484.HeightComplex.TaylorEmbedded
+import Q484.HeightComplex.TaylorGenerators
+import Q484.HeightComplex.TaylorGrid
+import Q484.HeightComplex.TaylorJet
+import Q484.HeightComplex.TaylorMass
+import Q484.HeightComplex.TaylorResidue
+import Q484.HeightComplex.TaylorRows
+import Q484.HeightComplex.TaylorSection
+import Q484.HeightComplex.Unrounded
+import Q484.HeightComplex.VectorBaseProjection
+import Q484.HeightComplex.VectorChartData
+import Q484.HeightComplex.VectorChartLift
+import Q484.HeightComplex.VectorChartTorsion
+import Q484.HeightComplex.VectorLiftData
+import Q484.HeightComplex.VectorNatural
+import Q484.HeightComplex.VectorOrbitActual
+import Q484.HeightComplex.VectorOrbitBase
+import Q484.HeightComplex.VectorOrbitPackage
+import Q484.HeightComplex.VectorOrbitProject
+import Q484.HeightFull.AbscissaAll
+import Q484.HeightFull.AbscissaOrbit
+import Q484.HeightFull.ActionArchCommon
+import Q484.HeightFull.ActionArchExp
+import Q484.HeightFull.ActionArchFamily
+import Q484.HeightFull.ActionArchInput
+import Q484.HeightFull.ActionArchOriginal
+import Q484.HeightFull.ActionArchSigma
+import Q484.HeightFull.ActionArchSilverman
+import Q484.HeightFull.ActionArchZeta
+import Q484.HeightFull.ActionBostAll
+import Q484.HeightFull.ActionBostSelect
+import Q484.HeightFull.ActionChart
+import Q484.HeightFull.ActionChartOpens
+import Q484.HeightFull.ActionCommonKernel
+import Q484.HeightFull.ActionCubicExtension
+import Q484.HeightFull.ActionCubicUniversal
+import Q484.HeightFull.ActionFieldGeneric
+import Q484.HeightFull.ActionFrame
+import Q484.HeightFull.ActionFrameSigma
+import Q484.HeightFull.ActionGenericSigma
+import Q484.HeightFull.ActionGeometric
+import Q484.HeightFull.ActionGeometricLine
+import Q484.HeightFull.ActionGround
+import Q484.HeightFull.ActionGroundOutside
+import Q484.HeightFull.ActionGroundStage
+import Q484.HeightFull.ActionJinOrigin
+import Q484.HeightFull.ActionLocalLinear
+import Q484.HeightFull.ActionMarked
+import Q484.HeightFull.ActionMilneCharts
+import Q484.HeightFull.ActionMilneComult
+import Q484.HeightFull.ActionMilneFamily
+import Q484.HeightFull.ActionMilneIdeals
+import Q484.HeightFull.ActionMilneIdentity
+import Q484.HeightFull.ActionMilneLocal
+import Q484.HeightFull.ActionMilneMark
+import Q484.HeightFull.ActionMilneModel
+import Q484.HeightFull.ActionMilneRigid
+import Q484.HeightFull.ActionMilneSection
+import Q484.HeightFull.ActionOpen
+import Q484.HeightFull.ActionOpenSigma
+import Q484.HeightFull.ActionOrbitSelected
+import Q484.HeightFull.ActionOrbitSelectedFull
+import Q484.HeightFull.ActionOrbitTower
+import Q484.HeightFull.ActionOrientation
+import Q484.HeightFull.ActionOriginal
+import Q484.HeightFull.ActionPairs
+import Q484.HeightFull.ActionPicBundle
+import Q484.HeightFull.ActionPicFrames
+import Q484.HeightFull.ActionPicLines
+import Q484.HeightFull.ActionPicTrivial
+import Q484.HeightFull.ActionPoint
+import Q484.HeightFull.ActionPolarActual
+import Q484.HeightFull.ActionPolarBilinear
+import Q484.HeightFull.ActionPolarCoord
+import Q484.HeightFull.ActionPolarCover
+import Q484.HeightFull.ActionPolarFamily
+import Q484.HeightFull.ActionPolarFiber
+import Q484.HeightFull.ActionPolarFinite
+import Q484.HeightFull.ActionPolarHomCongr
+import Q484.HeightFull.ActionPolarHomFrame
+import Q484.HeightFull.ActionPolarKernelScale
+import Q484.HeightFull.ActionPolarKernelSquare
+import Q484.HeightFull.ActionPolarLabelChoice
+import Q484.HeightFull.ActionPolarLabels
+import Q484.HeightFull.ActionPolarModel
+import Q484.HeightFull.ActionPolarOutside
+import Q484.HeightFull.ActionPolarParam
+import Q484.HeightFull.ActionPolarProduct
+import Q484.HeightFull.ActionPolarScheme
+import Q484.HeightFull.ActionPolarShort
+import Q484.HeightFull.ActionPolarSource
+import Q484.HeightFull.ActionPolarSupply
+import Q484.HeightFull.ActionPolarTrivial
+import Q484.HeightFull.ActionPrescribed
+import Q484.HeightFull.ActionRankChosenValueLate
+import Q484.HeightFull.ActionRankCubeMarkedTower
+import Q484.HeightFull.ActionRankCyclotomicMarkedModel
+import Q484.HeightFull.ActionRankDescent
+import Q484.HeightFull.ActionRankDiagram
+import Q484.HeightFull.ActionRankExtensions
+import Q484.HeightFull.ActionRankFiniteSource
+import Q484.HeightFull.ActionRankFlat
+import Q484.HeightFull.ActionRankFlatProducts
+import Q484.HeightFull.ActionRankFrequencyModel
+import Q484.HeightFull.ActionRankGeneric
+import Q484.HeightFull.ActionRankGenericZero
+import Q484.HeightFull.ActionRankGoodMarkedCDModel
+import Q484.HeightFull.ActionRankKernelFinite
+import Q484.HeightFull.ActionRankLimit
+import Q484.HeightFull.ActionRankLimitSpread
+import Q484.HeightFull.ActionRankLocalizeLimit
+import Q484.HeightFull.ActionRankMarkedGoodModel
+import Q484.HeightFull.ActionRankMarkedLineModel
+import Q484.HeightFull.ActionRankMarkedRigidTower
+import Q484.HeightFull.ActionRankMarkedValueStopping
+import Q484.HeightFull.ActionRankMilneGeneric
+import Q484.HeightFull.ActionRankMilneMultiply
+import Q484.HeightFull.ActionRankOpenCover
+import Q484.HeightFull.ActionRankPresentation
+import Q484.HeightFull.ActionRankProduct
+import Q484.HeightFull.ActionRankPullCover
+import Q484.HeightFull.ActionRankReadyStable
+import Q484.HeightFull.ActionRankReflection
+import Q484.HeightFull.ActionRankSections
+import Q484.HeightFull.ActionRankSingleFinite
+import Q484.HeightFull.ActionRankSpread
+import Q484.HeightFull.ActionRankStageCover
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorDirections
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorEmbedded
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorGenerators
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorGrid
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorJet
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorMass
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorResidue
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorRows
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.TaylorSection
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.Unrounded
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorBaseProjection
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorChartData
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorChartLift
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorChartTorsion
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorLiftData
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorNatural
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorOrbitActual
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorOrbitBase
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorOrbitPackage
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.VectorOrbitProject
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.AbscissaAll
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.AbscissaOrbit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchCommon
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchExp
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchFamily
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchInput
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchOriginal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchSigma
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchSilverman
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionArchZeta
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionBostAll
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionBostSelect
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionChart
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionChartOpens
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionCommonKernel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionCubicExtension
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionCubicUniversal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionFieldGeneric
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionFrame
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionFrameSigma
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionGenericSigma
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionGeometric
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionGeometricLine
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionGround
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionGroundOutside
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionGroundStage
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionJinOrigin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionLocalLinear
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMarked
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneCharts
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneComult
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneFamily
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneIdeals
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneIdentity
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneLocal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneMark
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneModel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneRigid
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionMilneSection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionOpenSigma
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionOrbitSelected
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionOrbitSelectedFull
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionOrbitTower
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionOrientation
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionOriginal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPairs
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPicBundle
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPicFrames
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPicLines
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPicTrivial
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPoint
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarActual
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarBilinear
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarCoord
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarCover
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarFamily
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarFiber
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarFinite
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarHomCongr
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarHomFrame
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarKernelScale
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarKernelSquare
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarLabelChoice
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarLabels
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarModel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarOutside
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarParam
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarProduct
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarScheme
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarShort
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarSource
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarSupply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPolarTrivial
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionPrescribed
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankChosenValueLate
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankCubeMarkedTower
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankCyclotomicMarkedModel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankDescent
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankDiagram
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankExtensions
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankFiniteSource
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankFlat
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankFlatProducts
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankFrequencyModel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankGeneric
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankGenericZero
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankGoodMarkedCDModel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankKernelFinite
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankLimit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankLimitSpread
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankLocalizeLimit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankMarkedGoodModel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankMarkedLineModel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankMarkedRigidTower
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankMarkedValueStopping
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankMilneGeneric
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankMilneMultiply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankOpenCover
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankPresentation
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankProduct
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankPullCover
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankReadyStable
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankReflection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankSections
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankSingleFinite
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankSpread
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActionRankStageCover

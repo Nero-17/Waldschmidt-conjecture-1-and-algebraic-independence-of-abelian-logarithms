@@ -1,0 +1,147 @@
+import Q484.HeightFull.ChosenMatrixBatchAt
+import Q484.SignedFull.LowerSiteWeight
+import Q484.HeightFull.ChosenGridBatch
+import Q484.HeightGrid.StationExclusion
+namespace Q484.HeightGrid.Direct
+open Q484.Signed Q484.Upper Q484.Smooth Q484.Compression Q484.Division IsDedekindDomain Q484.Height NumberField Q484.Crystal Q484.Readout Q484.Criterion Q484.Tensor Q484.Spectral MvPolynomial
+noncomputable section
+variable {I J F : Type} [Field F] [NumberField F]
+variable [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+variable [Fintype (Col I J)] [DecidableEq (Col I J)]
+variable (row col : J → I) (r : ℕ) (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
+
+
+set_option maxHeartbeats 12500000 in
+set_option maxRecDepth 8000 in
+theorem chosen_receive_station_separate_at (h m₀ N₂ s₀ : ℕ) {Base : Type} [Field Base] [NumberField Base] [Algebra Base F]
+    (p : ℕ) [Fact p.Prime] (place : Ideal (𝓞 Base)) [place.IsMaximal]
+    [place.LiesOver (Ideal.span {(p : ℤ)})]
+    (x : ∀ v, MarkParam I J → receiveField F p place v)
+    (t d : ℕ)
+    (P : Ideal (RingOfIntegers F) → (sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀) → (sliceEndpoint h m₀ N₂ s₀) → Word I J r → MvPolynomial (MarkParam I J) F)
+    (cut jetDegree q : ℕ)
+    (A : Matrix (sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀) (sliceEndpoint h m₀ N₂ s₀) F)
+    (mult : F) {L : Type} [Field L] [NumberField L] [Algebra L F] [FiniteDimensional L F] [Algebra L ℂ]
+    [DecidablePred (pairedProlongation (F := F) L)]
+    (gain rad br cr dr : ℝ) (hg : 0 < gain) (hr : 2 ≤ rad)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) (W : Submodule ℂ (MarkPower I J r)) (Φ : MarkPower I J r →L[ℂ] ℂ)
+    (radius : ℝ) (modulus : ℂ) (hmodulus : modulus ≠ 0) (hu₁ : U.det ≠ 0)
+    (η : ℝ) (ht : 0 < t) (tolerance : ℝ)
+    (res : matrixResidualAt (L := L) row col r f a p place x t d cut jetDegree q A mult U W Φ radius η tolerance gain rad br cr dr modulus hmodulus hu₁ P)
+    (hnear : jetBudget r (primesOverFinset place (𝓞 F)) P (t*d+1) (cut+jetDegree) *
+      ((Fintype.card (Col I J) : ℝ)^(2*r) * (frameBudget row col U (t*d+1))^(2*r) * radius) ≤ η - tolerance)
+    (hbad : ((Finset.univ.filter (fun σ => ¬ pairedProlongation (F := F) L σ)).card : ℝ) *
+      (Real.sqrt (Fintype.card ((Fin t → (sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀)) × (Fin t → (sliceEndpoint h m₀ N₂ s₀)))) *
+        (archBudget row col r f a (primesOverFinset place (𝓞 F)) P (t*d+1) (cut+jetDegree)) ^ t) ≤
+        (2 : ℝ) ^ (gain * rad ^ (br - 1)))
+    (hpaid : ((Finset.univ.filter (pairedProlongation (F := F) L)).card : ℝ) *
+      (Real.sqrt (Fintype.card ((Fin t → (sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀)) × (Fin t → (sliceEndpoint h m₀ N₂ s₀)))) *
+        (t * η * (archBudget row col r f a (primesOverFinset place (𝓞 F)) P (t*d+1) (cut+jetDegree) + 1) ^ t)) ≤
+        (2 : ℝ) ^ (-(gain * rad ^ dr) + 2 * gain * rad ^ (br - 1)))
+    (hint : ∀ m : Ideal (RingOfIntegers F), m.IsMaximal → m ∉ (primesOverFinset place (𝓞 F)) →
+      ∀ i j, A i j ∈ (Q484.Upper.nodeRing F) m)
+    {stationScale : ℝ} {Γ : Type*} [Nonempty Γ] (family : StationFamily (m₀*s₀) stationScale Γ)
+    (target : ((Fin t → (sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀)) × (Fin t → (sliceEndpoint h m₀ N₂ s₀))) → ℝ)
+    (j : (Fin t → (sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀)) × (Fin t → (sliceEndpoint h m₀ N₂ s₀))) (hj : target j = 1)
+    (m : ℕ) (hm' : 0 < (m : ℝ)) (hq : 0 < q)
+    (hidentity : target ∘ (sliceEntries h m₀ N₂ s₀ t).symm =
+      identityPower (m₀*s₀) (Fintype.card (sliceData h m₀ N₂ s₀)) t)
+    (hwidth : 0 < (Fintype.card (sliceData h m₀ N₂ s₀)))
+    (hdU : (Real.log (Fintype.card (sliceData h m₀ N₂ s₀)) / Real.log 2) ≤ stationScale)
+    (htU : (t : ℝ) ≤ 2 * stationScale ^ 100)
+    (diag : family.diagonals (Fintype.card (sliceData h m₀ N₂ s₀)) t)
+    (atg : family.comparison (Fintype.card (sliceData h m₀ N₂ s₀)) t)
+    (C aux γ : ℝ)
+    (hγeq : γ = (Real.sqrt (1 + 4 * ((stationScale ^ 20)⁻¹)^2) - 1) / 2)
+    (hdim : C + aux ≤ ((m₀*s₀ : ℕ) : ℝ) + (Real.log (Fintype.card (sliceData h m₀ N₂ s₀)) / Real.log 2) + (stationScale ^ 100)⁻¹)
+    (hgap : 1 ≤ ((m₀*s₀ : ℕ) : ℝ) - 2 * aux)
+    (overhead tol Dhalf : ℝ) (hD : 0 < Dhalf)
+    (hq' : m * Dhalf ≤ q)
+    (htol₀ : 0 ≤ tol)
+    (hbudget : ((3 / Real.log 2) * tol + Dhalf⁻¹) * stationScale^102 ≤ 1)
+    (α β : ℝ)
+    (σ₀ : F →ₐ[ℚ] ℂ) (M realError : ℝ)
+    (realErr : ‖traceVector target - traceVector (fun ij => (σ₀ (mult⁻¹ * pathTensor A ij.1 ij.2)).re)‖ ≤ realError)
+    (hsz : ∀ σ, ‖embeddedArray (fun ij : (Fin t → (sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀)) × (Fin t → (sliceEndpoint h m₀ N₂ s₀)) => mult⁻¹ * pathTensor A ij.1 ij.2) σ‖ ≤ M)
+    (herr : realError + Fintype.card (F →ₐ[ℚ] ℂ) * (2 : ℝ) ^ (-(q : ℤ)) * M ≤ α)
+    (slots tailBits : ℝ)
+    (count : ((primesOverFinset place (𝓞 F)).card : ℝ) *
+      Fintype.card (MarkParam I J → Fin (t*d+1)) ≤ (2 : ℝ)^slots)
+    (first : -(gain * rad ^ br) + gain * rad ^ (br - 1) + slots + 1 ≤ -tailBits)
+    (second : -(gain * rad ^ dr) + gain * rad ^ (br + cr + 2) + 2 * gain * rad ^ (br - 1)
+      + slots + 1 ≤ -tailBits)
+    (room : α + (2 : ℝ)^(-tailBits) + β ≤ tol)
+    (htol : tol < 1) (hsmall : (3 / Real.log 2) * tol + Dhalf⁻¹ < 1)
+    (budget : 1 + family.scale * (Real.log 3 / Real.log 2) + overhead < t * γ / 2)
+    {Rep Core : Type} [Fintype Rep] [DecidableEq Rep] [Fintype Core] [DecidableEq Core]
+    {copies ρ repeatCount : ℕ} (hrepeat : 0 < repeatCount)
+    [Nonempty (↥(primesOverFinset place (𝓞 F)) × (MarkParam I J → Fin (t*d+1)) × (F →ₐ[L] ℂ))]
+    (lower : ∀ p q r v, cartesianLength q r ≤ family.Δ {p,q,r,v})
+    (tree : ∀ p q r v, family.Δ {p,q,r,v} ≤
+      cartesianLength p q + cartesianLength q r + cartesianLength r v)
+    (extn : family.localExtension) (wires : family.wireValues)
+    (hstation : C ≤ stationScale) (hstation₀ : 0 ≤ C) (haux₀ : 0 ≤ aux)
+    (hcard : (Fintype.card (Fin repeatCount × Rep) : ℝ) ≤ Real.exp (C * Real.log 2))
+    (haux : (Fintype.card (Fin (packingBound copies repeatCount (m₀*s₀)) × Core) : ℝ) ≤ Real.exp (aux * Real.log 2))
+    (hrank : (ρ : ℝ) ≤ (Fintype.card (Fin repeatCount × Rep) : ℝ) *
+      Fintype.card (Fin (packingBound copies repeatCount (m₀*s₀)) × Core) * (stationScale ^ 500)⁻¹)
+    (digits : ℕ) (entryCap : ℝ) (hcap : 1 + 2 / (2 : ℝ)^digits ≤ entryCap)
+    (changeBudget : ℝ) (hle : ((2 : ℝ) ^ (gain * rad ^ (br + cr + 2))) ≤ changeBudget)
+    (hw : changeBudget + 2 / (2 : ℝ)^digits ≤ entryCap) (hw' : changeBudget ≤ 2^digits)
+    (terms : ∀ y : (MarkParam I J → Fin (t*d+1)) → MarkPower I J r,
+      (∀ i, y i ∈ W) → (∀ i, Φ (y i) = 0) →
+      (∀ i, ‖gridTensor row col r U f a (some i) - y i‖ ≤ radius) →
+      ∀ v ∈ primesOverFinset place (𝓞 F), ∀ (i : MarkParam I J → Fin (t*d+1)) (φ : F →ₐ[L] ℂ),
+      RegisterModel Core Rep h m₀ N₂ s₀ copies digits ρ entryCap
+        changeBudget tolerance
+        (Matrix.of fun l k => correctedSite row col r a (φ.restrictScalars ℚ)
+          U modulus hmodulus (canonicalFrame U hu₁) hu₁ i (P v l k) (y i))) :
+    let s := m₀*s₀
+    let X := sliceWords m₀ s₀ × sliceEndpoint h m₀ N₂ s₀
+    let Y := sliceEndpoint h m₀ N₂ s₀
+    let K := ↥(primesOverFinset place (𝓞 F)) × (MarkParam I J → Fin (t*d+1)) × (F →ₐ[L] ℂ)
+    let State := Fin copies × (Rep × Core)
+    let deg := 1 + t*(2 + 2*s)
+    let mass := (Fintype.card K : ℝ) * (Fintype.card (StationPath s State (State ⊕ Fin ρ)) : ℝ)^t
+    m ≤ digits * deg →
+    family.scale * (Real.log (Fintype.card (PairedIndex digits deg K)) / Real.log 2) ≤ overhead →
+    Real.sqrt (Fintype.card ((Fin t → X) × (Fin t → Y))) *
+      (2 * (mass * ((deg : ℝ) * (2 / (2 : ℝ)^digits) * entryCap^deg))) +
+      Real.sqrt (Fintype.card ((Fin t → X) × (Fin t → Y))) *
+      (2 * (mass * (2 * (2 * (digits : ℝ) + 1))^deg) / (2 : ℝ)^m) ≤ β →
+    ReceivingBatchAt (F:=F) row col r f a p place x U W Φ radius t d := by
+  intro s X Y K State deg mass hm ho massBudget
+  obtain ⟨ideal, cmp, hlow, hY, size, small⟩ := station_transport family
+    (sliceEntries h m₀ N₂ s₀ t) target hidentity hwidth hdU ht htU diag atg htol₀ hD hbudget
+  have h8 : 8 ≤ stationScale := le_trans (by norm_num : (8 : ℝ) ≤ 40) family.hu
+  obtain ⟨h0, hend, hx, _, hmono⟩ := stationAbscissa_bounds family.hs h8 family.hsU
+  obtain ⟨hγ, hslack⟩ := stationSlack h8 family.hsU hγeq
+  let ab := stationAbscissa (m₀*s₀) stationScale
+  have hu : ∑ i : Fin (m₀*s₀+1), stationProjection ab (m₀*s₀) i.val = 1 := by
+    rw [Fin.sum_univ_eq_sum_range]
+    exact stationProjectionSum ab _ h0
+  have hlen : ∑ i : Fin (m₀*s₀+1), stationLength ab (stationScale ^ 20)⁻¹ (m₀*s₀) i.val = 1 + 2 * γ := by
+    rw [Fin.sum_univ_eq_sum_range]
+    exact stationLengthSum ab _ _ γ h0 hend hmono hγeq
+  have hideal := (idealStationSum ab (m₀*s₀) _ γ (Real.log (Fintype.card (sliceData h m₀ N₂ s₀)) / Real.log 2) _ hγeq hx).trans hlow
+  refine res hnear hbad hpaid hint target j hj m hm' hq
+    (fun Z => stationObjective family (Fintype.card (sliceData h m₀ N₂ s₀)) t (Z ∘ (sliceEntries h m₀ N₂ s₀ t).symm)) family.scale family.scale cmp Finset.univ (fun i : Fin (m₀*s₀+1) => edgeExpense (m₀*s₀) (stationAbscissa (m₀*s₀) stationScale) stationScale C aux i.val)
+    (fun i => stationProjection ab (m₀*s₀) i.val)
+    (fun i => stationLength ab (stationScale ^ 20)⁻¹ (m₀*s₀) i.val)
+    C aux γ (stationScale ^ 100)⁻¹ ((m₀*s₀ : ℕ) : ℝ) (Real.log (Fintype.card (sliceData h m₀ N₂ s₀)) / Real.log 2) ideal _ (fun _ _ => le_rfl) hu hlen hγ
+    hdim hgap hideal hslack overhead tol Dhalf hD hq' hY α β σ₀ M realError realErr hsz herr
+    slots tailBits count first second room ?_ htol hsmall size small budget
+  intro y wy ky near
+  have hrad : 0 < rad := lt_of_lt_of_le (by norm_num) hr
+  have hw₀ : 1 ≤ ((2 : ℝ) ^ (gain * rad ^ (br + cr + 2))) := Real.one_le_rpow (by norm_num) (by positivity)
+  obtain ⟨model,close,paths⟩ := station_register_paths (I := Rep) (H := Core) (a := copies) (ρ := ρ) hrepeat
+    (primesOverFinset place (𝓞 F)) h m₀ N₂ s₀ t m digits changeBudget
+    (fun v i (ψ : F →ₐ[L] ℂ) => Matrix.of fun l k => correctedSite row col r a (ψ.restrictScalars ℚ)
+      U modulus hmodulus (canonicalFrame U hu₁) hu₁ i (P v l k) (y i))
+    family C aux overhead β tolerance lower tree extn wires hstation hstation₀ haux₀ hcard haux hrank entryCap hcap hw hw' (hw₀.trans hle) (terms y wy ky near)
+    hm ho massBudget
+  exact ⟨model,close,SitePaths.lowerWeight paths hle⟩
+
+end
+end Q484.HeightGrid.Direct
+

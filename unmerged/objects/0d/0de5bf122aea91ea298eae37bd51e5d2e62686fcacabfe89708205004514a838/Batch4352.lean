@@ -1,0 +1,514 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.TransportChangeOverlap
+import Q484.CrystalFull.TransportChangePull
+import Q484.CrystalFull.TransportChartCoeff
+import Q484.CrystalFull.TransportChartFractions
+import Q484.CrystalFull.TransportChartRange
+import Q484.CrystalFull.TransportCoeffTrunc
+import Q484.CrystalFull.TransportCohomSquare
+import Q484.CrystalFull.TransportComplement
+import Q484.CrystalFull.TransportCpIsometry
+import Q484.CrystalFull.TransportCpResidue
+import Q484.CrystalFull.TransportCrystalArrow
+import Q484.CrystalFull.TransportCrystalCompare
+import Q484.CrystalFull.TransportCrystalDisk
+import Q484.CrystalFull.TransportCrystalEndpoint
+import Q484.CrystalFull.TransportCrystalField
+import Q484.CrystalFull.TransportCrystalFinite
+import Q484.CrystalFull.TransportCrystalPick
+import Q484.CrystalFull.TransportCrystalPullback
+import Q484.CrystalFull.TransportCrystalTangentDisk
+import Q484.CrystalFull.TransportCup
+import Q484.CrystalFull.TransportCurve
+import Q484.CrystalFull.TransportCurveExact
+import Q484.CrystalFull.TransportCurveLog
+import Q484.CrystalFull.TransportDegreeLog
+import Q484.CrystalFull.TransportDenominator
+import Q484.CrystalFull.TransportDerivation
+import Q484.CrystalFull.TransportDifferentialIdeal
+import Q484.CrystalFull.TransportDlog
+import Q484.CrystalFull.TransportDoubleBall
+import Q484.CrystalFull.TransportDoubleBaseChange
+import Q484.CrystalFull.TransportDoubleFractions
+import Q484.CrystalFull.TransportDoubleGeneric
+import Q484.CrystalFull.TransportDoubleIntegral
+import Q484.CrystalFull.TransportDoubleMatrixCurve
+import Q484.CrystalFull.TransportDoubleMatrixFinite
+import Q484.CrystalFull.TransportDoubleMatrixMap
+import Q484.CrystalFull.TransportDoubleOpenChange
+import Q484.CrystalFull.TransportDoubleOpenData
+import Q484.CrystalFull.TransportDoubleOpenPush
+import Q484.CrystalFull.TransportDoubleRead
+import Q484.CrystalFull.TransportDoubleReduced
+import Q484.CrystalFull.TransportDoubleRefine
+import Q484.CrystalFull.TransportDoubleRows
+import Q484.CrystalFull.TransportDoubleSource
+import Q484.CrystalFull.TransportDoubleSourcePush
+import Q484.CrystalFull.TransportEdge
+import Q484.CrystalFull.TransportEta
+import Q484.CrystalFull.TransportEvalDeriv
+import Q484.CrystalFull.TransportEventualCommute
+import Q484.CrystalFull.TransportExact
+import Q484.CrystalFull.TransportFiniteAll
+import Q484.CrystalFull.TransportFiniteAugmented
+import Q484.CrystalFull.TransportFiniteBasis19
+import Q484.CrystalFull.TransportFiniteChosen19
+import Q484.CrystalFull.TransportFiniteDisk
+import Q484.CrystalFull.TransportFiniteFree19
+import Q484.CrystalFull.TransportFiniteFunctor
+import Q484.CrystalFull.TransportFiniteLocalField
+import Q484.CrystalFull.TransportFiniteMarked
+import Q484.CrystalFull.TransportFiniteMarkedCp
+import Q484.CrystalFull.TransportFiniteMarkedPeriods
+import Q484.CrystalFull.TransportFiniteMixed
+import Q484.CrystalFull.TransportFiniteResidue
+import Q484.CrystalFull.TransportFiniteStandard
+import Q484.CrystalFull.TransportFiniteTangent
+import Q484.CrystalFull.TransportFiniteUniform
+import Q484.CrystalFull.TransportFiveMap
+import Q484.CrystalFull.TransportFiveMapCore
+import Q484.CrystalFull.TransportFlip
+import Q484.CrystalFull.TransportFractionAll
+import Q484.CrystalFull.TransportFractionAway
+import Q484.CrystalFull.TransportFractionCharts
+import Q484.CrystalFull.TransportFractionCoefficients
+import Q484.CrystalFull.TransportFractionEventual
+import Q484.CrystalFull.TransportFractionIntegral
+import Q484.CrystalFull.TransportFractionIntegralAlg
+import Q484.CrystalFull.TransportFractionLift23
+import Q484.CrystalFull.TransportFractionMatch
+import Q484.CrystalFull.TransportFractionMod
+import Q484.CrystalFull.TransportFractionModIntegral
+import Q484.CrystalFull.TransportFractionModPlane
+import Q484.CrystalFull.TransportFractionModPush
+import Q484.CrystalFull.TransportFractionNatural
+import Q484.CrystalFull.TransportFractionPair
+import Q484.CrystalFull.TransportFractionPlane
+import Q484.CrystalFull.TransportFractionPush
+import Q484.CrystalFull.TransportFractionResidue
+import Q484.CrystalFull.TransportFractionThick
+import Q484.CrystalFull.TransportFractionZero
+import Q484.CrystalFull.TransportFreeAdd20
+import Q484.CrystalFull.TransportFreeAugmented19
+import Q484.CrystalFull.TransportFreeBaseRel20
+import Q484.CrystalFull.TransportFreeBasis19
+import Q484.CrystalFull.TransportFreeChoice19
+import Q484.CrystalFull.TransportFreeClosed19
+import Q484.CrystalFull.TransportFreeCoef
+import Q484.CrystalFull.TransportFreeComp20
+import Q484.CrystalFull.TransportFreeDerivative
+import Q484.CrystalFull.TransportFreeDiagonal19
+import Q484.CrystalFull.TransportFreeDivided20
+import Q484.CrystalFull.TransportFreeDual
+import Q484.CrystalFull.TransportFreeEndpoint19
+import Q484.CrystalFull.TransportFreeEnvelope19
+import Q484.CrystalFull.TransportFreeEnvelopeActual20
+import Q484.CrystalFull.TransportFreeEnvelopeCech20
+import Q484.CrystalFull.TransportFreeEnvelopeClosed20
+import Q484.CrystalFull.TransportFreeEnvelopePD19
+import Q484.CrystalFull.TransportFreeEnvelopeUniversal20
+import Q484.CrystalFull.TransportFreeEval
+import Q484.CrystalFull.TransportFreeEvalDP20
+import Q484.CrystalFull.TransportFreeEvalRepr
+import Q484.CrystalFull.TransportFreeFlow20
+import Q484.CrystalFull.TransportFreeFlowActual20
+import Q484.CrystalFull.TransportFreeGenerators20
+import Q484.CrystalFull.TransportFreeLevel19
+import Q484.CrystalFull.TransportFreeLifts19
+import Q484.CrystalFull.TransportFreeMixed19
+import Q484.CrystalFull.TransportFreeMul20
+import Q484.CrystalFull.TransportFreePDClosed19
+import Q484.CrystalFull.TransportFreePrimitive20
+import Q484.CrystalFull.TransportFreeRead19
+import Q484.CrystalFull.TransportFreeRelativeIdeal19
+import Q484.CrystalFull.TransportFreeRepr
+import Q484.CrystalFull.TransportFreeScale20
+import Q484.CrystalFull.TransportFreeShift
+import Q484.CrystalFull.TransportFreeSpan
+import Q484.CrystalFull.TransportFreeSquare19
+import Q484.CrystalFull.TransportFreeTensorIdeal19
+import Q484.CrystalFull.TransportFreeTensorRead19
+import Q484.CrystalFull.TransportFreeUniversal19
+import Q484.CrystalFull.TransportFrobCommute37
+import Q484.CrystalFull.TransportFrobReference
+import Q484.CrystalFull.TransportFullResidue
+import Q484.CrystalFull.TransportGenerator
+import Q484.CrystalFull.TransportGenericIndependent
+import Q484.CrystalFull.TransportGenericPull
+import Q484.CrystalFull.TransportGenericSquare
+import Q484.CrystalFull.TransportGoodShift
+import Q484.CrystalFull.TransportGraphAssembly
+import Q484.CrystalFull.TransportGraphComplete
+import Q484.CrystalFull.TransportGraphConjugate
+import Q484.CrystalFull.TransportGraphCoprime
+import Q484.CrystalFull.TransportGraphCover
+import Q484.CrystalFull.TransportGraphDet
+import Q484.CrystalFull.TransportGraphDiagram
+import Q484.CrystalFull.TransportGraphDouble
+import Q484.CrystalFull.TransportGraphEdge
+import Q484.CrystalFull.TransportGraphExplicit
+import Q484.CrystalFull.TransportGraphGeneric
+import Q484.CrystalFull.TransportGraphIntersection
+import Q484.CrystalFull.TransportGraphMatrix
+import Q484.CrystalFull.TransportGraphOrder
+import Q484.CrystalFull.TransportGraphOverlap
+import Q484.CrystalFull.TransportGraphRealizes
+import Q484.CrystalFull.TransportGraphRestrict
+import Q484.CrystalFull.TransportGraphShift
+import Q484.CrystalFull.TransportGraphStandard
+import Q484.CrystalFull.TransportHomogeneous
+import Q484.CrystalFull.TransportInfinityBound
+import Q484.CrystalFull.TransportInfinityClear
+import Q484.CrystalFull.TransportInfinityEmbedding
+import Q484.CrystalFull.TransportInfinityInject
+import Q484.CrystalFull.TransportInfinityResidue
+import Q484.CrystalFull.TransportInfinityUnit
+import Q484.CrystalFull.TransportIntegralAt
+import Q484.CrystalFull.TransportIntegralBetween
+import Q484.CrystalFull.TransportIntegralFamily
+import Q484.CrystalFull.TransportIntegralGeneric
+import Q484.CrystalFull.TransportIntegralGlue
+import Q484.CrystalFull.TransportIntegralGlueAffine
+import Q484.CrystalFull.TransportIntegralGlueInfinity
+import Q484.CrystalFull.TransportIntegralGlueLift
+import Q484.CrystalFull.TransportIntegralGluePower
+import Q484.CrystalFull.TransportIntegralGlueTwo
+import Q484.CrystalFull.TransportIntegralGlueZero
+import Q484.CrystalFull.TransportIntegralInject
+import Q484.CrystalFull.TransportIntegralInjectAffine
+import Q484.CrystalFull.TransportIntegralInjectAux
+import Q484.CrystalFull.TransportIntegralInjectAway
+import Q484.CrystalFull.TransportIntegralInjectCombine
+import Q484.CrystalFull.TransportIntegralInjectDescent
+import Q484.CrystalFull.TransportIntegralInjectGeometric
+import Q484.CrystalFull.TransportIntegralInjectLocal
+import Q484.CrystalFull.TransportIntegralInjectRange
+import Q484.CrystalFull.TransportIntegralInjectRoot
+import Q484.CrystalFull.TransportIntegralLineAction
+import Q484.CrystalFull.TransportIntegralLinePair
+import Q484.CrystalFull.TransportIntegralLineReduction
+import Q484.CrystalFull.TransportIntegralLineUnique
+import Q484.CrystalFull.TransportIntegralLines
+import Q484.CrystalFull.TransportIntegralMaps
+import Q484.CrystalFull.TransportIntegralMapsActual
+import Q484.CrystalFull.TransportIntegralMapsCharts
+import Q484.CrystalFull.TransportIntegralMapsChosen
+import Q484.CrystalFull.TransportIntegralMapsDenNe
+import Q484.CrystalFull.TransportIntegralMapsGeneric
+import Q484.CrystalFull.TransportIntegralMapsOpened
+import Q484.CrystalFull.TransportIntegralMapsPair
+import Q484.CrystalFull.TransportIntegralMapsPull
+import Q484.CrystalFull.TransportIntegralMapsRange
+import Q484.CrystalFull.TransportIntegralMapsRead
+import Q484.CrystalFull.TransportIntegralMapsReference
+import Q484.CrystalFull.TransportIntegralMapsWith
+import Q484.CrystalFull.TransportIntegralNaturalAt
+import Q484.CrystalFull.TransportIntegralNaturality
+import Q484.CrystalFull.TransportIntegralOpens
+import Q484.CrystalFull.TransportIntegralOpensClear
+import Q484.CrystalFull.TransportIntegralOpensCombine
+import Q484.CrystalFull.TransportIntegralOpensCommon
+import Q484.CrystalFull.TransportIntegralOpensDouble
+import Q484.CrystalFull.TransportIntegralOpensEventual
+import Q484.CrystalFull.TransportIntegralOpensFull
+import Q484.CrystalFull.TransportIntegralOpensGlue
+import Q484.CrystalFull.TransportIntegralOpensMatch
+import Q484.CrystalFull.TransportIntegralOpensNd
+import Q484.CrystalFull.TransportIntegralOpensNe
+import Q484.CrystalFull.TransportIntegralOpensPair
+import Q484.CrystalFull.TransportIntegralPlace
+import Q484.CrystalFull.TransportIntegralPlaceChar
+import Q484.CrystalFull.TransportIntegralRank
+import Q484.CrystalFull.TransportIntegralRankLift
+import Q484.CrystalFull.TransportIntegralRead
+import Q484.CrystalFull.TransportIntegralReduction
+import Q484.CrystalFull.TransportIntegralReductionAuto
+import Q484.CrystalFull.TransportIntegralReductionCommon
+import Q484.CrystalFull.TransportIntegralReductionDescend
+import Q484.CrystalFull.TransportIntegralReductionDirect
+import Q484.CrystalFull.TransportIntegralReductionField
+import Q484.CrystalFull.TransportIntegralReductionFieldSecond
+import Q484.CrystalFull.TransportIntegralReductionGeneric
+import Q484.CrystalFull.TransportIntegralReductionGlued
+import Q484.CrystalFull.TransportIntegralReductionInject
+import Q484.CrystalFull.TransportIntegralReductionLocal
+import Q484.CrystalFull.TransportIntegralReductionNonzero
+import Q484.CrystalFull.TransportIntegralReductionPreimage
+import Q484.CrystalFull.TransportIntegralReductionReads
+import Q484.CrystalFull.TransportIntegralReductionReference
+import Q484.CrystalFull.TransportIntegralReductionSecond
+import Q484.CrystalFull.TransportIntegralReductionSource
+import Q484.CrystalFull.TransportIntegralReductionTri
+import Q484.CrystalFull.TransportIntegralReductionVertical
+import Q484.CrystalFull.TransportIntegralResidue
+import Q484.CrystalFull.TransportIntegralReverseAt
+import Q484.CrystalFull.TransportIntegralScheme
+import Q484.CrystalFull.TransportIntegralTargets
+import Q484.CrystalFull.TransportIntrinsicArms24
+import Q484.CrystalFull.TransportIntrinsicComp23
+import Q484.CrystalFull.TransportIntrinsicDescend
+import Q484.CrystalFull.TransportIntrinsicDisk
+import Q484.CrystalFull.TransportIntrinsicField
+import Q484.CrystalFull.TransportIntrinsicGrow24
+import Q484.CrystalFull.TransportIntrinsicUnit24
+import Q484.CrystalFull.TransportIterated
+import Q484.CrystalFull.TransportIteratedDeriv
+import Q484.CrystalFull.TransportIteratedFactor
+import Q484.CrystalFull.TransportIteratedHomotopy
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportChangeOverlap
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportChangePull
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportChartCoeff
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportChartFractions
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportChartRange
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCoeffTrunc
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCohomSquare
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportComplement
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCpIsometry
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCpResidue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalArrow
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalCompare
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalDisk
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalEndpoint
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalField
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalFinite
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalPick
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalPullback
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCrystalTangentDisk
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCup
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCurve
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCurveExact
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportCurveLog
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDegreeLog
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDenominator
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDerivation
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDifferentialIdeal
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDlog
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleBall
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleBaseChange
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleFractions
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleGeneric
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleIntegral
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleMatrixCurve
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleMatrixFinite
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleMatrixMap
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleOpenChange
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleOpenData
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleOpenPush
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleRead
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleReduced
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleRefine
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleRows
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleSource
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleSourcePush
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportEdge
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportEta
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportEvalDeriv
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportEventualCommute
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportExact
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteAll
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteAugmented
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteBasis19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteChosen19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteDisk
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteFree19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteFunctor
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteLocalField
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteMarked
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteMarkedCp
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteMarkedPeriods
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteMixed
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteResidue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteStandard
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteTangent
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiniteUniform
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiveMap
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFiveMapCore
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFlip
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionAll
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionAway
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionCharts
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionCoefficients
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionEventual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionIntegral
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionIntegralAlg
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionLift23
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionMatch
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionMod
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionModIntegral
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionModPlane
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionModPush
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionNatural
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionPlane
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionPush
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionResidue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionThick
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionZero
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeAdd20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeAugmented19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeBaseRel20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeBasis19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeChoice19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeClosed19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeCoef
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeComp20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeDerivative
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeDiagonal19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeDivided20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeDual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEndpoint19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEnvelope19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEnvelopeActual20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEnvelopeCech20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEnvelopeClosed20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEnvelopePD19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEnvelopeUniversal20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEval
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEvalDP20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeEvalRepr
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeFlow20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeFlowActual20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeGenerators20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeLevel19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeLifts19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeMixed19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeMul20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreePDClosed19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreePrimitive20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeRead19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeRelativeIdeal19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeRepr
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeScale20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeShift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeSpan
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeSquare19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeTensorIdeal19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeTensorRead19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFreeUniversal19
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFrobCommute37
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFrobReference
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFullResidue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGenerator
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGenericIndependent
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGenericPull
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGenericSquare
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGoodShift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphAssembly
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphComplete
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphConjugate
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphCoprime
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphCover
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphDet
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphDiagram
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphDouble
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphEdge
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphExplicit
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphGeneric
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphIntersection
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphMatrix
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphOrder
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphOverlap
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphRealizes
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphRestrict
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphShift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportGraphStandard
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportHomogeneous
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportInfinityBound
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportInfinityClear
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportInfinityEmbedding
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportInfinityInject
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportInfinityResidue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportInfinityUnit
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralAt
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralBetween
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralFamily
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGeneric
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlueAffine
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlueInfinity
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlueLift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGluePower
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlueTwo
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlueZero
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInject
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectAffine
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectAux
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectAway
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectCombine
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectDescent
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectGeometric
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectLocal
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectRange
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralInjectRoot
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLineAction
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLinePair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLineReduction
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLineUnique
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLines
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMaps
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsActual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsCharts
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsChosen
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsDenNe
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsGeneric
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsOpened
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsPull
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsRange
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsRead
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsReference
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsWith
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralNaturalAt
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralNaturality
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpens
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensClear
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensCombine
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensCommon
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensDouble
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensEventual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensFull
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensGlue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensMatch
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensNd
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensNe
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralPlace
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralPlaceChar
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralRank
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralRankLift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralRead
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReduction
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionAuto
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionCommon
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionDescend
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionDirect
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionField
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionFieldSecond
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionGeneric
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionGlued
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionInject
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionLocal
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionNonzero
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionPreimage
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionReads
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionReference
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionSecond
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionSource
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionTri
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionVertical
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralResidue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReverseAt
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralScheme
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralTargets
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntrinsicArms24
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntrinsicComp23
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntrinsicDescend
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntrinsicDisk
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntrinsicField
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntrinsicGrow24
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntrinsicUnit24
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIterated
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIteratedDeriv
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIteratedFactor
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIteratedHomotopy

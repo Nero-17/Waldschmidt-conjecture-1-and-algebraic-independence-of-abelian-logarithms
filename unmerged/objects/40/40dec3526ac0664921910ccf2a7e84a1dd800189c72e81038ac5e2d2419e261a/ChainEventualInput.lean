@@ -1,0 +1,114 @@
+import Q484.SingleCrystal.ChainBothTests
+import Q484.SingleCrystal.ChainLocalInput
+open Q484.Scales Filter
+open Q484.Projection
+open CategoryTheory AlgebraicGeometry NumberField Q484.Main
+open Q484.Geometry Q484.AddSection Q484.AddGraph Q484.AddChange Q484.Readout
+open Q484.Projection.ProjectiveChart
+open Q484.Division Finset Module
+open scoped CategoryTheory.MonObj Fin.CommRing Classical
+
+namespace Q484.JointCrystal
+open Q484.Smooth Q484.MovingCompare Q484.Arch
+open scoped NumberField
+open Q484.Local Q484.Crystal
+
+set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 900000
+set_option maxRecDepth 8192
+
+variable {K I ρ : Type} [Field K] [NumberField K] {A : AbelianVariety K}
+    (E : VectorExtension A) (e : A.variety.left ⟶ space I K)
+    [IsClosedImmersion e] (he : e ≫ projection I K = A.variety.hom)
+    (i : I) {x₀ : fieldSource K ⟶ E.total} [Fintype ρ]
+    (C : RegularChart E.total x₀ ρ)
+    (hU : C.U = E.projection.left ⁻¹ᵁ (e ⁻¹ᵁ U K i))
+
+include he hU in
+theorem curveEventualInput [Fintype I] {L : Type} [Field L] [CharZero L]
+    [IsAlgClosed L] [Algebra K L] (count : powerTorsionSource K L)
+    (pt : E.points) (hn : Nonempty (e ⁻¹ᵁ U K i))
+    (hdim : Module.finrank K (lieSpace A.variety A.origin) = 1)
+    (hggk : GGKComparison (K := K) A)
+    {Ω U₀ : Type} [Field Ω] [Algebra K Ω] [NontriviallyNormedField U₀] [Algebra K U₀]
+    [IsAlgClosed U₀] [IsUltrametricDist U₀]
+    (expMap : (Fin 2 → U₀) → E.ambientPoints U₀) (v : Fin 2 → U₀)
+    {k : ℕ} {m degree : ℕ → ℕ} {tower : ℕ → IntermediateField K Ω}
+    {points : ∀ j, fieldRows E.total (tower j)}
+    {labels : ∀ j, (Fin 2 → ZMod (m j ^ k)) →+ fieldRows E.total (tower j)}
+    (p : ℕ) [Fact p.Prime] (hpn : ‖(p : U₀)‖ = (p : ℝ)⁻¹)
+    (place : Ideal (𝓞 K)) [place.IsMaximal] [place.LiesOver (Ideal.span {(p : ℤ)})]
+    (heq : place = markedPlace (algebraMap K U₀)) (bound₀ : ℝ)
+    (rows : receivingRows E expMap v C.U C.coord bound₀ k m tower points labels)
+    (scale : PaperScale m degree) (hk : 0 < k)
+    (params : E.parameters (Fin 2)) (hc : E.goodParameters params)
+    (bost : ∀ σ : K →+* ℂ, letI := σ.toAlgebra; bostPeriods E)
+    (hi : e ⁻¹ᵁ U K i ≠ ⊥) (hC : (E.projection.left ≫ e) ⁻¹ᵁ U K i ≤ C.U) :
+    ∃ (cap c₀ e₀ r₀ : ℕ) (H₀ G : ℝ), 0 ≤ H₀ ∧ 0 ≤ G ∧ bound₀ ≤ (p:ℝ)^e₀ ∧
+    ∀ᶠ b : ℕ in atTop, ∀ᶠ j : ℕ in atTop,
+    let N := m j ^ k
+    let R := smoothR (m j)
+    let Q := points j
+    let label := labels j
+    ∀ [NeZero N] [NumberField (tower j)] [FiniteDimensional K (tower j)]
+      {P : Type} [Fintype P] [DecidableEq P] [Nonempty P]
+      {d : ℕ} {M J₀ : Type} [Fintype M] [DecidableEq M]
+      (h : Fin d ≃ Col M J₀) (mark : M) (σ : (tower j) →ₐ[K] L),
+    Function.Injective label → N • Q = restrictPoints E.total (fieldPointArrow K (tower j)) pt →
+    let src := curveMarkedSource h mark
+    let T := CurveBoxBlock M
+    let A₀ := Fin 2 → ZMod N
+    let embed := curveSampleEmbed (N := N) h
+    ∀ {W : Type} [Fintype W] {l : ℕ} (S : Finset (Fin l → ℕ))
+    (den : FullGrid (Fin 2) N → Ideal (𝓞 (tower j)))
+    (A : FullGrid (Fin 2) N → InfinitePlace (tower j) → ℝ) (bits D a b₀ J m₀ : ℕ)
+    {B δ₀ r M₁ Hf Ha : ℝ} (hb : 0 < b₀) (hr : 0 < r) (hr' : r ≤ 1)
+    (hM : 1 ≤ M₁) (hB : 0 ≤ B) (hI : ∀ x, den x ≠ ⊥)
+    (hf : ∀ x, normalizedLogNorm (den x) ≤ Hf)
+    (ha : ∀ x v, 0 ≤ A x v) (hc : ∀ x, coefficientCost ∅ (fun _ => 0) (A x) ≤ Ha)
+    (hh : ∀ x (v : InfinitePlace (tower j)), rowHeight C Q label x v.embedding ≤ 2 * Real.exp (A x v))
+    (δ : W → ℂ) (hδ : ∀ w, ‖δ w‖ ≤ δ₀),
+    let Y := ↥S × Multiplicative (Fin d → ZMod N)
+    let idx : Y ≃ (Fin d → ZMod N) × ↥S := (Equiv.prodComm _ _).trans
+      (Equiv.prodCongr Multiplicative.toAdd (Equiv.refl _))
+    ∀ (letters : W → Matrix Y Y (tower j)),
+    (∀ w, ∃ coeff, letters w = shiftedJet S idx 1 coeff) →
+    (∀ w y z, IdealClears (letterIdeal (den (src (idx y).1)) bits D a b₀ J) (letters w y z)) →
+    (∀ w (ψ : (tower j) →+* ℂ) y z, ‖ψ (letters w y z)‖ ≤
+        (((D : ℝ) + 1) ^ Fintype.card (Unit ⊕ (Option (Fin 2) × ρ)) *
+          (B * Real.exp ‖δ w‖ + 2 / (2 : ℝ)^bits)) *
+        ((rowHeight C Q label (src (idx y).1) ψ * 2 ^ 2)^D /
+          rowGridRadius C Q label (src (idx y).1) ψ r M₁ m₀ ^ J)) →
+      ∀ (fw : complexBallApproximation (tower j)) (hsz : Fintype.card P = ⌈R^31⌉₊^2)
+      (hn : ¬p ∣ N) (c q : ℕ),
+    let recv := receivingPlaces (tower j) place
+    0 < q → c ≤ Fintype.card P → Fintype.card T*1 ≤ c →
+    3*((Fintype.card P).choose (1+1)*(Fintype.card T*cap)) < N^2 →
+    3*(Fintype.card P * Fintype.card P) < Fintype.card (T → A₀) →
+    3*(((recv.card+Fintype.card (InfinitePlace (tower j)))*Fintype.card (Fin d → ZMod N))*(Fintype.card P).choose c) < q^c →
+    (∀ x, maximalRow C Q label x (den x)) →
+    ∀ (X : ℝ), 3*(2*c₀)*q ≤ N^2 → q*3 ≤ ⌊R⌋₊^40 → R^(b*r₀+1) ≤ 2*Real.exp X → (e₀:ℝ)*Real.log p ≤ Hf → 0 ≤ X → X ≤ Ha →
+    H₀*(1+Real.log N)+3*((Fintype.card P).choose 2:ℝ)*G ≤ Hf - Real.log N →
+    let k := Fintype.card (Unit ⊕ (Option (Fin 2) × ρ))
+    let H := letterCost bits D a b₀ J 2 k m₀ B δ₀ r M₁ Hf Ha
+    let aMax := (letterArchCost D J bits 2 k m₀ B δ₀ r M₁ + ((D:ℝ)+J*m₀)*X)/Real.log 2
+    ∀ (B₀ m exponent : ℕ), 0 ≤ H → ballThreshold (tower j) + Fintype.card P * H ≤ B₀ * Real.log 2 →
+    aMax ≤ m*R^(exponent+72) → (B₀:ℝ) ≤ m*R^(exponent+72) → 2*H/Real.log 2 ≤ m*R^(exponent+72) →
+    Nonempty (CurveShiftInput m exponent c R letters) := by
+  obtain ⟨cap,H₀,G,hH,hG,run⟩ := curveLocalInput E e he i C hU count pt hn hdim hggk
+  obtain ⟨c₀,e₀,r₀,hB₀,tests⟩ := curveBothTests E expMap v C bound₀ p hpn place heq rows scale hk
+    (by decide) pt params hc bost e i hi hC
+  refine ⟨cap,c₀,e₀,r₀,H₀,G,hH,hG,hB₀,?_⟩
+  refine tests.mono fun b hb' => ?_
+  refine hb'.mono fun j hj => ?_
+  intro N R Q label _ _ _ P _ _ _ d M J₀ _ _ h mark σ hinj hQ src T A₀ embed W _ l S
+  intro den A bits D a b₀ J m₀ B δ₀ r M₁ Hf Ha hb hr hr' hM hB hI hf ha hc' hh δ hδ
+  intro Y idx letters hjet clear bound fw hsz hpN c q recv hq hc₀ hcg hi' hp ht
+  intro hden X hq₁ hq₂ hX' hen hX hAX hcost
+  obtain ⟨accept,arch,hacc,hw,hheight,hrecv⟩ := hj hQ hinj (q := q) hq₁ hq₂ X hX'
+  exact run (F := ↥(tower j)) (N := N) (P := P) h mark σ Q label hinj hQ S den A bits D a b₀ J m₀ hb hr hr' hM hB hI hf ha
+    hc' hh δ hδ letters hjet clear bound fw R hsz p place hpN c q hq hc₀ hcg hi' hp ht hden
+    e₀ X hen hX hAX hcost accept arch hacc hw hheight hrecv
+
+#print axioms curveEventualInput
+end Q484.JointCrystal

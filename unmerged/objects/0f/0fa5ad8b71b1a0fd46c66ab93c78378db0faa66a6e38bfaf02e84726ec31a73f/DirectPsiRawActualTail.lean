@@ -1,0 +1,91 @@
+import Q484.SignedFull.DirectPsiRawTail
+import Q484.SignedFull.DirectPsiRawTailPrice
+import Q484.SignedFull.DirectPsiChartDegree
+import Q484.SignedFull.DirectPsiRawActualSum
+namespace Q484.Signed.Direct
+open Q484.HeightDisk MvPolynomial
+open Q484.Crystal Q484.CrystalFull Q484.HeightGrid
+noncomputable section
+variable {I J F K : Type} [Field F] [CharZero F] [NontriviallyNormedField K] [CharZero K] {d : ℕ}
+    [Fintype J] [DecidableEq J] [Fintype (Col I J)] [DecidableEq (Col I J)]
+    (x : ChosenGenerator I J → F) (σ : F →+* K) (n : ℕ) (g₂ : F)
+    (z : MarkParam I J → K) (c t : I → F)
+    (row col : J → I) (S : PowerSeries F) (y : I → Fin 3 → K) (e : Fin d ≃ Col I J)
+set_option maxHeartbeats 1800000
+
+open Q484.Readout Q484.Height.MarkedProjection
+variable [CompleteSpace K] [IsUltrametricDist K]
+    (u : I → Fin 3 → F) (ρ : J → F)
+
+
+variable [Nonempty (MarkParam I J)] [Fintype I] {L : PsiAxis I → Type} (axis : Sigma L ≃ J)
+theorem psiRawActualTail (p : ℕ) [hp : Fact p.Prime] [NormedAlgebra ℚ_[p] K] (B : ℕ)
+    (hc : ∀ i, ‖σ (c i)‖ * (p:ℝ)^6 < 1 ∧ σ (c i) ≠ 0)
+    (hkernel : ∀ i m, ‖σ ((psiHKernel g₂ i).coeff m)‖ ≤ ((p:ℝ)^(B+1))^(i+1))
+    (hq : ∀ i, ‖z (.inl (.inl (i,0)))‖ ≤ ((p:ℝ)^(B+15))⁻¹)
+    (hscalar : ‖σ (x (.inl ()))‖ ≤ 1)
+    (ht : ∀ j, ‖(n:K) * z (.inl (.inr j))‖ ≤ ((p:ℝ)^6)⁻¹)
+    (hS : ∀ sign : Bool, UnitBound ((p:ℝ)^5) (PowerSeries.map σ (if sign then S else S⁻¹)))
+    (X₀ Y₀ b : I → ℕ → K) (jet : ∀ i, HJet (X₀ i) (Y₀ i) (b i) (σ g₂))
+    (hx : ∀ i, ‖X₀ i 0‖ ≤ (p:ℝ)^3) (hy : ∀ i, ‖Y₀ i 0‖ ≤ ((p:ℝ)^3)^2)
+    (hb : ∀ i, ‖b i 0‖ ≤ (p:ℝ)^3) (hg : ‖σ g₂ / 2‖ ≤ ((p:ℝ)^3)^3)
+    (hz : ∀ i a, ‖chosenShiftBase x σ n z i a‖ ≤ ((p:ℝ)^6)⁻¹)
+    (hstart : ∀ i r, σ (x (directPsiAxis i r)) = ![b i 0,X₀ i 0,Y₀ i 0] r)
+    (hend : ∀ i, y i = let t := chosenShiftBase x σ n z i
+      ![jetShift (X₀ i) (t 0) 0,jetShift (Y₀ i) (t 0) 0,jetShiftB (b i) (t 0) (t 1) 0])
+    (hu : ∀ i r, y i r = σ (u i r))
+    (hs : UnitBound ((p:ℝ)^3) (PowerSeries.map σ S))
+    (hr : ∀ j, x (.inr (.inr (j,true))) * x (.inr (.inr (j,false))) = 1)
+    (h : ∀ j,
+      let a := (σ (c (col j)))⁻¹
+      let v := σ (t (col j))
+      let q := z (.inl (.inl (col j,0)))
+      let r := σ (n:F) * σ (x (.inl ())) * z (.inl (.inr j))
+      ∃ X₀ Y₀ b : ℕ → K,
+      let l := (Y₀ 0-v)/(2*(X₀ 0-a))
+      let X₁ := l^2-X₀ 0-a
+      HJet X₀ Y₀ b (σ g₂) ∧ y (row j) = ![X₀ 0,Y₀ 0,b 0] ∧
+      (∀ m, ‖X₀ m‖ ≤ ((p:ℝ)^3)^(m+1)) ∧ ‖Y₀ 0‖ ≤ ((p:ℝ)^3)^2 ∧ ‖b 0‖ ≤ (p:ℝ)^3 ∧
+      X₀ 0 ≠ a ∧ Y₀ 0^2 - 4*X₀ 0^3 + 2*(σ g₂/2)*X₀ 0 = v^2 - 4*a^3 + 2*(σ g₂/2)*a ∧
+      σ (x (.inr (.inr (j,true)))) * NormedSpace.exp r *
+        hValue (PowerSeries.map σ S * hExpSeries (hJetKernel X₀ (b 0))) q = σ (ρ j) ∧
+      jetShift X₀ q 0 = X₁ ∧ jetShift Y₀ q 0 = -Y₀ 0 + 2*l*(X₀ 0-X₁) ∧
+      jetShiftB b q 0 0 = b 0 - z (.inr (col j)) - l) 
+    (f : MvPolynomial (Unit × P L) F) (k : Fin d → ℕ)
+    (D J₀ bits l : ℕ) (H U G recv gain P₀ : ℝ)
+    (hd : f.totalDegree ≤ D) (hk : (∑ i, k i) ≤ J₀)
+    (hu₀ : 0 ≤ U) (hg₀ : 0 ≤ G)
+    (hgain : 0 < gain) (hpos : 0 ≤ P₀) (hrp : recv ≤ P₀)
+    (hbase : ∀ i, ‖σ (x i)‖ ≤ Real.exp U)
+    (hz₀ : ∀ j, ‖z (.inl j)‖ ≤ ((p:ℝ)^l)⁻¹ * (2:ℝ)^(-gain))
+    (hc₀ : ∀ i, ‖σ (c i)‖ ≤ ((p:ℝ)^l)⁻¹ * (2:ℝ)^(-gain))
+    (hrecv : bits*Real.log 2 + U*D + J₀*(G+2*U+Real.log p) ≤ recv*Real.log 2)
+    (hslope : H+2*U ≤ l*Real.log p) :
+    let T := psiChartSeries g₂ n row col S axis f
+    let W := chosenGeneratorField (I:=I) (J:=J) (n:F) g₂
+    let W' := fun i j => ∑ a, C (shearMatrix row col z a (e i)) * MvPolynomial.map σ (W a j)
+    let poly := jetCut ((chosenPsiSeries e row col W x (chosenTotalTerms T) (chosenTotalCoeff T)
+      chosenTotalIndex k).layer c) (seriesCutOrder gain P₀)
+    let raw := Q484.Local.letterCoeff f (rawPsiCoord x n g₂ c t row col e u
+      (fun j s => if s then ρ j else (ρ j)⁻¹) axis) k
+    (∀ i j, (W' i j).totalDegree ≤ 2) →
+    (∀ i j m, ‖(W' i j).coeff m‖ ≤ Real.exp G) →
+    (∀ h t m, ‖σ ((chosenTotalCoeff T h t).coeff m)‖ ≤ (2:ℝ)^bits * Real.exp (H*h)) →
+    ‖σ raw - eval z (MvPolynomial.map σ poly)‖ ≤ (2:ℝ)^(-40*P₀) ∧
+      ‖σ raw‖ ≤ (2:ℝ)^recv := by
+  intro T W W' poly raw he hw hcoeff
+  have hsum := directPsiRawActualSum x σ n g₂ z c t row col S y e u ρ axis p B hc hkernel hq hscalar
+    ht hS X₀ Y₀ b jet hx hy hb hg hz hstart hend hu hs hr h f k
+  refine psiRawTail p e row col W x (chosenTotalTerms T) (chosenTotalCoeff T) chosenTotalIndex k
+    c σ z raw J₀ 2 (fun i => D+2*i) G U ((p:ℝ)^l)⁻¹ recv gain P₀ hk ?_ hg₀ hu₀
+    (by positivity) hgain hpos hrp hbase hz₀ hc₀ ?_ he hw hsum
+  · intro i j _
+    exact (psiChartSeries_degree g₂ n row col S axis f i j).trans (by omega)
+  · intro i j _ m
+    refine psiRawTailPrice_nat _ p D 2 J₀ bits i 0 H U G l recv ?_ ?_ ?_
+    · simpa using hcoeff i j m
+    · simpa using hrecv
+    · simpa using hslope
+#print axioms psiRawActualTail
+end
+end Q484.Signed.Direct

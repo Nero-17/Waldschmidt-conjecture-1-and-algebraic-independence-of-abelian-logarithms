@@ -1,0 +1,258 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.ActualPolarLawAxes
+import Q484.HeightFull.ActualPolarLawByValues
+import Q484.HeightFull.ActualPolarLawChart
+import Q484.HeightFull.ActualPolarLawCross
+import Q484.HeightFull.ActualPolarLawDense
+import Q484.HeightFull.ActualPolarLawDenseValues
+import Q484.HeightFull.ActualPolarLawFixed
+import Q484.HeightFull.ActualPolarLawFromParameters
+import Q484.HeightFull.ActualPolarLawGeoOdd
+import Q484.HeightFull.ActualPolarLawIdentify
+import Q484.HeightFull.ActualPolarLawInstalledN7
+import Q484.HeightFull.ActualPolarLawLift
+import Q484.HeightFull.ActualPolarLawLiftBoth
+import Q484.HeightFull.ActualPolarLawLocal
+import Q484.HeightFull.ActualPolarLawMeet
+import Q484.HeightFull.ActualPolarLawNeighborhood
+import Q484.HeightFull.ActualPolarLawOpenMeet
+import Q484.HeightFull.ActualPolarLawOpenValues
+import Q484.HeightFull.ActualPolarLawOverlap
+import Q484.HeightFull.ActualPolarLawParam
+import Q484.HeightFull.ActualPolarLawPoint
+import Q484.HeightFull.ActualPolarLawPointCubic
+import Q484.HeightFull.ActualPolarLawProduct
+import Q484.HeightFull.ActualPolarLawProjection
+import Q484.HeightFull.ActualPolarLawPull
+import Q484.HeightFull.ActualPolarLawReads
+import Q484.HeightFull.ActualPolarLawRestrict
+import Q484.HeightFull.ActualPolarLawScheme
+import Q484.HeightFull.ActualPolarLawSecant
+import Q484.HeightFull.ActualPolarLawShared
+import Q484.HeightFull.ActualPolarLawSingleOpen
+import Q484.HeightFull.ActualPolarLawSixActual
+import Q484.HeightFull.ActualPolarLawSixActualAxis
+import Q484.HeightFull.ActualPolarLawSum
+import Q484.HeightFull.ActualPolarLawThree
+import Q484.HeightFull.ActualPolarLawUnits
+import Q484.HeightFull.ActualPolarLawUniversalN7
+import Q484.HeightFull.ActualPolarLawVVV
+import Q484.HeightFull.ActualPolarLawVVVApplied
+import Q484.HeightFull.ActualPolarLawVVVBase
+import Q484.HeightFull.ActualPolarLawVVVBaseOrigin
+import Q484.HeightFull.ActualPolarLawVVVChart
+import Q484.HeightFull.ActualPolarLawVVVCombined
+import Q484.HeightFull.ActualPolarLawVVVCoordinates
+import Q484.HeightFull.ActualPolarLawVVVCubic
+import Q484.HeightFull.ActualPolarLawVVVGeo
+import Q484.HeightFull.ActualPolarLawVVVIntegral
+import Q484.HeightFull.ActualPolarLawVVVNegative
+import Q484.HeightFull.ActualPolarLawVVVOdd
+import Q484.HeightFull.ActualPolarLawVVVOnPatch
+import Q484.HeightFull.ActualPolarLawVVVOpen
+import Q484.HeightFull.ActualPolarLawVVVOrigin
+import Q484.HeightFull.ActualPolarLawVVVProduct
+import Q484.HeightFull.ActualPolarLawVVVPull
+import Q484.HeightFull.ActualPolarLawVVVRead
+import Q484.HeightFull.ActualPolarLawVVVReal
+import Q484.HeightFull.ActualPolarLawVVVRealAxis
+import Q484.HeightFull.ActualPolarLawVVVSample
+import Q484.HeightFull.ActualPolarLawVVVShared
+import Q484.HeightFull.ActualPolarLawVVVSix
+import Q484.HeightFull.ActualPolarLawVVVSixAxis
+import Q484.HeightFull.ActualPolarLawVVVSpecial
+import Q484.HeightFull.ActualPolarLawVVVUniform
+import Q484.HeightFull.ActualPolarLawVieta
+import Q484.HeightFull.ActualPolarLawWitness
+import Q484.HeightFull.ActualPolarLawWitnessOpen
+import Q484.HeightFull.ActualPolarLawWitnessProduct
+import Q484.HeightFull.ActualPolarLawWitnessProj
+import Q484.HeightFull.ActualPolarLawWitnessSingle
+import Q484.HeightFull.ActualPolarMilne
+import Q484.HeightFull.ActualPolarNoPolynomial
+import Q484.HeightFull.ActualPolarNonzero
+import Q484.HeightFull.ActualPolarOpenedUniversalN7
+import Q484.HeightFull.ActualPolarOrigin
+import Q484.HeightFull.ActualPolarOverlap
+import Q484.HeightFull.ActualPolarPeriodEndN7
+import Q484.HeightFull.ActualPolarPeriodFactorN7
+import Q484.HeightFull.ActualPolarPeriodRealN7
+import Q484.HeightFull.ActualPolarRepOriginN7
+import Q484.HeightFull.ActualPolarSecant
+import Q484.HeightFull.ActualPolarSigmaInputN7
+import Q484.HeightFull.ActualPolarSigmaUniversalN7
+import Q484.HeightFull.ActualPolarSumMeet
+import Q484.HeightFull.ActualPolarTransition
+import Q484.HeightFull.ActualPolarUniformEndN7
+import Q484.HeightFull.ActualPolarUniformInputN7
+import Q484.HeightFull.ActualPolarUniformUniversalN7
+import Q484.HeightFull.ActualRank63Columns
+import Q484.HeightFull.ActualTorusFee
+import Q484.HeightFull.ActualTorusFeeWindowJoin
+import Q484.HeightFull.ActualTowerGroundRows
+import Q484.HeightFull.ActualUUU
+import Q484.HeightFull.ActualUUUAdd
+import Q484.HeightFull.ActualUUUAssoc
+import Q484.HeightFull.ActualUUUAssocOpen
+import Q484.HeightFull.ActualUUUChartCoord
+import Q484.HeightFull.ActualUUUChartTests
+import Q484.HeightFull.ActualUUUComplexTests
+import Q484.HeightFull.ActualUUUFromBase
+import Q484.HeightFull.ActualUUUHorizontal
+import Q484.HeightFull.ActualUUUOpen
+import Q484.HeightFull.ActualUUUOriginRule
+import Q484.HeightFull.ActualUUUOriginTests
+import Q484.HeightFull.ActualUUUPairCover
+import Q484.HeightFull.ActualUUUPolarSecant
+import Q484.HeightFull.ActualUUUPolarTangent
+import Q484.HeightFull.ActualUUUPolarTests
+import Q484.HeightFull.ActualUUUPullCubic
+import Q484.HeightFull.ActualUUURead
+import Q484.HeightFull.ActualUUUSecant
+import Q484.HeightFull.ActualUUUSecantOpen
+import Q484.HeightFull.ActualUUUSecantRule
+import Q484.HeightFull.ActualUUUSelect
+import Q484.HeightFull.ActualUUUSeparate
+import Q484.HeightFull.ActualUUUShared
+import Q484.HeightFull.ActualUUUSlope
+import Q484.HeightFull.ActualUUUTangent
+import Q484.HeightFull.ActualUUUUnified
+import Q484.HeightFull.ActualUUUUniformTests
+import Q484.HeightFull.ActualUUV
+import Q484.HeightFull.ActualUUVAll
+import Q484.HeightFull.ActualUUVBase
+import Q484.HeightFull.ActualUUVBaseZero
+import Q484.HeightFull.ActualUUVComputed
+import Q484.HeightFull.ActualUUVGround
+import Q484.HeightFull.ActualUUVInstall
+import Q484.HeightFull.ActualUUVInstallShared
+import Q484.HeightFull.ActualUUVInverse
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawAxes
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawByValues
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawChart
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawCross
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawDense
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawDenseValues
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawFixed
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawFromParameters
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawGeoOdd
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawIdentify
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawInstalledN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawLift
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawLiftBoth
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawLocal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawMeet
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawNeighborhood
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawOpenMeet
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawOpenValues
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawOverlap
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawParam
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawPoint
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawPointCubic
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawProduct
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawProjection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawPull
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawReads
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawRestrict
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawScheme
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawSecant
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawShared
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawSingleOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawSixActual
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawSixActualAxis
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawSum
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawThree
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawUnits
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawUniversalN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVV
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVApplied
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVBase
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVBaseOrigin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVChart
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVCombined
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVCoordinates
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVCubic
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVGeo
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVIntegral
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVNegative
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVOdd
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVOnPatch
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVOrigin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVProduct
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVPull
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVRead
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVReal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVRealAxis
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVSample
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVShared
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVSix
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVSixAxis
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVSpecial
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVVVUniform
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawVieta
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawWitness
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawWitnessOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawWitnessProduct
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawWitnessProj
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawWitnessSingle
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarMilne
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarNoPolynomial
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarNonzero
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarOpenedUniversalN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarOrigin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarOverlap
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarPeriodEndN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarPeriodFactorN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarPeriodRealN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarRepOriginN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarSecant
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarSigmaInputN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarSigmaUniversalN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarSumMeet
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarTransition
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarUniformEndN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarUniformInputN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarUniformUniversalN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualRank63Columns
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualTorusFee
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualTorusFeeWindowJoin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualTowerGroundRows
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUU
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUAdd
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUAssoc
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUAssocOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUChartCoord
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUChartTests
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUComplexTests
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUFromBase
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUHorizontal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUOriginRule
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUOriginTests
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUPairCover
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUPolarSecant
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUPolarTangent
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUPolarTests
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUPullCubic
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUURead
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUSecant
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUSecantOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUSecantRule
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUSelect
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUSeparate
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUShared
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUSlope
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUTangent
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUUnified
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUUUniformTests
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUV
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVAll
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVBase
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVBaseZero
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVComputed
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVGround
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVInstall
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVInstallShared
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualUUVInverse

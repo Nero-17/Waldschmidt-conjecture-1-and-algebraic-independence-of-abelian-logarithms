@@ -1,0 +1,160 @@
+import Q484.HeightFull.RankStopSectionChainUniform
+import Q484.HeightFull.RankStopSectionGroupData
+import Q484.HeightFull.RankStopSectionChainActual
+import Q484.HeightFull.RankStopSectionCoordinateCast
+import Q484.HeightFull.RankStopSectionChain
+import Q484.HeightFull.RankStopMassAxisRead
+import Q484.SingleCrystal.ChainRootAxisLaw
+namespace Q484.JointCrystal
+open Q484.Height Q484.Height.MarkedProjection WeierstrassCurve.Affine Q484.HeightGrid Q484.Height.SigmaPeriods
+open Q484.Mixed Q484.Height.ComplexFactor Q484.FourierCut Q484.Crystal Q484.Upper
+open scoped Classical
+noncomputable section
+set_option maxHeartbeats 4600000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] modeLabelsFintype
+open Q484.HeightFull Q484.Geometry Q484.AddSection Q484.AddGraph ManyNodeVectorModel
+
+open scoped CategoryTheory.MonObj
+attribute [local instance] sectionAlgebra
+variable {I E F K : Type} [LinearOrder I] [AddCommGroup E]
+    [Field K] [Field F] [Algebra K F]  [Algebra F ℂ] {N : ℕ} [NeZero N]
+    [NumberField K] [NumberField F]
+    (M₁ : ManyNodeVectorModel K)
+set_option quotPrecheck false
+local notation "A₀" => (M₁.A.pointsOver F)
+local notation "A₁" => (M₁.A.pointsOver F)
+variable
+    (P₀ Q : E) (hQ : N • Q = P₀)
+    (basis : killedBy N E ≃+ TorsionCoords I N)
+    {d : ℕ} [Fintype (Col I (PairIndex I))] [DecidableEq (Col I (PairIndex I))]
+    (idx : Fin d ≃ Col I (PairIndex I))
+local notation "G" => (Fin d → ZMod N)
+local notation "Lab" => Labels (upperMarks (I := I))
+
+local notation "Idx" => I ⊕ (Bool × Fin 2)
+open CategoryTheory AlgebraicGeometry Q484.Local Q484.AddChange Q484.Projection.ProjectiveChart Q484.Division
+theorem rankStopSectionGroupChain 
+    (β : killedBy N (M₁.A.pointsOver F) ≃+ ZMod N × ZMod N) [Fintype I] [DistribMulAction (F ≃ₐ[K] F) E]
+    [Algebra K ℂ] [IsScalarTower K F ℂ] [IsScalarTower ℚ F ℂ]
+
+    {a : K} (B : MarkedArchClassical M₁.E M₁.e M₁.s M₁.c a) (b : K)
+    (z t : I → ℂ) (centerValue : PairIndex I → ℂ)
+    (π : I → E →+ A₁)
+    (mult : ℕ)
+    (fixed : ∀ g : F ≃ₐ[K] F, g • P₀ = P₀)
+    (eq : ∀ (g : F ≃ₐ[K] F) i z, π i (g • z) = g • π i z)
+    (row : ∀ z, (basis z).1 = coordinateKilledBy N I β (torsionProjection N (AddMonoidHom.pi π) z))
+    (free : ∀ i (m : ℤ), m • π i P₀ = 0 → m = 0) (coeff : I → K)
+    (φ₁ : A₁ →+ Point ((markedShort a b).baseChange F))
+    (inj : Function.Injective φ₁)
+    (compat : ∀ z x y h, φ₁ z = .some x y h →
+      ∃ hy : z.toMul.left (⊥ : PrimeSpectrum F) ∈ M₁.e ⁻¹ᵁ U K 2, pivotRatios M₁.e 2 z hy = ![x,y,1])
+    (deg : M₁.E.degree = 1)
+    (ρ : M₁.A.pointsOver ℂ ≃+ Point (((markedShort a b).baseChange F).baseChange ℂ))
+    (hcast : ∀ y, ρ (restrictPoints M₁.A.variety (changeArrow (IsScalarTower.toAlgHom K F ℂ)) y) =
+      complexPointEmbedding (markedShort a b) F (φ₁ y))
+    (C : EllipticChart Lab) (hz : C.ζ = B.ζ)
+    (chart : ∀ i, WindowChart C B.periods B.Λ B.quasi i (markedShort a b) F)
+    (hu : ∀ i x, (chart i).u x = ρ (B.projC x))
+    (imag : K) (Y : ∀ i, Lab i → K)
+    (hi : algebraMap K ℂ imag = Complex.I)
+    (hg : algebraMap K ℂ a = C.g₂)
+    (hY : ∀ i j, algebraMap K ℂ (Y i j) = C.Y (C.q i j))
+    (hq : ∀ i, complexPointEmbedding (markedShort a b) F (φ₁ (π i (mult • Q))) = ρ (B.projC (z i / N)))
+    (hm : ∀ v : ℤ × ℤ, complexPointEmbedding (markedShort a b) F (φ₁ (β.symm (v.1,v.2)).val) =
+      ρ (B.projC (B.Λ v / N)))
+    (marks : I → schemePoints M₁.A.variety (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec (.of K)))))
+    (mark : ∀ i : I, upperMarks i → A₁)
+    (markEq : ∀ i j, mark i j = restrictPoints M₁.A.variety (fieldPointArrow K F) (marks j.val))
+    {Tor : ∀ i : I, upperMarks i → Type} [∀ i j, AddCommGroup (Tor i j)]
+    [∀ i j, DistribMulAction (F ≃ₐ[K] F) (Tor i j)]
+    (πT : ∀ i j, Tor i j →+ M₁.A.pointsOver F) (κ : ∀ i j, (πT i j).ker ≃+ Additive Fˣ)
+    (S : ∀ i j, M₁.A.pointsOver F → Tor i j) (hs : ∀ i j b, πT i j (S i j b) = b)
+    (liftT : ∀ i j, E →+ Tor i j)
+    (projT : ∀ i j z, πT i j (liftT i j z) = π i z)
+    (hl : ∀ (g : F ≃ₐ[K] F) i j z, liftT i j (g • z) = g • liftT i j z)
+    (section_map : ∀ (g : F ≃ₐ[K] F) i j b, b ≠ 0 → b ≠ mark i j → b ≠ -mark i j →
+      g • S i j b = S i j (g • b))
+    (kernel_map : ∀ (g : F ≃ₐ[K] F) i j (x y : (πT i j).ker), g • x.val = y.val →
+      g ((κ i j x).toMul : F) = ((κ i j y).toMul : F)) 
+
+    (hn : ∀ i j, mark i j ≠ 0)
+    (hp : ∀ i j, ρ (B.projC (C.q (.inl i) j)) = complexPointEmbedding (markedShort a b) F (φ₁ (mark i j)))
+    (he : ∀ (g : F ≃ₐ[K] F) (y : A₁), φ₁ (g • y) = Point.map (W' := markedShort a b) g.toAlgHom (φ₁ y))
+    (D : SigmaExtension (Point ((markedShort a b).baseChange F)) F)
+    (hS : C.S = B.S) :
+    let u := ρ.toAddMonoidHom.comp B.projC
+    let embedF := complexPointEmbedding (markedShort a b) F
+    let log := fun x => Function.invFun u (embedF x)
+    let law : ∀ x, u (log x) = embedF x := fun x =>
+      Function.invFun_eq ((show Function.Surjective u from ρ.surjective.comp B.onto) (embedF x))
+    let ev : ∀ x, u x = 0 ↔ ∃ v, B.Λ v = x := by
+      intro x
+      change ρ (B.projC x) = 0 ↔ _
+      rw [map_eq_zero_iff ρ ρ.injective,B.exactness]
+    let sigma : SigmaPeriods C.S B.Λ B.quasi := by rw [hS]; exact B.h
+    ∀ (realize : ∀ x y v, algebraMap F ℂ ((D.μ x y v).toMul : F) =
+      sigmaMultiply C.S (log x) (log y) (log v))
+    (hμ : ∀ i j a b, κ i j ⟨S i j a + S i j b - S i j (a+b), by
+      change πT i j _ = 0
+      rw [map_sub,map_add,hs,hs,hs,sub_self]⟩ = D.μ (φ₁ a) (φ₁ b) (φ₁ (mark i j)))
+,
+    let lift := fun i j => (D.sectionLift (φ₁ (mark i j)) (πT i j) (κ i j) (S i j) (hs i j) φ₁ (hμ i j)).comp (liftT i j)
+    let q := fun (i : I) (j : upperMarks i) => C.q (.inl i) j
+    let w := fun i j => q i j / N
+    let V := D.coordinates embedF u C.S log law realize sigma ev
+    (∀ i j (x : TorsionCoords I N) (v : ℤ × ℤ), ((v.1 : ZMod N),(v.2 : ZMod N)) = x.1 i →
+      V.value (φ₁ (mark i j)) (lift i j (basis.symm x).val) (B.Λ v / N) (q i j) =
+        Complex.exp (-(B.quasi v * w i j) + ((x.2 ⟨(i,j.val),j.property⟩).val : ℂ) *
+          (2 * Real.pi * Complex.I / N))) →
+
+    (∀ i j, V.value (φ₁ (mark i j)) (lift i j (mult • Q)) (z i / N) (q i j) =
+      Complex.exp (centerExtend centerValue (.inl i) j / N - t i / N * q i j)) →
+
+    let U₁ := AddSubgroup.zmultiples Q ⊔ killedBy N E
+    letI := rankStopSectionAction N Q (fun g : F ≃ₐ[K] F => by rw [hQ,fixed])
+    let cQ : U₁ := ⟨Q,le_sup_left (a:=AddSubgroup.zmultiples Q) (b:=killedBy N E)
+      (AddSubgroup.mem_zmultiples_iff.mpr ⟨1,one_smul ℤ Q⟩)⟩
+    let cR := N • cQ
+    let π' := fun i => (π i).comp U₁.subtype
+    let tors := (rankStopSectionTorsion N Q).trans basis
+    let lift' := fun i j => (liftT i j).comp U₁.subtype
+    ∀ (h : I → U₁ →+ M₁.E.ambientPoints F)
+    (proj : ∀ i x, M₁.E.project _ (h i x) = π i x.val)
+    (beta : ∀ i, rankArchTorusSectionBeta M₁.E M₁.e M₁.s M₁.c M₁.k (h i cR) = algebraMap K F (coeff i))
+    (hR : ∀ i, restrictPoints M₁.E.total (changeArrow (IsScalarTower.toAlgHom K F ℂ)) (h i (mult • cR)) =
+      B.expV (z i,t i)),
+    let pv := AddMonoidHom.pi h
+    let vec := vector M₁ M₁ β β pv
+    let tor := fun (r : ZMod N) z (_ : Fin 2 → A₀) (y : Fin 2 → A₁) =>
+      hpMarkedTor πT κ S hs (fun i j => lift' i j) r z (fun _ => y)
+    let base := AddMonoidHom.pi π'
+    let div : N • (mult • cQ) = mult • cR := smul_comm _ _ _
+    (∀ i j x y, algebraMap F ℂ ((κ i j ⟨S i j x + S i j y - S i j (x+y), by
+      change πT i j _ = 0
+      rw [map_sub,map_add,hs,hs,hs,sub_self]⟩).toMul : F) =
+      sigmaMultiply C.S (log (φ₁ x)) (log (φ₁ y)) (log (φ₁ (mark i j)))) ∧
+    (∀ a', (tors a').1 = coordinateKilledBy N I β (torsionProjection N base a')) ∧
+    ChainDoubleInput (mult • cR) (mult • cQ) div tors β β idx (twistPeriods B.Λ B.quasi) (twistPeriods B.Λ B.quasi)
+      (twistLiftColumns z t) centerValue (fun _ => C) (fun _ => B.periods) imag (fun _ => a) Y
+      (markedShort a b) (markedShort a b) base mark φ₁ φ₁ vec tor (IsScalarTower.toAlgHom ℚ F ℂ) := by
+  letI := rankStopSectionAction N Q (fun g : F ≃ₐ[K] F => by rw [hQ,fixed])
+  intro u embedF log law ev sigma realize hμ lift q w V ht center U₁ cQ cR π' tors lift' h proj beta hR
+  intro pv vec tor base div
+  obtain ⟨pr,hpV,πeq,act,hr⟩ := rankStopSectionGroupData M₁.E M₁.e M₁.s M₁.c a B M₁.k
+    (IsScalarTower.toAlgHom K F ℂ) deg M₁.hc M₁.hs N Q P₀ hQ fixed π eq basis β row free coeff h proj beta
+  refine rankStopSectionChainUniform M₁ (mult • cR) (mult • cQ) div tors idx β B b z t centerValue
+    π' pr φ₁ inj compat deg ρ hcast C hz chart hu imag Y hi hg hY hq hm marks mark markEq pv hpV πeq
+    πT κ S hs lift' (fun i j x => (projT i j x.val).trans (πeq i x))
+    (fun g i j x => hl g i j x.val) section_map kernel_map hn hp he hR D hS realize hμ ?_ center
+  intro i j x v hv
+  have e : ((tors.symm x).val : E) = (basis.symm x).val :=
+    congrArg (fun y : killedBy N E => y.val) ((rankStopSectionTorsion N Q).apply_symm_apply (basis.symm x))
+  change V.value _ (lift i j ((tors.symm x).val : E)) _ _ = _
+  rw [e]
+  exact ht i j x v hv
+#print axioms rankStopSectionGroupChain
+end
+end Q484.JointCrystal

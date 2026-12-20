@@ -1,0 +1,1 @@
+import Mathlib\n#check Matrix.rank_add_le\n#check LinearMap.rank_add_le\n#check Matrix.rank_mul_le_left\n#check Matrix.rank_mul_le_right\n

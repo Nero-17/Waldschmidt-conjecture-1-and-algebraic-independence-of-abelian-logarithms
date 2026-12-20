@@ -1,0 +1,108 @@
+import Q484.HeightFull.MarkedUnitSectionLift
+import Q484.HeightFull.MarkedUnitSectionBaseChange
+import Q484.HeightFull.MarkedUnitSigmaOrbit
+import Q484.HeightFull.MarkedUnitSigmaRow
+import Q484.HeightFull.MarkedUnitOrbitMultiple
+import Q484.HeightComplex.PoleTorValue
+namespace Q484.HeightFull
+open Q484.Height Q484.Height.MarkedUnit Q484.HeightGrid Q484.Local Q484.AddChange
+open scoped Classical
+set_option maxHeartbeats 2400000
+variable {K C : Type} [Field K] [NumberField K] [Algebra K ℂ] [AddCommGroup C]
+    {g₂ g₃ : K}
+
+open Q484.Height.MarkedProjection
+open Q484.Crystal
+theorem markedLiftOrbit {I : Type} [LinearOrder I] [Finite I] {J : I → Type} [∀ i, Finite (J i)]
+    (height : (markedShort g₂ g₃).Point → ℝ) (cost : ℝ)
+    (E : SigmaExtension (markedShort g₂ g₃).Point K)
+    (q : ∀ i, J i → (markedShort g₂ g₃).Point) (A₀ : (markedShort g₂ g₃).Point) (hA : addOrderOf A₀ = 0)
+    (hq : ∀ i k, q i k ≠ 0) (hr : ∀ i k, markedY (q i k) ≠ 0) (H₀ : Type) [AddCommGroup H₀] (φ₀ : H₀ →+ (markedShort g₂ g₃).Point)
+    (T₀ : ∀ i, J i → Type) [∀ i k, AddCommGroup (T₀ i k)]
+    (pr₀ : ∀ i k, T₀ i k →+ H₀) (κ₀ : ∀ i k, (pr₀ i k).ker ≃+ Additive Kˣ)
+    (s₀ : ∀ i k, H₀ → T₀ i k) (hs₀ : ∀ i k a, pr₀ i k (s₀ i k a) = a)
+    (x₀ : ∀ i k, T₀ i k)
+    {S A X Y ζ : ℂ → ℂ} (disc : SlopeDisc S A X Y ζ ⊤)
+    (ι : (markedShort g₂ g₃).Point →+ C) (proj : ℂ →+ C)
+    {Λ quasi : ℤ × ℤ →+ ℂ} (h : SigmaPeriods S Λ quasi)
+    (exactness : ∀ z, proj z = 0 ↔ ∃ a, Λ a = z)
+    (log : (markedShort g₂ g₃).Point → ℂ) (law : ∀ a, proj (log a) = ι a)
+    (realize : ∀ a b c, algebraMap K ℂ ((E.μ a b c).toMul : K) =
+      sigmaMultiply S (log a) (log b) (log c))
+    (simple : ∀ z, S z = 0 → deriv S z ≠ 0)
+    (ode : ∀ v, S v ≠ 0 → deriv Y v = 6 * X v ^ 2 - algebraMap K ℂ g₂ / 2) :
+    ∃ bound : ℝ, 0 ≤ bound ∧
+
+      ∀ (F : Type) [Field F] [NumberField F] [Algebra K F] [Algebra F ℂ],
+      let σ := algebraMap K F
+      let j := markedMapPoint σ g₂ g₃
+      let B := (markedShort (σ g₂) (σ g₃)).Point
+      ∀ (D : SigmaExtension B F) (ι' : B →+ C) (log' : B → ℂ),
+      (∀ z, algebraMap F ℂ (σ z) = algebraMap K ℂ z) →
+      (∀ a, ι' (j a) = ι a) → (∀ a, proj (log' a) = ι' a) →
+      (∀ a b c, algebraMap F ℂ ((D.μ a b c).toMul : F) =
+        sigmaMultiply S (log' a) (log' b) (log' c)) →
+      (∀ a z, proj z = ι' a → a ≠ 0 → S z ≠ 0) →
+      (∀ a z, proj z = ι' a → a ≠ 0 → algebraMap F ℂ (markedX a) = X z) →
+      (∀ a z, proj z = ι' a → a ≠ 0 → algebraMap F ℂ (markedY a) = Y z) →
+      ∀ hF : B → ℝ, (∀ a, hF (j a) = height a) → (∀ x, 0 ≤ hF x) →
+        (∀ (n : ℕ) x, hF (n • x) = (n : ℝ)^2 * hF x) →
+        (∀ x y, hF (x+y) + hF (x-y) = 2*hF x + 2*hF y) →
+        (∀ x, affineHeight (fun _ : Unit => markedX x) ≤ 2*hF x + cost) →
+      ∀ (U H : Type) [AddCommGroup U] [AddCommGroup H] (φ : H →+ B),
+      Function.Injective φ →
+      ∀ (r : ∀ i, J i → H) (T : ∀ i, J i → Type) [∀ i k, AddCommGroup (T i k)]
+        (pr : ∀ i k, T i k →+ H) (κ : ∀ i k, (pr i k).ker ≃+ Additive Fˣ)
+        (s : ∀ i k, H → T i k) (hs : ∀ i k a, pr i k (s i k a) = a)
+        (lift : ∀ i k, U →+ T i k)
+        (basePt : U → I → H),
+      (∀ i k z, pr i k (lift i k z) = basePt z i) →
+      (∀ i k a b, κ i k ⟨s i k a + s i k b - s i k (a+b), by
+        change pr i k _ = 0
+        rw [map_sub,map_add,hs,hs,hs,sub_self]⟩ = D.μ (φ a) (φ b) (φ (r i k))) →
+      (∀ i k, φ (r i k) = j (q i k)) →
+      ∀ (p x : U) (N n : ℕ) [NeZero N] (basis : killedBy N U ≃+ TorsionCoords I N)
+        (β : killedBy N H ≃+ ZMod N × ZMod N) (f : Col I (PairIndex I) ≃ Fin n),
+      N • x = p →
+      ∀ (e : H₀ →+ H) (t : ∀ i k, T₀ i k →+ T i k),
+      (∀ a, φ (e a) = j (φ₀ a)) →
+      (∀ i k, t i k (x₀ i k) = lift i k p) →
+      (∀ i k a, e (pr₀ i k a) = pr i k (t i k a)) →
+      (∀ i k u, t i k ((κ₀ i k).symm (Additive.ofMul u)).val =
+        ((κ i k).symm (Additive.ofMul (Units.map σ.toMonoidHom u))).val) →
+      (∀ i k, t i k (s₀ i k (pr₀ i k (x₀ i k))) = s i k (e (pr₀ i k (x₀ i k)))) →
+      ∀ y : Multiplicative (Fin n → ZMod N),
+      let row := hpOrbitInput x basis β f.symm y
+      let tor := hpMarkedTor pr κ s hs (fun i k => lift i k) row.1 row.2.1 row.2.2
+      Good (combined (basePt row.2.1) row.2.2) (marks r) →
+      ∀ i k, jointEnvelope (fun z => tor i k = z ∨ (tor i k)⁻¹ = z) bound := by
+  let Y₀ : ∀ i k, E.Point (q i k) := fun i k => ⟨φ₀ (pr₀ i k (x₀ i k)),
+    Additive.ofMul (markedCoordinate (pr₀ i k) (κ₀ i k) (s₀ i k) (hs₀ i k) (x₀ i k))⟩
+  obtain ⟨b,hb,works⟩ := markedSigmaOrbit height cost E q A₀ hA hq hr Y₀ disc ι proj h
+    exactness log law realize simple ode
+  refine ⟨b,hb,?_⟩
+  intro F _ _ _ _ σ j B D ι' log' comp comm law' realize' nz hp hy
+    hF base nonneg scale parallelogram comparison U H _ _ φ inj r T instT pr κ s hs lift basePt
+    hl hμ he p x N n _ basis β f div e t ec tx tp tk ts
+  letI := instT
+  let ψ := fun i k => D.sectionLift (φ (r i k)) (pr i k) (κ i k) (s i k) (hs i k) φ (hμ i k)
+  refine works F D ι' log' comp comm law' realize' nz hp hy hF base nonneg scale parallelogram
+    comparison U H φ inj r T pr κ s hs lift ψ basePt hl (fun _ _ _ => rfl) ?_ ?_ he p x N n
+    basis β f div ?_ ?_
+  · intro i k a
+    have hker := D.sectionLift_kernel (φ (r i k)) (pr i k) (κ i k) (s i k) (hs i k) φ
+      (hμ i k) ((κ i k).symm a)
+    rw [AddEquiv.apply_symm_apply] at hker
+    exact hker
+  · intro i k c _ _ _
+    exact D.sectionLift_section _ _ _ _ _ _ (hμ i k) c
+  · intro i k
+    change φ (pr i k (lift i k p)) = j (φ₀ (pr₀ i k (x₀ i k)))
+    rw [← tx,← tp,ec]
+  · intro i k
+    rw [← tx]
+    exact markedCoordinate_baseChange (pr₀ i k) (κ₀ i k) (s₀ i k) (hs₀ i k)
+      (pr i k) (κ i k) (s i k) (hs i k) σ e (t i k) (tk i k) (x₀ i k) (tp i k _) (ts i k)
+
+#print axioms markedLiftOrbit
+end Q484.HeightFull

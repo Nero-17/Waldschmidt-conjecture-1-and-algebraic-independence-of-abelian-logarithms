@@ -1,0 +1,258 @@
+import Q484.Checker.Tools
+import Q484.SignedFull.ChosenPhaseWaveRows22
+import Q484.SignedFull.ChosenPricedWaveRows22
+import Q484.SignedFull.ChosenRankedWaveRows22
+import Q484.SignedFull.ChosenRightOrbitRows22
+import Q484.SignedFull.ChosenSampledOrbitRows22
+import Q484.SignedFull.ChosenSampledWaveRows22
+import Q484.SignedFull.ChosenStageLetterBudgetRows22
+import Q484.SignedFull.ClearSlice
+import Q484.SignedFull.ClearSliceTerms
+import Q484.SignedFull.CommonPhysicalCorrected
+import Q484.SignedFull.CommonPhysicalModels
+import Q484.SignedFull.CommonPhysicalNearby
+import Q484.SignedFull.CommonRegisterFamily
+import Q484.SignedFull.CountFromFixedPeriods
+import Q484.SignedFull.DirectActualLetterClear
+import Q484.SignedFull.DirectChartClears
+import Q484.SignedFull.DirectChartMass
+import Q484.SignedFull.DirectChartMassCost
+import Q484.SignedFull.DirectChosenBudget
+import Q484.SignedFull.DirectChosenDiscMultiplier
+import Q484.SignedFull.DirectChosenDiscMultiplierAt
+import Q484.SignedFull.DirectChosenFrame
+import Q484.SignedFull.DirectChosenFrameNodes
+import Q484.SignedFull.DirectChosenGridBound
+import Q484.SignedFull.DirectChosenIdealMass
+import Q484.SignedFull.DirectChosenIdealMassAt
+import Q484.SignedFull.DirectChosenIdealMultiplier
+import Q484.SignedFull.DirectChosenIdealMultiplierAt
+import Q484.SignedFull.DirectChosenIdealOrbit
+import Q484.SignedFull.DirectChosenMultiplier
+import Q484.SignedFull.DirectChosenOrbitPrecise
+import Q484.SignedFull.DirectChosenOrbitPreciseAt
+import Q484.SignedFull.DirectChosenOrbitUnion
+import Q484.SignedFull.DirectChosenOrbitUnionAt
+import Q484.SignedFull.DirectChosenRegister
+import Q484.SignedFull.DirectChosenRegisterArch
+import Q484.SignedFull.DirectChosenRegisterArchAt
+import Q484.SignedFull.DirectChosenRegisterAt
+import Q484.SignedFull.DirectChosenRegisterOrbit
+import Q484.SignedFull.DirectChosenRegisterOrbitAt
+import Q484.SignedFull.DirectChosenRegisterRank
+import Q484.SignedFull.DirectChosenRegisterRankAt
+import Q484.SignedFull.DirectChosenSampled
+import Q484.SignedFull.DirectChosenSampledMass
+import Q484.SignedFull.DirectChosenScale
+import Q484.SignedFull.DirectChosenSplitMass
+import Q484.SignedFull.DirectChosenSplitMultiplier
+import Q484.SignedFull.DirectChosenTrace
+import Q484.SignedFull.DirectChosenTraceAt
+import Q484.SignedFull.DirectChosenWideMass
+import Q484.SignedFull.DirectChosenWideMultiplier
+import Q484.SignedFull.DirectEtaPhysicalPrice
+import Q484.SignedFull.DirectExpandedDegree
+import Q484.SignedFull.DirectExpandedPrec
+import Q484.SignedFull.DirectFinalJetCanonical
+import Q484.SignedFull.DirectFinalJetCoeff
+import Q484.SignedFull.DirectFinalJetConvApprox
+import Q484.SignedFull.DirectFinalJetConvClose
+import Q484.SignedFull.DirectFinalJetConvDegree
+import Q484.SignedFull.DirectFinalJetConvIdeal
+import Q484.SignedFull.DirectFinalJetConvSeries
+import Q484.SignedFull.DirectFinalJetConvSum
+import Q484.SignedFull.DirectFinalJetCost
+import Q484.SignedFull.DirectFinalJetEnvelope
+import Q484.SignedFull.DirectFinalJetExpSeries
+import Q484.SignedFull.DirectFinalJetExtra
+import Q484.SignedFull.DirectFinalJetExtraCost
+import Q484.SignedFull.DirectFinalJetExtraDegree
+import Q484.SignedFull.DirectFinalJetExtraFee
+import Q484.SignedFull.DirectFinalJetExtraIdeal
+import Q484.SignedFull.DirectFinalJetExtraMass
+import Q484.SignedFull.DirectFinalJetExtraRadius
+import Q484.SignedFull.DirectFinalJetFactorial
+import Q484.SignedFull.DirectFinalJetField
+import Q484.SignedFull.DirectFinalJetFieldMass
+import Q484.SignedFull.DirectFinalJetFixedIdeal
+import Q484.SignedFull.DirectFinalJetFixedIdealAxis
+import Q484.SignedFull.DirectFinalJetFrame
+import Q484.SignedFull.DirectFinalJetIntegralInputs
+import Q484.SignedFull.DirectFinalJetInterpolation
+import Q484.SignedFull.DirectFinalJetManyActual
+import Q484.SignedFull.DirectFinalJetManyAll
+import Q484.SignedFull.DirectFinalJetManyApprox
+import Q484.SignedFull.DirectFinalJetManyBound
+import Q484.SignedFull.DirectFinalJetManyChosen
+import Q484.SignedFull.DirectFinalJetManyCoherent
+import Q484.SignedFull.DirectFinalJetManyFixed
+import Q484.SignedFull.DirectFinalJetManyIdeal
+import Q484.SignedFull.DirectFinalJetManyIntegral
+import Q484.SignedFull.DirectFinalJetManyMass
+import Q484.SignedFull.DirectFinalJetManyMixed
+import Q484.SignedFull.DirectFinalJetManyPost
+import Q484.SignedFull.DirectFinalJetManyPrecise
+import Q484.SignedFull.DirectFinalJetManyPriced
+import Q484.SignedFull.DirectFinalJetManyProduct
+import Q484.SignedFull.DirectFinalJetManyPsi
+import Q484.SignedFull.DirectFinalJetManyReference
+import Q484.SignedFull.DirectFinalJetManyRotated
+import Q484.SignedFull.DirectFinalJetManySeries
+import Q484.SignedFull.DirectFinalJetManySigned
+import Q484.SignedFull.DirectFinalJetManySource
+import Q484.SignedFull.DirectFinalJetManySum
+import Q484.SignedFull.DirectFinalJetManySumIdeal
+import Q484.SignedFull.DirectFinalJetManySumMass
+import Q484.SignedFull.DirectFinalJetManyTarget
+import Q484.SignedFull.DirectFinalJetManyUniform
+import Q484.SignedFull.DirectFinalJetManyWeighted
+import Q484.SignedFull.DirectFinalJetManyWeightedDegree
+import Q484.SignedFull.DirectFinalJetManyWeightedIdeal
+import Q484.SignedFull.DirectFinalJetManyWeightedMass
+import Q484.SignedFull.DirectFinalJetMap
+import Q484.SignedFull.DirectFinalJetMarkedAffine
+import Q484.SignedFull.DirectFinalJetMarkedPsi
+import Q484.SignedFull.DirectFinalJetMass
+import Q484.SignedFull.DirectFinalJetMatrix
+import Q484.SignedFull.DirectFinalJetMatrixBound
+import Q484.SignedFull.DirectFinalJetOrigin
+import Q484.SignedFull.DirectFinalJetPderiv
+import Q484.SignedFull.DirectFinalJetPolyHeight
+import Q484.SignedFull.DirectFinalJetPolynomial
+import Q484.SignedFull.DirectFinalJetPolynomialMass
+import Q484.SignedFull.DirectFinalJetPost
+import Q484.SignedFull.DirectFinalJetPostActual
+import Q484.SignedFull.DirectFinalJetPostBudget
+import Q484.SignedFull.DirectFinalJetProduct
+import Q484.SignedFull.DirectFinalJetProductDegree
+import Q484.SignedFull.DirectFinalJetProductHeight
+import Q484.SignedFull.DirectFinalJetProductMass
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ChosenPhaseWaveRows22
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ChosenPricedWaveRows22
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ChosenRankedWaveRows22
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ChosenRightOrbitRows22
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ChosenSampledOrbitRows22
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ChosenSampledWaveRows22
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ChosenStageLetterBudgetRows22
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ClearSlice
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.ClearSliceTerms
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.CommonPhysicalCorrected
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.CommonPhysicalModels
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.CommonPhysicalNearby
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.CommonRegisterFamily
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.CountFromFixedPeriods
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectActualLetterClear
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChartClears
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChartMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChartMassCost
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenBudget
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenDiscMultiplier
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenDiscMultiplierAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenFrame
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenFrameNodes
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenGridBound
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenIdealMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenIdealMassAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenIdealMultiplier
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenIdealMultiplierAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenIdealOrbit
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenMultiplier
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenOrbitPrecise
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenOrbitPreciseAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenOrbitUnion
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenOrbitUnionAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegister
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegisterArch
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegisterArchAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegisterAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegisterOrbit
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegisterOrbitAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegisterRank
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenRegisterRankAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenSampled
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenSampledMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenScale
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenSplitMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenSplitMultiplier
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenTrace
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenTraceAt
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenWideMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectChosenWideMultiplier
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectEtaPhysicalPrice
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectExpandedDegree
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectExpandedPrec
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetCanonical
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetCoeff
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetConvApprox
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetConvClose
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetConvDegree
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetConvIdeal
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetConvSeries
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetConvSum
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetCost
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetEnvelope
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExpSeries
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExtra
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExtraCost
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExtraDegree
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExtraFee
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExtraIdeal
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExtraMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetExtraRadius
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetFactorial
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetField
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetFieldMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetFixedIdeal
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetFixedIdealAxis
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetFrame
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetIntegralInputs
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetInterpolation
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyActual
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyAll
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyApprox
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyBound
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyChosen
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyCoherent
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyFixed
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyIdeal
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyIntegral
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyMixed
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyPost
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyPrecise
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyPriced
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyProduct
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyPsi
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyReference
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyRotated
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManySeries
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManySigned
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManySource
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManySum
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManySumIdeal
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManySumMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyTarget
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyUniform
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyWeighted
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyWeightedDegree
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyWeightedIdeal
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetManyWeightedMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetMap
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetMarkedAffine
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetMarkedPsi
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetMatrix
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetMatrixBound
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetOrigin
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetPderiv
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetPolyHeight
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetPolynomial
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetPolynomialMass
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetPost
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetPostActual
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetPostBudget
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetProduct
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetProductDegree
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetProductHeight
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectFinalJetProductMass

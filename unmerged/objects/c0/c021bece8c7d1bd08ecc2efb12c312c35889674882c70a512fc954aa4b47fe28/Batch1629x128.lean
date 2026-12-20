@@ -1,0 +1,258 @@
+import Q484.Checker.Tools
+import Q484.Crystal.ExceptionNeroFirstIntegralPlaces
+import Q484.Crystal.ExceptionNeroFirstKernelExcluded
+import Q484.Crystal.ExceptionNeroFirstLiftIntrinsic
+import Q484.Crystal.ExceptionNeroFirstLiftSquare
+import Q484.Crystal.ExceptionNeroFirstManyAlgebraic
+import Q484.Crystal.ExceptionNeroFirstManyAtThree
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeArea23
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeData
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeDataFinite
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeFunctor
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeFunctorFinite
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeJointFinite
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeLayers
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeLayersFinite
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeLocal23
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeMarked
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeMarkedFinite
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeSections23
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeSectionsArea23
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeUnit
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeVelu
+import Q484.Crystal.ExceptionNeroFirstManyAtThreeVeluFinite
+import Q484.Crystal.ExceptionNeroFirstManyBettiEquality
+import Q484.Crystal.ExceptionNeroFirstManyBettiQuotients
+import Q484.Crystal.ExceptionNeroFirstManyCanonicalFiber
+import Q484.Crystal.ExceptionNeroFirstManyCohomology
+import Q484.Crystal.ExceptionNeroFirstManyEquality
+import Q484.Crystal.ExceptionNeroFirstManyFromLie
+import Q484.Crystal.ExceptionNeroFirstManyIntegral
+import Q484.Crystal.ExceptionNeroFirstManyIntegralCM
+import Q484.Crystal.ExceptionNeroFirstManyIntegralLift
+import Q484.Crystal.ExceptionNeroFirstManyLieQuotients
+import Q484.Crystal.ExceptionNeroFirstManyLiftAlgebraic
+import Q484.Crystal.ExceptionNeroFirstManyLiftCohomology
+import Q484.Crystal.ExceptionNeroFirstManyLiftEquality
+import Q484.Crystal.ExceptionNeroFirstManyLiftNative
+import Q484.Crystal.ExceptionNeroFirstManyLower
+import Q484.Crystal.ExceptionNeroFirstManyOriginal
+import Q484.Crystal.ExceptionNeroFirstManyPhysical
+import Q484.Crystal.ExceptionNeroFirstManyQuotients
+import Q484.Crystal.ExceptionNeroFirstManySameFiber
+import Q484.Crystal.ExceptionNeroFirstManyTowerFiber
+import Q484.Crystal.ExceptionNeroFirstManyTowerMarked
+import Q484.Crystal.ExceptionNeroFirstManyTowerNative
+import Q484.Crystal.ExceptionNeroFirstManyTraceLift
+import Q484.Crystal.ExceptionNeroFirstManyUpper
+import Q484.Crystal.ExceptionNeroFirstMarkedPull
+import Q484.Crystal.ExceptionNeroFirstOverKernel
+import Q484.Crystal.ExceptionNeroFirstPeriodCMRoot
+import Q484.Crystal.ExceptionNeroFirstPeriodChart
+import Q484.Crystal.ExceptionNeroFirstPeriodDegreeFamily
+import Q484.Crystal.ExceptionNeroFirstPeriodDegreeNative
+import Q484.Crystal.ExceptionNeroFirstPeriodIndependent
+import Q484.Crystal.ExceptionNeroFirstPeriodKill
+import Q484.Crystal.ExceptionNeroFirstPeriodLie
+import Q484.Crystal.ExceptionNeroFirstPeriodLong
+import Q484.Crystal.ExceptionNeroFirstPeriodMarkKernel
+import Q484.Crystal.ExceptionNeroFirstPeriodMarkNative
+import Q484.Crystal.ExceptionNeroFirstPeriodOrientationFamily
+import Q484.Crystal.ExceptionNeroFirstPeriodParameter
+import Q484.Crystal.ExceptionNeroFirstPeriodScaledInput
+import Q484.Crystal.ExceptionNeroFirstPeriodTower
+import Q484.Crystal.ExceptionNeroFirstPhysical
+import Q484.Crystal.ExceptionNeroFirstQuadraticPeriod
+import Q484.Crystal.ExceptionNeroFirstQuaternionBasis
+import Q484.Crystal.ExceptionNeroFirstQuaternionUpper
+import Q484.Crystal.ExceptionNeroFirstQuotientAction
+import Q484.Crystal.ExceptionNeroFirstQuotientNatural
+import Q484.Crystal.ExceptionNeroFirstRedEnd
+import Q484.Crystal.ExceptionNeroFirstRowArrow
+import Q484.Crystal.ExceptionNeroFirstSourceRat
+import Q484.Crystal.ExceptionNeroFirstSpectrumAtg
+import Q484.Crystal.ExceptionNeroFirstTangent
+import Q484.Crystal.ExceptionNeroFirstTensorPlaces
+import Q484.Crystal.ExceptionNeroFirstTowerBetti
+import Q484.Crystal.ExceptionNeroFirstTowerEta
+import Q484.Crystal.ExceptionNeroFirstTowerEtaArch
+import Q484.Crystal.ExceptionNeroFirstTowerFamily
+import Q484.Crystal.ExceptionNeroFirstTowerMarked
+import Q484.Crystal.ExceptionNeroFirstTowerProjection
+import Q484.Crystal.ExceptionNeroFirstTwoForms
+import Q484.Crystal.ExceptionNeroFirstVeluActualGood
+import Q484.Crystal.ExceptionNeroFirstVeluAffine
+import Q484.Crystal.ExceptionNeroFirstVeluArchPer
+import Q484.Crystal.ExceptionNeroFirstVeluAvoid
+import Q484.Crystal.ExceptionNeroFirstVeluBaseExplicit
+import Q484.Crystal.ExceptionNeroFirstVeluBaseLift
+import Q484.Crystal.ExceptionNeroFirstVeluBaseNative
+import Q484.Crystal.ExceptionNeroFirstVeluBaseX
+import Q484.Crystal.ExceptionNeroFirstVeluCanonical
+import Q484.Crystal.ExceptionNeroFirstVeluCanonicalRat23
+import Q484.Crystal.ExceptionNeroFirstVeluChartMap
+import Q484.Crystal.ExceptionNeroFirstVeluClassDerivation
+import Q484.Crystal.ExceptionNeroFirstVeluClassJoint
+import Q484.Crystal.ExceptionNeroFirstVeluClassMatrix
+import Q484.Crystal.ExceptionNeroFirstVeluClassNatural
+import Q484.Crystal.ExceptionNeroFirstVeluCommonPoint
+import Q484.Crystal.ExceptionNeroFirstVeluDiscDerivative
+import Q484.Crystal.ExceptionNeroFirstVeluDiscScale
+import Q484.Crystal.ExceptionNeroFirstVeluDiscrete
+import Q484.Crystal.ExceptionNeroFirstVeluForward
+import Q484.Crystal.ExceptionNeroFirstVeluFourLift
+import Q484.Crystal.ExceptionNeroFirstVeluFourLiftN
+import Q484.Crystal.ExceptionNeroFirstVeluKerFiniteAt
+import Q484.Crystal.ExceptionNeroFirstVeluKernelComplex
+import Q484.Crystal.ExceptionNeroFirstVeluKernelErase
+import Q484.Crystal.ExceptionNeroFirstVeluKernelRep
+import Q484.Crystal.ExceptionNeroFirstVeluKernelSumActual
+import Q484.Crystal.ExceptionNeroFirstVeluKernelTransport
+import Q484.Crystal.ExceptionNeroFirstVeluLocal
+import Q484.Crystal.ExceptionNeroFirstVeluLongDF
+import Q484.Crystal.ExceptionNeroFirstVeluLongMatrix
+import Q484.Crystal.ExceptionNeroFirstVeluManyBase
+import Q484.Crystal.ExceptionNeroFirstVeluManyBaseActual
+import Q484.Crystal.ExceptionNeroFirstVeluManyPer
+import Q484.Crystal.ExceptionNeroFirstVeluManyPoint
+import Q484.Crystal.ExceptionNeroFirstVeluMark
+import Q484.Crystal.ExceptionNeroFirstVeluMarkedRat23
+import Q484.Crystal.ExceptionNeroFirstVeluMarks
+import Q484.Crystal.ExceptionNeroFirstVeluMatrixLift
+import Q484.Crystal.ExceptionNeroFirstVeluPair
+import Q484.Crystal.ExceptionNeroFirstVeluPairRational23
+import Q484.Crystal.ExceptionNeroFirstVeluPeriodActual
+import Q484.Crystal.ExceptionNeroFirstVeluPoint
+import Q484.Crystal.ExceptionNeroFirstVeluScaleActual
+import Q484.Crystal.ExceptionNeroFirstVeluScaleArch
+import Q484.Crystal.ExceptionNeroFirstVeluScaleUnique
+import Q484.Crystal.ExceptionNeroFirstVeluSourceGood
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstIntegralPlaces
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstKernelExcluded
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstLiftIntrinsic
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstLiftSquare
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAlgebraic
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThree
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeArea23
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeData
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeDataFinite
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeFunctor
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeFunctorFinite
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeJointFinite
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeLayers
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeLayersFinite
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeLocal23
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeMarked
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeMarkedFinite
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeSections23
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeSectionsArea23
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeUnit
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeVelu
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyAtThreeVeluFinite
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyBettiEquality
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyBettiQuotients
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyCanonicalFiber
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyCohomology
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyEquality
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyFromLie
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyIntegral
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyIntegralCM
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyIntegralLift
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyLieQuotients
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyLiftAlgebraic
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyLiftCohomology
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyLiftEquality
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyLiftNative
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyLower
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyOriginal
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyPhysical
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyQuotients
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManySameFiber
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyTowerFiber
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyTowerMarked
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyTowerNative
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyTraceLift
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstManyUpper
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstMarkedPull
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstOverKernel
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodCMRoot
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodChart
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodDegreeFamily
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodDegreeNative
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodIndependent
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodKill
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodLie
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodLong
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodMarkKernel
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodMarkNative
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodOrientationFamily
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodParameter
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodScaledInput
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPeriodTower
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstPhysical
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstQuadraticPeriod
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstQuaternionBasis
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstQuaternionUpper
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstQuotientAction
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstQuotientNatural
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstRedEnd
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstRowArrow
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstSourceRat
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstSpectrumAtg
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTangent
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTensorPlaces
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTowerBetti
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTowerEta
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTowerEtaArch
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTowerFamily
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTowerMarked
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTowerProjection
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstTwoForms
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluActualGood
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluAffine
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluArchPer
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluAvoid
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluBaseExplicit
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluBaseLift
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluBaseNative
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluBaseX
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluCanonical
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluCanonicalRat23
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluChartMap
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluClassDerivation
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluClassJoint
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluClassMatrix
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluClassNatural
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluCommonPoint
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluDiscDerivative
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluDiscScale
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluDiscrete
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluForward
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluFourLift
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluFourLiftN
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluKerFiniteAt
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluKernelComplex
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluKernelErase
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluKernelRep
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluKernelSumActual
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluKernelTransport
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluLocal
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluLongDF
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluLongMatrix
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluManyBase
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluManyBaseActual
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluManyPer
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluManyPoint
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluMark
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluMarkedRat23
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluMarks
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluMatrixLift
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluPair
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluPairRational23
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluPeriodActual
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluPoint
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluScaleActual
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluScaleArch
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluScaleUnique
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFirstVeluSourceGood

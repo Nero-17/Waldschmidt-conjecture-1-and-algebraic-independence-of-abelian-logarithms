@@ -1,0 +1,18 @@
+import Q484.Checker.Tools
+import Q484.MixedSlots.FirstPeriodVeluConjugateMark
+import Q484.MixedSlots.FirstPeriodVeluConstant
+import Q484.MixedSlots.FirstPeriodVeluCoords
+import Q484.MixedSlots.FirstPeriodVeluDF
+import Q484.MixedSlots.FirstPeriodVeluDegree
+import Q484.MixedSlots.FirstPeriodVeluDescentDegree
+import Q484.MixedSlots.FirstPeriodVeluDescentParameter
+import Q484.MixedSlots.FirstPeriodVeluDescentPull
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluConjugateMark
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluConstant
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluCoords
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluDF
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluDegree
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluDescentDegree
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluDescentParameter
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.FirstPeriodVeluDescentPull

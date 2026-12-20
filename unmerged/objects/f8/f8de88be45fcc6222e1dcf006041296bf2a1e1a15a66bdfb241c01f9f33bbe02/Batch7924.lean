@@ -1,0 +1,258 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.ActualBostCotangentSupply
+import Q484.HeightFull.ActualBostCotangentTranslated
+import Q484.HeightFull.ActualBostCotangentTranslation
+import Q484.HeightFull.ActualBostCotangentValue
+import Q484.HeightFull.ActualBostCubicAnalytic
+import Q484.HeightFull.ActualBostCubicDenseSupply
+import Q484.HeightFull.ActualBostCubicNonSplit
+import Q484.HeightFull.ActualBostCubicSupply
+import Q484.HeightFull.ActualBostDenseExtension
+import Q484.HeightFull.ActualBostDimensionN7
+import Q484.HeightFull.ActualBostFactorActualN7
+import Q484.HeightFull.ActualBostFactorArrowN7
+import Q484.HeightFull.ActualBostFactorCoverN7
+import Q484.HeightFull.ActualBostFactorMulN7
+import Q484.HeightFull.ActualBostFactorProjN7
+import Q484.HeightFull.ActualBostFactorPullN7
+import Q484.HeightFull.ActualBostFactorPushoutN7
+import Q484.HeightFull.ActualBostFactorRealizeN7
+import Q484.HeightFull.ActualBostFactorRelN7
+import Q484.HeightFull.ActualBostFactorUniqueN7
+import Q484.HeightFull.ActualBostGeneratorN7
+import Q484.HeightFull.ActualBostGeomBaseN7
+import Q484.HeightFull.ActualBostGeomDiagN7
+import Q484.HeightFull.ActualBostGeomEndN7
+import Q484.HeightFull.ActualBostGeomEquivN7
+import Q484.HeightFull.ActualBostGeomHomN7
+import Q484.HeightFull.ActualBostGeomPushArrowN7
+import Q484.HeightFull.ActualBostGeomPushN7
+import Q484.HeightFull.ActualBostGeomPushedN7
+import Q484.HeightFull.ActualBostGeomSameN7
+import Q484.HeightFull.ActualBostGeomSquareN7
+import Q484.HeightFull.ActualBostGeomUniqueN7
+import Q484.HeightFull.ActualBostGeomYonedaN7
+import Q484.HeightFull.ActualBostGeometricExtension
+import Q484.HeightFull.ActualBostKernel
+import Q484.HeightFull.ActualBostKernelAdd
+import Q484.HeightFull.ActualBostKernelAtZero
+import Q484.HeightFull.ActualBostKernelCorrection
+import Q484.HeightFull.ActualBostKernelExtension
+import Q484.HeightFull.ActualBostKernelFactor
+import Q484.HeightFull.ActualBostKernelInstalled
+import Q484.HeightFull.ActualBostKernelInstalledVVV
+import Q484.HeightFull.ActualBostKernelOnCurve
+import Q484.HeightFull.ActualBostKernelOriginOpen
+import Q484.HeightFull.ActualBostKernelOriginPair
+import Q484.HeightFull.ActualBostKernelParam
+import Q484.HeightFull.ActualBostKernelPatch
+import Q484.HeightFull.ActualBostKernelPolarCharts
+import Q484.HeightFull.ActualBostKernelPolarData
+import Q484.HeightFull.ActualBostKernelPull
+import Q484.HeightFull.ActualBostKernelVVV
+import Q484.HeightFull.ActualBostLineN7
+import Q484.HeightFull.ActualBostLineRelationN7
+import Q484.HeightFull.ActualBostModelEmbeddedN7
+import Q484.HeightFull.ActualBostModelN7
+import Q484.HeightFull.ActualBostNoSection
+import Q484.HeightFull.ActualBostPeriodInputs
+import Q484.HeightFull.ActualBostPeriodLeg
+import Q484.HeightFull.ActualBostPeriodMilne
+import Q484.HeightFull.ActualBostPicBridge
+import Q484.HeightFull.ActualBostPlaneDimensionN7
+import Q484.HeightFull.ActualBostPointChart
+import Q484.HeightFull.ActualBostPointChartOverlap
+import Q484.HeightFull.ActualBostPointChartValues
+import Q484.HeightFull.ActualBostPointValue
+import Q484.HeightFull.ActualBostPolarPicData
+import Q484.HeightFull.ActualBostPolarUniversal
+import Q484.HeightFull.ActualBostPolynomialValues
+import Q484.HeightFull.ActualBostPushLineN7
+import Q484.HeightFull.ActualBostPushN7
+import Q484.HeightFull.ActualBostPushZeroN7
+import Q484.HeightFull.ActualBostSectionComplex
+import Q484.HeightFull.ActualBostSectionGlue
+import Q484.HeightFull.ActualBostSectionOpen
+import Q484.HeightFull.ActualBostSelectedAtlas
+import Q484.HeightFull.ActualBostSelectedBridge
+import Q484.HeightFull.ActualBostSelectedDimN7
+import Q484.HeightFull.ActualBostSelectedFourN7
+import Q484.HeightFull.ActualBostToTestsN7
+import Q484.HeightFull.ActualBostTransfer
+import Q484.HeightFull.ActualBostTransferDescend
+import Q484.HeightFull.ActualBostTransferNonSplit
+import Q484.HeightFull.ActualBostUniqKernelN7
+import Q484.HeightFull.ActualBostUniqueCoeffN7
+import Q484.HeightFull.ActualBostUniversalEndN7
+import Q484.HeightFull.ActualBostZeroArrowN7
+import Q484.HeightFull.ActualChainJoinAllOrbit
+import Q484.HeightFull.ActualChainJoinGround
+import Q484.HeightFull.ActualChainJoinLocal
+import Q484.HeightFull.ActualChainJoinMapped
+import Q484.HeightFull.ActualChainJoinOrbit
+import Q484.HeightFull.ActualChainJoinProjection
+import Q484.HeightFull.ActualChainJoinReceive
+import Q484.HeightFull.ActualComplexTestCoordinates
+import Q484.HeightFull.ActualComplexTestPolar
+import Q484.HeightFull.ActualGroundReceiveVector
+import Q484.HeightFull.ActualGroundWindowJoin
+import Q484.HeightFull.ActualOriginCoordinateAtlas
+import Q484.HeightFull.ActualOriginCoordinateNeg
+import Q484.HeightFull.ActualOriginCoordinateOdd
+import Q484.HeightFull.ActualOriginCoordinateOpen
+import Q484.HeightFull.ActualOriginCoordinatePoint
+import Q484.HeightFull.ActualOriginCoordinateStable
+import Q484.HeightFull.ActualOriginCoordinateSupply
+import Q484.HeightFull.ActualOriginCoordinateTransition
+import Q484.HeightFull.ActualOriginCoordinateValue
+import Q484.HeightFull.ActualPicCube
+import Q484.HeightFull.ActualPicCubeShift
+import Q484.HeightFull.ActualPicSource
+import Q484.HeightFull.ActualPolarAssoc
+import Q484.HeightFull.ActualPolarCoverFive
+import Q484.HeightFull.ActualPolarCoverFiveAffine
+import Q484.HeightFull.ActualPolarCoverFiveAxes
+import Q484.HeightFull.ActualPolarCoverFiveCases
+import Q484.HeightFull.ActualPolarCoverFiveComplete
+import Q484.HeightFull.ActualPolarCoverFiveJoin
+import Q484.HeightFull.ActualPolarCoverFiveTriple
+import Q484.HeightFull.ActualPolarDenseN7
+import Q484.HeightFull.ActualPolarFunctions
+import Q484.HeightFull.ActualPolarGlueInputN7
+import Q484.HeightFull.ActualPolarGlueOpenN7
+import Q484.HeightFull.ActualPolarGluedEndN7
+import Q484.HeightFull.ActualPolarGluedUniversalN7
+import Q484.HeightFull.ActualPolarJinFourN7
+import Q484.HeightFull.ActualPolarJinInputN7
+import Q484.HeightFull.ActualPolarJinSelectedN7
+import Q484.HeightFull.ActualPolarLaw
+import Q484.HeightFull.ActualPolarLawAffine
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCotangentSupply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCotangentTranslated
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCotangentTranslation
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCotangentValue
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCubicAnalytic
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCubicDenseSupply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCubicNonSplit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostCubicSupply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostDenseExtension
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostDimensionN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorActualN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorArrowN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorCoverN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorMulN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorProjN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorPullN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorPushoutN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorRealizeN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorRelN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostFactorUniqueN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeneratorN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomBaseN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomDiagN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomEndN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomEquivN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomHomN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomPushArrowN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomPushN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomPushedN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomSameN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomSquareN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomUniqueN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeomYonedaN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostGeometricExtension
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernel
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelAdd
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelAtZero
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelCorrection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelExtension
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelFactor
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelInstalled
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelInstalledVVV
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelOnCurve
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelOriginOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelOriginPair
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelParam
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelPatch
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelPolarCharts
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelPolarData
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelPull
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostKernelVVV
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostLineN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostLineRelationN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostModelEmbeddedN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostModelN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostNoSection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPeriodInputs
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPeriodLeg
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPeriodMilne
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPicBridge
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPlaneDimensionN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPointChart
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPointChartOverlap
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPointChartValues
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPointValue
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPolarPicData
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPolarUniversal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPolynomialValues
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPushLineN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPushN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostPushZeroN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostSectionComplex
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostSectionGlue
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostSectionOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostSelectedAtlas
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostSelectedBridge
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostSelectedDimN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostSelectedFourN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostToTestsN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostTransfer
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostTransferDescend
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostTransferNonSplit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostUniqKernelN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostUniqueCoeffN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostUniversalEndN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualBostZeroArrowN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualChainJoinAllOrbit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualChainJoinGround
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualChainJoinLocal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualChainJoinMapped
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualChainJoinOrbit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualChainJoinProjection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualChainJoinReceive
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualComplexTestCoordinates
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualComplexTestPolar
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualGroundReceiveVector
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualGroundWindowJoin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateAtlas
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateNeg
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateOdd
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateOpen
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinatePoint
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateStable
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateSupply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateTransition
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualOriginCoordinateValue
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPicCube
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPicCubeShift
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPicSource
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarAssoc
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarCoverFive
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarCoverFiveAffine
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarCoverFiveAxes
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarCoverFiveCases
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarCoverFiveComplete
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarCoverFiveJoin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarCoverFiveTriple
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarDenseN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarFunctions
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarGlueInputN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarGlueOpenN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarGluedEndN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarGluedUniversalN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarJinFourN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarJinInputN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarJinSelectedN7
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLaw
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ActualPolarLawAffine

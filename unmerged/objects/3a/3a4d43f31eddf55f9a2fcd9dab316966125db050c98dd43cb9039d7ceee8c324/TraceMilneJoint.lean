@@ -1,0 +1,92 @@
+import Q484.Curve25.MilneComplement
+import Q484.Main.Introduction25
+import Q484.Curve.TraceWeierstrassJointRankN7
+namespace Q484.Curve
+open Q484.Main Q484.Spectral Q484.Tensor Q484.OneEquation
+open Module Q484.Spread Q484.Geometry Q484.Rank CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open WeierstrassCurve.Projective
+open scoped CategoryTheory.MonObj CategoryTheory.Obj
+noncomputable section
+local notation "Ω" => AlgebraicClosure ℚ
+local notation "GeoPoints" => WeierstrassCurve.Affine.Point (descentCurve Ω)
+local notation "G" => WeierstrassCurve.Affine.Point (descentCurve DescentField)
+local notation "B" => WeierstrassCurve.Affine.Point (descentCurve ℚ)
+
+variable [DecidableEq DescentField] [DecidableEq Ω] [DecidableEq DescentCompletion]
+  [DecidableEq ℚ_[2]]
+  (E : AbelianVariety ℚ)
+    (rep : ∀ (K : Type) [Field K] [CharZero K], E.pointsOver K → ellipticTriple (descentProjective K))
+    (separate : ∀ (K : Type) [Field K] [CharZero K] (x y : E.pointsOver K),
+      (rep K x).val ≈ (rep K y).val → x = y)
+    (exhaust : ∀ (K : Type) [Field K] [CharZero K] (P : ellipticTriple (descentProjective K)),
+      ∃ x, (rep K x).val ≈ P.val)
+    (base : ∀ {K L : Type} [Field K] [CharZero K] [Field L] [CharZero L]
+      (φ : K →+* L) (x : E.pointsOver K),
+      (rep L (restrictPoints E.variety (ellipticFieldArrow φ) x)).val ≈ φ ∘ (rep K x).val)
+    (chord : ∀ (K : Type) [Field K] [CharZero K] [DecidableEq K] (x y : E.pointsOver K),
+      tripleToAffine (descentProjective K) (rep K (x+y)) =
+      tripleToAffine (descentProjective K) (rep K x) + tripleToAffine (descentProjective K) (rep K y))
+local notation "Emb" => (DescentField →ₐ[ℚ] Ω)
+local notation "E₀" => ambientBase E.variety Ω
+
+include separate exhaust base chord in
+set_option maxHeartbeats 5200000 in
+theorem traceMilneJoint25 [Algebra Ω ℂ] (refs : ClassicalReferences)
+    (extension : atg33Placement25) (comparison : atg34Comparison25)
+    (boundary : ATG58Boundary71Plane25) (plane : atgComplexFlat25)
+    (g : E₀ ⟶ E₀) [IsMonHom g]
+    (changeCoords : ∀ x : schemePoints E₀ (fieldSource Ω),
+      let P := rep Ω ((extendedPoints E).symm x)
+      let Q := rep Ω ((extendedPoints E).symm (Additive.ofMul (x.toMul ≫ g)))
+      Q.val ≈ ![-P.val 0, algebraicI * P.val 1, P.val 2])
+    (dim : finrank ℚ (lieSpace E.variety E.origin) = 1)
+    [Module.Finite ℤ G] [Module.Finite ℤ B]
+    [Module.Finite ℤ (sectionTwelveOneHom (powerBaseObject E) (powerBaseObject E))]
+    (hd : finrank ℤ (sectionTwelveOneHom (powerBaseObject E) (powerBaseObject E)) ≤ 2)
+    (weil : ∃ (W : AbelianVariety ℚ) (u : Emb → (ambientBase W.variety Ω ⟶ E₀)),
+      (∀ j, IsMonHom (u j)) ∧
+      Nonempty (IsLimit (Fan.mk (f := fun _ : Emb => E₀) (ambientBase W.variety Ω) u)) ∧
+      ∀ (σ : Ω ≃ₐ[ℚ] Ω) (j : Emb),
+        baseGaloisMap W Ω σ ≫ (u (σ.toAlgHom.comp j)).left =
+          (u j).left ≫ baseGaloisMap E Ω σ)
+    (milne : milneAddition25 Ω) :
+    ∃ (W : AbelianVariety ℚ) (u : Emb → (ambientBase W.variety Ω ⟶ E₀)),
+      (∀ j, IsMonHom (u j)) ∧
+      Nonempty (IsLimit (Fan.mk (f := fun _ : Emb => E₀) (ambientBase W.variety Ω) u)) ∧
+      (∀ (σ : Ω ≃ₐ[ℚ] Ω) (j : Emb), baseGaloisMap W Ω σ ≫ (u (σ.toAlgHom.comp j)).left =
+          (u j).left ≫ baseGaloisMap E Ω σ) ∧
+    ∃ (f : W.variety ⟶ E.variety) (_ : IsMonHom f),
+      (Over.pullback (fieldSpecMap ℚ Ω)).map f = ∏ j, u j ∧
+    ∃ (A : AbelianVariety ℚ) (e : A.pointsOver Ω ≃+ geometricTrace GeoPoints),
+      A.variety = schemeKernel f ∧
+      (∃ π : Fin 4 → (ambientBase A.variety Ω ⟶ E₀), (∀ i, IsMonHom (π i)) ∧
+        Nonempty (IsLimit (Fan.mk (f := fun _ : Fin 4 => E₀) (ambientBase A.variety Ω) π)) ∧
+        ∀ i (x : schemePoints (ambientBase A.variety Ω) (fieldSource Ω)),
+          (AddEquiv.trans (AddEquiv.symm (extendedPoints E)) ((cubicRepresentativesOfAffine E rep separate exhaust base chord).coordinates.t Ω)) (Additive.ofMul (x.toMul ≫ π i)) =
+            (e ((extendedPoints A).symm x)).val (Fin.succ i)) ∧
+      (∀ (σ : Ω ≃ₐ[ℚ] Ω) (x : A.pointsOver Ω) (j : Fin 5),
+        descentPointMap σ.toRingEquiv.toRingHom ((e x).val j) =
+          (e (σ • x)).val (absoluteFive σ j)) ∧
+      Nonempty (A.points ≃+ arithmeticTraceKernel (X := G) (Y := B) globalPointTrace) ∧
+      finrank ℤ G = finrank ℤ B + 2 ∧
+      Function.Bijective (algebraMap ℚ (rationalEnds A Ω)) ∧
+      simpleOnGeometricSubgroups A Ω ∧
+      finrank ℚ (lieSpace A.variety A.origin) = 4 ∧ finrank ℤ A.points = 2 ∧
+      Nonempty (Basis (Fin 4) Ω (lieSpace (powerBaseObject A).variety (powerBaseObject A).origin)) ∧
+      ∀ (b : Basis (Fin 4) Ω (lieSpace (powerBaseObject A).variety (powerBaseObject A).origin))
+        (q : ℕ) [Fact q.Prime] (emb : Ω →+* PadicComplex q),
+        divisionSet (A.extend Ω).range ⊂ logPreimage (A.extend Ω).range
+          (traceBasisCp A b q emb) (PadicComplex q) ∧
+        (SigmaExponential (powerBaseObject A) b →
+          letI := emb.toAlgebra
+          let Γ := (modelInclusion (powerBaseObject A) A (traceIsoN7 A)).range
+          let log := (powerBaseObject A).basisLog b q (PadicComplex q)
+          finrank ℚ (Submodule.span ℚ (rationalTensor (powerBaseObject A).points ''
+            logPreimage Γ log (PadicComplex q))) = 4) := by
+  exact trace_weierstrass_joint_rank_n7 E rep separate exhaust base chord
+    (introduction25 refs extension comparison boundary plane).2.1 g changeCoords dim hd weil (milneComplement25 milne)
+
+#print axioms traceMilneJoint25
+end
+end Q484.Curve
+

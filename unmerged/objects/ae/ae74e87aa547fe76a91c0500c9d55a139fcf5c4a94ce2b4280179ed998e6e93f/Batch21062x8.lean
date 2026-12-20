@@ -1,0 +1,18 @@
+import Q484.Checker.Tools
+import Q484.SingleCrystal.ChainRootActualDisc
+import Q484.SingleCrystal.ChainRootActualFiber
+import Q484.SingleCrystal.ChainRootActualField
+import Q484.SingleCrystal.ChainRootActualGround
+import Q484.SingleCrystal.ChainRootActualInitial
+import Q484.SingleCrystal.ChainRootActualLaw
+import Q484.SingleCrystal.ChainRootActualMarkedVector
+import Q484.SingleCrystal.ChainRootActualMarks
+set_option maxHeartbeats 0
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualDisc
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualFiber
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualField
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualGround
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualInitial
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualLaw
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualMarkedVector
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualMarks

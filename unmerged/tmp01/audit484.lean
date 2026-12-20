@@ -1,0 +1,1 @@
+#import Q484\n#print axioms Q484\n
