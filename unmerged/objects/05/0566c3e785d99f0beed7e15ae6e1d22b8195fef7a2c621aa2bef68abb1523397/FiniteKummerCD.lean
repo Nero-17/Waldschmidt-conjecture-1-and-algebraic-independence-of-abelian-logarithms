@@ -1,0 +1,12 @@
+import Q484.HeightFull.FiniteKummer
+import Q484.Readout.CDLevels
+#check AddSubgroup.index_mul_card
+#check AddMonoidHom.card_ker_mul_card_range
+#check AddMonoidHom.quotientKerEquivRange
+#check QuotientAddGroup.quotientKerEquivRange
+#check AddMonoidHom.range
+#check AddMonoidHom.nsmul
+#check Nat.card_fun
+#check Nat.card_congr
+#check Nat.eq_of_mul_eq_mul_right
+#check Q484.Readout.cd_project

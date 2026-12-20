@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.Crystal.ExceptionNeroAndreObstruction
+import Q484.Crystal.ExceptionNeroFourOrdered
+import Q484.Crystal.ExceptionNeroFreeColumn
+import Q484.Crystal.ExceptionNeroFreeCore
+import Q484.Crystal.ExceptionNeroFreeFill
+import Q484.Crystal.ExceptionNeroFreeForward
+import Q484.Crystal.ExceptionNeroFreeTerms
+import Q484.Crystal.ExceptionNeroGridConj
+import Q484.Crystal.ExceptionNeroGridPermute
+import Q484.Crystal.ExceptionNeroGridPortDegree
+import Q484.Crystal.ExceptionNeroJointImage
+import Q484.Crystal.ExceptionNeroJointRows
+import Q484.Crystal.ExceptionNeroOrderedBlocks
+import Q484.Crystal.ExceptionNeroOrderedDet
+import Q484.Crystal.ExceptionNeroOrderedH
+import Q484.Crystal.ExceptionNeroOrderedJoint
+import Q484.Crystal.ExceptionNeroOrderedPad
+import Q484.Crystal.ExceptionNeroReversePolar
+import Q484.CrystalFull.Deuring72Coset
+import Q484.CrystalFull.TransportArrowMergeCross20
+import Q484.CrystalFull.TransportArrowMergeGridChange20
+import Q484.CrystalFull.TransportArrowMergeGridPD20
+import Q484.CrystalFull.TransportArrowMergeGridPure20
+import Q484.CrystalFull.TransportArrowMergeMixed20
+import Q484.CrystalFull.TransportArrowMergePotential20
+import Q484.CrystalFull.TransportModelGridAffine20
+import Q484.CrystalFull.TransportModelGridChartEdge20
+import Q484.CrystalFull.TransportModelGridEdge20
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroAndreObstruction
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFourOrdered
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFreeColumn
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFreeCore
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFreeFill
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFreeForward
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroFreeTerms
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroGridConj
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroGridPermute
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroGridPortDegree
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroJointImage
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroJointRows
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroOrderedBlocks
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroOrderedDet
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroOrderedH
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroOrderedJoint
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroOrderedPad
+run_cmd Q484.Checker.auditModule `Q484.Crystal.ExceptionNeroReversePolar
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.Deuring72Coset
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeCross20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeGridChange20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeGridPD20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeGridPure20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeMixed20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergePotential20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportModelGridAffine20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportModelGridChartEdge20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportModelGridEdge20

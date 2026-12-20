@@ -1,0 +1,112 @@
+import Q484.SingleCrystal.ModelApprox
+import Q484.SingleCrystal.StationBudget
+open Q484.JointCrystal NumberField
+open Q484.HeightGrid Q484.Upper Q484.ExtensionsFull Q484.MovingCompare
+namespace Q484.SingleCrystal
+open Q484.Quant Q484.Criterion Q484.Tensor Q484.Spectral Q484.Smooth Q484.Readout MvPolynomial Real
+open scoped Classical
+
+
+open Filter Q484.TraceFull Q484.Scales
+set_option maxHeartbeats 9000000
+set_option maxRecDepth 8192
+theorem StationNetwork.ofBudget {sizes degrees : ℕ → ℕ} (h : PaperScale sizes degrees)
+    {k : ℕ} (hk : 0 < k) {α β γ δ : ℝ}
+    (ha : 0 < α) (hβ : 0 < β) (hc : 0 ≤ γ) (hδ : β+γ+3 < δ)
+    (c : ℝ) (e E₀ L₀ w bound : ℕ) :
+    ∀ᶠ i in atTop,
+    let precision := sizes i
+    let U := auxU k precision
+    let u := (U : ℝ)
+    let radius := smoothR precision
+    let t := U^100
+    let q := upperQ α precision (degrees i)
+    let r : ℕ := 2^U
+    let B := (2:ℝ)^(precision^bound)
+    ∀ {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L]
+    [Algebra L F] [FiniteDimensional L F] [Algebra L ℂ]
+    {Space : Type} [NormedAddCommGroup Space] [NormedSpace ℂ Space]
+    {H m N s n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
+    {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+    (imag : L) (himag : imag ^ 2 = -1)
+    [DecidablePred (pairedProlongation (F := F) L)]
+    (places : Finset (Ideal (RingOfIntegers F)))
+    (scale : ℝ) (hB : 1 ≤ B)
+    (hw : (2 : ℝ)^(scale * radius^(β + γ + 2)) + 2 / (2 : ℝ)^r ≤ B)
+    (hw' : (2 : ℝ)^(scale * radius^(β + γ + 2)) ≤ 2^r)
+    {Λ : Type} (W : Submodule ℂ Space) (Φ : Space →L[ℂ] ℂ) (Z : Λ → Space)
+    {A ρ : ℕ} {Γ : Type}
+    (planar : PlanarInput Γ) (hs : 0 < m*s) (hu : 40 ≤ (U:ℝ)) (hsU : ((m*s : ℕ):ℝ) ≤ U)
+    (hwidth : 0 < Fintype.card (sliceData H m N s))
+    (pack : Packing (m*s) (Fintype.card (sliceData H m N s)) U A (Fintype.card I) (Fintype.card J) ρ)
+    (budget : ℝ) (hC : 1 ≤ budget) (hbudget : budget + 2 / (2 : ℝ)^r ≤ B)
+    (hd : budget ≤ 2^r)
+
+    (sample : Ideal (RingOfIntegers F) → (ι → Fin n) → SliceArray H m N s F)
+    (ε : ℝ) (hε : 0 ≤ ε)
+    (models : ∀ v ∈ places, ∀ i (φ : F →ₐ[L] ℂ),
+      RegisterModel J I H m N s A r ρ B budget ε ((sample v i).map φ))
+    (hterms : Nonempty (↥places × (ι → Fin n) × (F →ₐ[L] ℂ))),
+    let bits := m*s
+    let width := Fintype.card (sliceData H m N s)
+    let family := planar.stations hs hu hsU
+    ∀ (height : ℝ)
+      (Z₀ : EuclideanSpace ℂ ((Fin 3 → Fin bits → Fin 2) × (Fin 2 → Fin width))),
+    bits ≤ U → width ≤ 2^U → log width / log 2 ≤ U →
+    Fintype.card (F →ₐ[ℚ] ℂ) ≤ precision ^ e → height ≤ (precision:ℝ)*radius^c →
+    (∀ a b, ‖Z₀ (a,b)‖ ≤ 1) → 0 ≤ family.scale → family.scale ≤ 3 →
+    Fintype.card (Fin A × (I × J)) + Fintype.card (Fin ρ) ≤ 2^(2*U^2) →
+    Fintype.card (↥places × (ι → Fin n) × (F →ₐ[L] ℂ)) ≤ 2^(U^2) →
+    (precision:ℝ) ≤ scale → places.card ≤ precision^E₀ → n ≤ precision^L₀ → Fintype.card ι ≤ w →
+    ∃ Y : Ideal (RingOfIntegers F) → (ι → Fin n) → (F →ₐ[ℚ] ℂ) →
+      ((sliceWords m s × sliceEndpoint H m N s) × sliceEndpoint H m N s → ℂ),
+    (∀ v ∈ places, ∀ i τ, pairedProlongation L τ →
+      ‖(fun ab => τ (sample v i ab.1 ab.2)) - Y v i τ‖ ≤ ε) ∧
+    ∀ (ξ : F)
+    (err : Ideal (RingOfIntegers F) → (ι → Fin n) → ℝ)
+    (lift : Ideal (RingOfIntegers F) → (ι → Fin n) → F)
+    (hlift : ∀ v ∈ places, ∀ i,
+      ∀ τ ∈ Finset.univ.filter (pairedProlongation (F := F) L),
+        ‖τ (lift v i)‖ ≤ (2 : ℝ)^(scale * radius^(β + γ + 2))),
+
+    (∀ v ∈ places, ∀ j, err v j ≤ discTraceError scale radius β γ δ) →
+    let M₀ := 1 + sqrt (Fintype.card ((Fin 3 → Fin bits → Fin 2) × (Fin 2 → Fin width))) *
+          (2:ℝ)^height
+    let η := (2:ℝ)^(-(u^400))*‖Z₀‖
+    ∀ (original : StationStreams bits width t → F)
+    (M : Matrix (Fin 3 → Fin bits → Fin 2) (Fin 2 → Fin width) F)
+    (horiginal : original = fun x => pathTensor M x.1 x.2)
+    (σ₀ : F →ₐ[ℚ] ℂ) (hne : conjEmbedding σ₀ ≠ σ₀)
+        (center : ∀ τ : F →ₐ[ℚ] ℂ, ‖τ ξ - originalCenter σ₀ τ‖ ≤ (2 : ℝ) ^ (-(q : ℤ)))
+    (hentry : ∀ (τ : F →ₐ[ℚ] ℂ) i j, ‖τ (M i j)‖ ≤ M₀)
+    (hid : ∀ i j, ‖stationIdentity i j - σ₀ (M i j)‖ ≤ η),
+    StationNetwork W Φ Z bits width t precision q places ξ original
+      (fun v i => ∑ τ ∈ Finset.univ.filter (pairedProlongation (F := F) L),
+        τ (lift v i) • sampleTensorFrob (stationRead (H := H) (m := m) (N := N) (s := s) entryRead) t (Y v i τ)) err := by
+
+
+  filter_upwards [stationBudget h hk ha hβ hc hδ c e E₀ L₀ w bound] with i hb
+  intro precision U u radius t q r B F L _ _ _ _ _ _ _ Space _ _ H m N s n ι _ _ I J _ _ _ _
+  intro imag himag _ places scale hB hw hw' Λ W Φ Z A ρ Γ planar hs hu hsU hwidth pack budget hC hbudget hd sample ε hε models hterms
+  intro bits width family height Z₀ hbits hwidth' hlog hf hh hz hdiam hd3 hij ht hscale hv hn hi
+  obtain ⟨Y,near,net⟩ := StationNetwork.ofApproximateSample (t := t) (I := I) (J := J)
+    imag himag places r B scale radius β γ hB hw hw' W Φ Z precision planar hs hu hsU hwidth
+    pack budget hC hbudget hd sample ε hε models hterms
+  refine ⟨Y,near,?_⟩
+  intro ξ err lift hlift he M₀ η original M horiginal σ₀ hne center hentry hid
+  obtain ⟨_,hq,hD,htol,hlt,hsmall,hfinal,all⟩ := hb
+  letI := hterms
+  obtain ⟨hprec,hprice,herr,ho,hatg⟩ := all (I := Fin A × (I × J)) (J := Fin ρ)
+    (T := ↥places × (ι → Fin n) × (F →ₐ[L] ℂ)) places n bits width
+    (Fintype.card (F →ₐ[ℚ] ℂ)) height scale family.scale Z₀ err hbits hwidth' hf hh hz
+    hdiam hd3 hij ht hscale hv hn hi he
+  have hpos : 0 < (U : ℝ) := by linarith
+  have htcast : (t : ℝ) = u^100 := by simp [t,u]
+  exact net q ξ err lift hlift original _ (u^4) _ _ hlog
+    (by rw [htcast]; unfold u; nlinarith [show 0 ≤ (U : ℝ)^100 by positivity])
+    (by rw [htcast]; unfold u; positivity) rfl hD hq htol hfinal hprec ho _ _ M horiginal σ₀ hne q M₀ η
+    (by unfold M₀; exact le_add_of_nonneg_right (by positivity))
+    (by unfold η; positivity) center hentry hid hprice le_rfl herr hlt hsmall hatg
+
+#print axioms StationNetwork.ofBudget
+end Q484.SingleCrystal

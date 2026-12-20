@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.ManyArithmeticRegisterActive
+import Q484.CrystalFull.ManyArithmeticRegisterBoxes
+import Q484.CrystalFull.ManyArithmeticRegisterFixed
+import Q484.CrystalFull.ManyArithmeticRegisterFrequency
+import Q484.CrystalFull.ManyArithmeticRegisterJet
+import Q484.CrystalFull.ManyArithmeticRegisterLetters
+import Q484.CrystalFull.ManyArithmeticRegisterMode
+import Q484.CrystalFull.TransportAvoidKernelChartEmbedding
+import Q484.CrystalFull.TransportAvoidKernelMarkedChart
+import Q484.CrystalFull.TransportBoxChart
+import Q484.CrystalFull.TransportBoxFrame
+import Q484.CrystalFull.TransportIntegralGlueLift
+import Q484.CrystalFull.TransportIntegralGluePower
+import Q484.CrystalFull.TransportIntegralGlueTwo
+import Q484.CrystalFull.TransportIntegralMapsDenNe
+import Q484.CrystalFull.TransportIntegralMapsOpened
+import Q484.CrystalFull.TransportIntegralMapsReference
+import Q484.CrystalFull.TransportIntegralOpensGlue
+import Q484.CrystalFull.TransportIntegralRankLift
+import Q484.CrystalFull.TransportIntegralReductionSecond
+import Q484.CrystalFull.TransportLiftAfterGlue
+import Q484.CrystalFull.TransportLiftDoublePreimage
+import Q484.CrystalFull.TransportOpenBezoutDescend
+import Q484.CrystalFull.TransportOpenBezoutFraction
+import Q484.CrystalFull.TransportOpenBezoutNorm
+import Q484.CrystalFull.TransportOpenBezoutThree
+import Q484.CrystalFull.TransportOpenCross
+import Q484.CrystalFull.TransportOpenCrossShift
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterActive
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterBoxes
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterFixed
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterFrequency
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterJet
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterLetters
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterMode
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelChartEmbedding
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelMarkedChart
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportBoxChart
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportBoxFrame
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlueLift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGluePower
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralGlueTwo
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsDenNe
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsOpened
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsReference
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralOpensGlue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralRankLift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionSecond
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftAfterGlue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftDoublePreimage
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutDescend
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutFraction
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutNorm
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutThree
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenCross
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenCrossShift

@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.LegendreShiftDet
+import Q484.CrystalFull.LegendreShiftIdeal
+import Q484.CrystalFull.LegendreShiftIdealMatrix
+import Q484.CrystalFull.ManyArithmeticRegisterDelta
+import Q484.CrystalFull.ManyArithmeticRegisterOrbit
+import Q484.CrystalFull.PrincipalManyFamily
+import Q484.CrystalFull.TransportAvoidKernelChartClear
+import Q484.CrystalFull.TransportAvoidKernelChartDescent
+import Q484.CrystalFull.TransportAvoidKernelChartEnlarge
+import Q484.CrystalFull.TransportAvoidKernelChartFields
+import Q484.CrystalFull.TransportAvoidKernelSmallChart
+import Q484.CrystalFull.TransportAvoidKernelSmallChosen
+import Q484.CrystalFull.TransportBoxFrameSign
+import Q484.CrystalFull.TransportBoxSigned
+import Q484.CrystalFull.TransportBoxSignedMany
+import Q484.CrystalFull.TransportIntegralAt
+import Q484.CrystalFull.TransportIntegralFamily
+import Q484.CrystalFull.TransportIntegralLineAction
+import Q484.CrystalFull.TransportIntegralLinePair
+import Q484.CrystalFull.TransportIntegralLineReduction
+import Q484.CrystalFull.TransportIntegralLineUnique
+import Q484.CrystalFull.TransportIntegralLines
+import Q484.CrystalFull.TransportIntegralMapsChosen
+import Q484.CrystalFull.TransportIntegralMapsWith
+import Q484.CrystalFull.TransportIntegralPlace
+import Q484.CrystalFull.TransportIntegralPlaceChar
+import Q484.CrystalFull.TransportIntegralRead
+import Q484.CrystalFull.TransportIntegralReductionCommon
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.LegendreShiftDet
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.LegendreShiftIdeal
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.LegendreShiftIdealMatrix
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterDelta
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.ManyArithmeticRegisterOrbit
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.PrincipalManyFamily
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelChartClear
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelChartDescent
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelChartEnlarge
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelChartFields
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelSmallChart
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelSmallChosen
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportBoxFrameSign
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportBoxSigned
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportBoxSignedMany
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralAt
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralFamily
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLineAction
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLinePair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLineReduction
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLineUnique
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralLines
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsChosen
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralMapsWith
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralPlace
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralPlaceChar
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralRead
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionCommon

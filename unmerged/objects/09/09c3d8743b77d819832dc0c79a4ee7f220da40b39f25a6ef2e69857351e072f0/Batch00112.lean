@@ -1,0 +1,41 @@
+import Q484.Checker.Tools
+import Q484.SignedFull.DirectPsiWindowCommonFamily
+import Q484.SignedFull.DirectPsiWindowCommonHeight
+import Q484.SignedFull.DirectPsiWindowCommonSigma
+import Q484.SignedFull.DirectPsiWindowJointPrices
+import Q484.SignedFull.DirectPsiWindowLocalModel
+import Q484.SignedFull.DirectPsiWindowPricedModel
+import Q484.SignedFull.DirectPsiWindowSigmaModel
+import Q484.SignedFull.DirectPsiWindowSigmaOne
+import Q484.SingleCrystal.ChainPivotDescend
+import Q484.SingleCrystal.ChainRootActualBettiFixed
+import Q484.SingleCrystal.ChainRootActualSigmaPair
+import Q484.SingleCrystal.ChainSigmaSectionFamily
+import Q484.SingleCrystal.ChainSigmaSectionMilne
+import Q484.SingleCrystal.ChainSigmaSectionOrdinary
+import Q484.SingleCrystal.ChainWindowDescend
+import Q484.SingleCrystal.DyadicStreamNodeSharpStage
+import Q484.SingleCrystal.DyadicStreamVariableJet
+import Q484.SingleCrystal.StreamDirectionActual
+import Q484.SingleCrystal.StreamVariableMeasured
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowCommonFamily
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowCommonHeight
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowCommonSigma
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowJointPrices
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowLocalModel
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowPricedModel
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowSigmaModel
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowSigmaOne
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainPivotDescend
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualBettiFixed
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualSigmaPair
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionFamily
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionMilne
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionOrdinary
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainWindowDescend
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.DyadicStreamNodeSharpStage
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.DyadicStreamVariableJet
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionActual
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamVariableMeasured

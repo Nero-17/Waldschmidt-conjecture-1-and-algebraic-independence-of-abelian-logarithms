@@ -1,0 +1,15 @@
+import Q484.HeightFull.ChosenJinShiftSize
+open WeierstrassCurve.Affine
+#check IntermediateField.countable_adjoin
+#check IntermediateField.cardinalMk_adjoin_le
+#check Subfield.countable_closure
+#check Subfield.cardinalMk_closure_le
+#check WeierstrassCurve.Affine.map_nonsingular
+#check WeierstrassCurve.Affine.baseChange_nonsingular
+#check Point.map
+#check Point.map_injective
+#check Point.map_some
+#check Point.map_map
+#check Q484.Crystal.jetPointMap
+#check Q484.CrystalFull.jetPointMap
+#check Q484.HeightDisk.jetPointMap

@@ -1,0 +1,15 @@
+import Q484.HeightFull.HJetMatch
+import Q484.HeightFull.ShortFrame
+open Q484.HeightGrid
+#print SlopeDisc
+#check iteratedDeriv_mul
+#check iteratedDeriv_mul_apply
+#check iteratedDeriv_mul_apply_of_contDiffAt
+#check iteratedDeriv_succ'
+#check iteratedDeriv_const_mul
+#check iteratedDeriv_sub
+#check iteratedDeriv_const
+#check Filter.EventuallyEq.iteratedDeriv_eq
+#check ContDiffAt.iteratedDeriv
+#check PeriodPair.deriv_weierstrassP
+#check PeriodPair.hasDerivAt_weierstrassP

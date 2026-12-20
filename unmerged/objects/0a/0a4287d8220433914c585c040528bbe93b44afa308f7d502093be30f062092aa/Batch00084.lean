@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.TransportLineTarget
+import Q484.CrystalFull.TransportOpenBezoutStart
+import Q484.CrystalFull.TransportOpenFiniteGraphs
+import Q484.CrystalFull.TransportOpenFiniteTogether
+import Q484.CrystalFull.TransportOpenVerticalActual
+import Q484.CrystalFull.TransportOpenVerticalArm
+import Q484.CrystalFull.TransportOpenVerticalRange
+import Q484.CrystalFull.TransportOriginalMarked
+import Q484.CrystalFull.TransportOriginalPull
+import Q484.CrystalFull.TransportReferenceChosen
+import Q484.CrystalFull.TransportReferenceConclude
+import Q484.CrystalFull.TransportReferenceEndpoint
+import Q484.CrystalFull.TransportReferenceGeo
+import Q484.CrystalFull.TransportReferenceGeoConclude
+import Q484.CrystalFull.TransportReferenceGeoRings
+import Q484.CrystalFull.TransportReferenceGeoVertical
+import Q484.CrystalFull.TransportReferenceGlued
+import Q484.CrystalFull.TransportReferenceJointDescent
+import Q484.CrystalFull.TransportReferencePair
+import Q484.CrystalFull.TransportShiftBasis
+import Q484.CrystalFull.TransportShiftComparison
+import Q484.CrystalFull.TransportShiftConclude
+import Q484.CrystalFull.TransportShiftFrameDet
+import Q484.CrystalFull.TransportShiftTarget
+import Q484.CrystalFull.TransportShiftTargetMatch
+import Q484.CrystalFull.TransportShiftThirdCoord
+import Q484.CrystalFull.TransportShiftTriangle
+import Q484.CrystalFull.TransportUnramifiedClose
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineTarget
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutStart
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenFiniteGraphs
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenFiniteTogether
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenVerticalActual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenVerticalArm
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenVerticalRange
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOriginalMarked
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOriginalPull
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceChosen
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceConclude
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceEndpoint
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceGeo
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceGeoConclude
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceGeoRings
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceGeoVertical
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceGlued
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceJointDescent
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferencePair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftBasis
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftComparison
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftConclude
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftFrameDet
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftTarget
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftTargetMatch
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftThirdCoord
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportShiftTriangle
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportUnramifiedClose

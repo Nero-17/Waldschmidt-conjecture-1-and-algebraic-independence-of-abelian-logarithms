@@ -1,0 +1,155 @@
+import Q484.SignedFull.DirectChosenSampledMass
+import Q484.HeightFull.ChosenGridMultiplier
+namespace Q484.HeightGrid.Direct
+open Q484.Signed Q484.Upper Q484.Smooth Q484.Compression Q484.Division IsDedekindDomain Q484.Height NumberField Q484.Crystal Q484.Readout Q484.Criterion Q484.Tensor Q484.Spectral MvPolynomial
+noncomputable section
+variable {I J F : Type} [Field F] [NumberField F]
+variable [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+variable [Fintype (Col I J)] [DecidableEq (Col I J)]
+variable (row col : J → I) (r : ℕ) (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
+
+
+
+open Q484.Corners Q484.General Q484.TraceFull Q484.ExtensionsFull Q484.MovingCompare Q484.TraceNext Q484.CompareFull Q484.Quant Q484.Scales Filter Asymptotics
+set_option maxHeartbeats 12500000
+set_option maxRecDepth 16384
+set_option synthInstance.maxSize 8192
+open Q484.Signed.Direct
+theorem chosen_multiplier_scale [Nonempty (MarkParam I J)] {seq Δ : ℕ → ℕ} (scale : PaperScale seq Δ)
+    {k d₀ : ℕ} (hk : 2 ≤ k) (hd : 0 < d₀) (hpositive : 0 < exponent d₀ k)
+    (initial : ℕ → ℝ)
+    (hinitial : ∀ c : ℝ, initial =o[atTop] (fun i => (auxU k (seq i):ℝ)^(-c)))
+    (eF eD D₁ : ℕ) (BF cW : ℝ) {α b : ℝ} (ha : 0 < α)
+    (he : α/2 ≤ 2*exponent d₀ k) (hb : 0 ≤ b)
+    {Base : Type} [Field Base] [NumberField Base]
+    (p : ℕ) [Fact p.Prime] (place : Ideal (𝓞 Base)) [place.IsMaximal]
+    [place.LiesOver (Ideal.span {(p : ℤ)})]
+    [(Ideal.span {(p : ℤ)}).IsMaximal] {α₁ : ℝ} (hα₁ : α < α₁)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) {L : Type} [Field L] [NumberField L] [Algebra L ℂ] :
+    ∀ᶠ i in atTop,
+    let m := seq i
+    let u := auxU k m
+    let t := u^100
+    let rad := smoothR m
+    let P₀ := (m:ℝ)*(Δ i:ℝ)^(2*exponent d₀ k)
+
+    let precision := P₀*rad^(b+4+6)
+    let radius := ((2:ℝ)^(m^4))⁻¹
+    ∀ {F : Type} [Field F] [NumberField F] (h m₀ N₂ s₀ : ℕ) [Algebra Base F]
+    (x : MarkParam I J → ℚ_[p])
+    (d : ℕ) (hfield : (Module.finrank ℚ F : ℝ) + Q484.Division.rootDiscr F ≤ BF*(m:ℝ)^eF)
+    (hdGrid : d ≤ m^eD)
+    {Index : Type} [Fintype Index] [DecidableEq Index] {width : ℕ} {W₀ R : ℝ} {S₁ : Type}
+    (letters : ↥(primesOverFinset place (𝓞 F)) → S₁ → Matrix Index Index (MvPolynomial (MarkParam I J) F))
+    (raw : S₁ → Matrix Index Index F) (digits : Fin (m₀*s₀) × Bool → ℤ → List S₁)
+    (idx : Fin (m₀*s₀) × Bool → ℕ → ℤ) (wt : Fin (m₀*s₀) × Bool → ℕ → F)
+    (c : Fin (m₀*s₀) × Bool → Matrix Index Index F) (T : Finset ℕ)
+    (out : Word I J r → Matrix (sliceEndpoint h m₀ N₂ s₀) Index F) (input : Matrix Index (sliceEndpoint h m₀ N₂ s₀) F)
+    {n deg len : ℕ} (hLen : t*d+1 ≤ m^D₁)
+    (hdeg : n*(len*deg) + fixedDegree row col r f a ≤ d)
+    (height : ℝ) (hh : 0 ≤ height)
+    {da dw de dout din : ℕ}
+    (hlen : ∀ wt : sliceWords m₀ s₀, (word wt).length ≤ n)
+    (degBound : ∀ v t i j, (letters v t i j).totalDegree ≤ deg)
+
+    (hl : ∀ t z, (digits t z).length ≤ len)
+    (hletters : ∀ v t i j, clearsGrid da (letters v t i j))
+    (hwc : ∀ t j, j ∈ T → ∃ z : 𝓞 F, (dw : F) * wt t j = algebraMap (𝓞 F) F z)
+    (hcc : ∀ t i j, ∃ z : 𝓞 F, (de : F) * c t i j = algebraMap (𝓞 F) F z)
+    (ho : ∀ bb i j, ∃ a : 𝓞 F, (dout : F) * out bb i j = algebraMap (𝓞 F) F a)
+    (hiDen : ∀ i j, ∃ a : 𝓞 F, (din : F) * input i j = algebraMap (𝓞 F) F a)
+    (hheight : Q484.Scales.precision ((α₁+α)/2) m (Δ i) / 3 ≤ height)
+    (hda : 0 < da) (hdw : 0 < dw) (hde : 0 < de) (hdo : 0 < dout) (hdi : 0 < din)
+    (A bb M rawPrec : ℝ) (hA : 0 ≤ A) (hbb : 0 ≤ bb) (hdM : (deg:ℝ) ≤ M)
+    (hArch : ∀ v (σ : F →ₐ[ℚ] ℂ) q x, ∑ y, nodeMass σ 1 (letters v q x y) ≤ (2:ℝ)^M)
+    (hwArch : ∀ (σ : F →ₐ[ℚ] ℂ) t x,
+      (∑ k ∈ T, ‖σ (wt t k)‖) + (∑ y, ‖σ (c t x y)‖) ≤ (2:ℝ)^bb)
+    (hoArch : ∀ (σ : F →ₐ[ℚ] ℂ) i, (∑ q, ∑ x, ‖σ (out q i x)‖) ≤ (2:ℝ)^bb*((2:ℝ)^M)^(len+1))
+    (hiArch : ∀ (σ : F →ₐ[ℚ] ℂ) x k, ‖σ (input x k)‖ ≤ (2:ℝ)^bb*((2:ℝ)^M)^(len+1))
+    (hsizeArch : A+(bb+M*((len:ℝ)+1))*((n:ℝ)+2) ≤ P₀*rad^b)
+    (hprec : gridRawPrecision height (A+(bb+M*((len:ℝ)+1))*((n:ℝ)+2)) t ≤ rawPrec)
+    (hw : ∀ v t j, j ∈ T → ‖algebraMap F (receiveField F p place v) (wt t j)‖ ≤ (2:ℝ)^bb)
+    (hcor : ∀ v t i j, ‖algebraMap F (receiveField F p place v) (c t i j)‖ ≤ (2:ℝ)^bb*((2:ℝ)^M)^(len+1))
+    (pair : ∀ v l i j, localPair ((2:ℝ)^M) ((2:ℝ)^(-40*rawPrec)) (algebraMap F (receiveField F p place v) (raw l i j))
+      (eval ((algebraMap ℚ_[p] (receiveField F p place v)) ∘ x)
+        (MvPolynomial.map (algebraMap F (receiveField F p place v)) (letters v l i j))))
+    (hout : ∀ v letter i j, ‖algebraMap F (receiveField F p place v) (out letter i j)‖ ≤ (2:ℝ)^bb*((2:ℝ)^M)^(len+1))
+    (hin : ∀ v i j, ‖algebraMap F (receiveField F p place v) (input i j)‖ ≤ (2:ℝ)^bb*((2:ℝ)^M)^(len+1))
+    [Algebra L F] [FiniteDimensional L F]
+    (imag : L) (hi : imag ^ 2 = -1)
+    [DecidablePred (pairedProlongation (F := F) L)]
+    (fw : Q484.Local.complexBallApproximation F)
+    (hfa : aeval (fun i => (a i : ℂ)) f ≠ 0)
+    (W : Submodule ℂ (MarkPower I J r)) (Φ : MarkPower I J r →L[ℂ] ℂ)
+    (read : ∀ z, Φ (markedSample r U z) = U.det ^ r * aeval z f)
+    (polar modulus : ℂ) (hmodulus : modulus ≠ 0) (v₁ : I → ℂ × ℂ) (z₁ : J → ℂ)
+    (hu₁ : U.det ≠ 0) (l₁ j₁ : ℕ) (H₁ : ℕ → ℤ) (ε₁ : ℕ → ℝ)
+    (hl₁ : stageCutoff r row col polar modulus U v₁ z₁ hmodulus hu₁ f a Φ hfa read D₁ ≤ l₁)
+    (hk₁ : l₁ ≤ m) (hk₂ : m ≤ 2*l₁)
+    (prev : ∀ i < j₁, H₁ i ≤ ((2^(l₁^4) : ℕ) : ℤ) ∧ ε₁ i ≤ ((2:ℝ)^(2*l₁^5))⁻¹)
+    (hW₁ : W = markedStage r (markNormalized row col polar modulus U v₁ z₁ 0 0) H₁ ε₁ j₁)
+    (stable : ∀ idx c, ∀ x ∈ W, tensorAction (2*r) (markMatrix row col polar modulus idx c) x ∈ W)
+    (hbits : Real.logb 2 (da:ℝ) + Real.logb 2 (dw:ℝ) + Real.logb 2 (de:ℝ) +
+      Real.logb 2 (dout:ℝ) + Real.logb 2 (din:ℝ) ≤ (m:ℝ)*rad^cW)
+    (hgrid : Real.logb 2 (gridDenominator row col r f a:ℝ) ≤ (m:ℝ)*rad^cW)
+    (hfactors : ((3+(len+1)*n:ℕ):ℝ) ≤ (u:ℝ)),
+    let poly := fun (v : ↥(primesOverFinset place (𝓞 F))) t =>
+        (∑ j ∈ T, (C (wt t j) : MvPolynomial (MarkParam I J) F) •
+          sampledOps (letters v) digits idx t j) + (c t).map C
+    let ops := fun t => (∑ j ∈ T, wt t j • ((digits t (idx t j)).map raw).prod) + c t
+    ∀
+    {Γ : Type*} (plane : PlanarInput Γ)
+    (hs : 0 < m₀*s₀)
+    (σ₀ : F →ₐ[ℚ] ℂ) (w : (Fin (m₀*s₀) → Fin 2) ≃ sliceWords m₀ s₀)
+    (e : Fin width ≃ sliceData h m₀ N₂ s₀)
+    (grid : GridInput σ₀ (sliceK ops word (directionEndpoint r out) input ∘ gridIndex w e) u (W₀*R))
+    (hwidth : W₀*R ≤ (m:ℝ)*rad^cW)
+    (size : ((m₀*s₀ : ℕ):ℝ) + Real.logb 2 (Fintype.card (sliceData h m₀ N₂ s₀)) ≤ (u:ℝ)/2)
+    [Nonempty (↥(primesOverFinset place (𝓞 F)) × (MarkParam I J → Fin (t*d+1)) × (F →ₐ[L] ℂ))]
+    {E₀ : ℝ} {target : Option ℝ} {power : ℕ} {K₀ Cside C₀ : ℝ}
+    {S : AddSubgroup ((Fin k → Fin d₀) → ZMod (m^k))}
+    {g : (Matrix (Fin d₀) (Fin d₀) (ZMod (m^k)))ˣ}
+    {direction : (Fin k → Fin d₀) → ℂ}
+    {Ξ F₀ : Type} [Field F₀] {τ : F₀ →+* ℂ}
+    {Y₀ : Type} [Fintype Y₀] [DecidableEq Y₀] {letters₀ : Ξ → Matrix Y₀ Y₀ F₀}
+    (hlocal : Q484.CompareFull.Split.LocalizedLetters (Δ i:ℝ) E₀ target power K₀ Cside C₀ S g direction τ Y₀ letters₀ h m₀ N₂ s₀)
+    (hsu : m₀*s₀ ≤ u)
+    (hdisc : 3 * (2:ℝ)^discCost (grid.G : FractionalIdeal (nonZeroDivisors (𝓞 F)) F) ≤ (2:ℝ)^A)
+    (hreg : ∀ z : F, (∀ σ : F →ₐ[ℚ] ℂ, ‖σ z‖ ≤ (2:ℝ)^A) →
+    let P := gridPolynomial (primesOverFinset place (𝓞 F)) poly z word out input
+    ∀ v ∈ primesOverFinset place (𝓞 F), ∀ (j : MarkParam I J → Fin (t*d+1)) (φ : F →ₐ[L] ℂ)
+        (y : MarkPower I J r), ‖y‖ ≤ chosenGridBound r U f a (t*d+1) →
+        ∃ ca ci : ℕ, physicalTileShape m (Δ i:ℝ) d₀ k ca ci ∧
+        RegisterModel (Fin h) (Fin ci) h m₀ N₂ s₀ ca (m^11)
+          ⌊(Fintype.card Y₀:ℝ)/stationWeight (smoothR m) (initial i)⌋₊
+          ((2:ℝ)^((m:ℝ)^12)) ((2:ℝ)^((m:ℝ)^12)) ((2:ℝ)^(-precision))
+          (Matrix.of fun l z => correctedSite row col r a (φ.restrictScalars ℚ)
+            U modulus hmodulus (canonicalFrame U hu₁) hu₁ j (P v l z) y)), ReceivingBatch row col r f a p x U W Φ radius t d := by
+  filter_upwards [chosen_sampled_mass_scale row col r f a scale hk hd hpositive initial hinitial eF eD D₁ BF cW ha he hb U (L:=L),
+    eventual_chosen_grid_multiplier p place scale ha hα₁ k eF BF cW] with i recv sel
+  intro m u t rad P₀ precision radius F _ _ h m₀ N₂ s₀ _ x d hfield hdGrid
+    Index _ _ width W₀ R S₁ letters raw digits idx wt c T out input n deg len hLen hdeg height hh
+    da dw de dout din hlen degBound hl hletters hwc hcc ho hiDen hheight hda hdw hde hdo hdi
+    A bb M rawPrec hA hbb hdM hArch hwArch hoArch hiArch hsizeArch hprec hw hcor pair hout hin _ _ imag hi _ fw hfa W Φ
+    read polar modulus hmodulus v₁ z₁ hu₁ l₁ j₁ H₁ ε₁ hl₁ hk₁ hk₂ prev hW₁ stable hbits hgrid hfactors
+    poly ops Γ plane hs σ₀ w e grid hwidth size _ E₀ target power K₀ Cside C₀ S g direction Ξ F₀ _ τ Y₀ _ _ letters₀ hlocal hsu hdisc hreg
+  obtain ⟨n₁,sel⟩ := sel
+  obtain ⟨b₁,_,hb₁,hden,hh₁,_,hc,hz,hcDen,hint,_,harch⟩ :=
+    sel fw hfield height hheight t (by simp only [t,Nat.cast_pow,u,m,le_refl]) r ops out input w e grid hsu hwidth
+  let z := algebraMap (𝓞 F) F b₁
+  have hz₀ : z ≠ 0 := by
+    intro hzero
+    apply hb₁
+    exact Subtype.ext hzero
+  have hzArch : ∀ σ : F →ₐ[ℚ] ℂ, ‖σ z‖ ≤ (2:ℝ)^A := fun σ => (harch σ).trans hdisc
+  exact recv (F:=F) (Y₀:=Y₀) (E₀:=E₀) (target:=target) (power:=power) (K₀:=K₀) (Cside:=Cside)
+    (C₀:=C₀) (S:=S) (g:=g) (direction:=direction) (Ξ:=Ξ) (F₀:=F₀) (τ:=τ) (letters:=letters₀)
+    h m₀ N₂ s₀ p place x d hfield hdGrid letters raw digits idx wt c T z out input hLen hdeg height hh hlen degBound hl
+    hletters hwc hcc ho hiDen hcDen hda hdw hde (by decide : 0 < 1) hdo hdi A bb M rawPrec hA hbb hdM
+    hArch hwArch hzArch hoArch hiArch hsizeArch hprec hw hcor (fun v => (hz v).trans (Real.one_le_rpow (by norm_num) hA))
+    pair hout hin _ _ hden hh₁ hz₀ (hc _ le_rfl) imag hi fw hfa W Φ read polar modulus hmodulus v₁ z₁ hu₁
+    l₁ j₁ H₁ ε₁ hl₁ hk₁ hk₂ prev hW₁ stable (by simpa using hbits) hgrid hfactors (fun m _ _ => hint m)
+    plane hs σ₀ w e grid hwidth size hlocal (hreg z hzArch)
+#print axioms chosen_multiplier_scale
+end
+end Q484.HeightGrid.Direct

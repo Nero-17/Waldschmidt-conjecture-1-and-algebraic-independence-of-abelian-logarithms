@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.SingleCrystal.ChainSampleArchMerge
+import Q484.SingleCrystal.ChainSampleArchRatio
+import Q484.SingleCrystal.ChainSampleArchScale
+import Q484.SingleCrystal.ChainSampleArchTor
+import Q484.SingleCrystal.ChainSampleArchTorActual
+import Q484.SingleCrystal.ChainSampleArchVector
+import Q484.SingleCrystal.ChainSampleArchX
+import Q484.SingleCrystal.ChainShiftJet
+import Q484.SingleCrystal.ChainShiftJetBounds
+import Q484.SingleCrystal.ChainShiftJetCoeffs
+import Q484.SingleCrystal.ChainShiftJetEntry
+import Q484.SingleCrystal.ChainShiftJetGeometry
+import Q484.SingleCrystal.ChainShiftJetQPrice
+import Q484.SingleCrystal.ChainShiftJetRaw
+import Q484.SingleCrystal.ChainSigmaCanonical
+import Q484.SingleCrystal.ChainSigmaDivision
+import Q484.SingleCrystal.ChainSigmaRow
+import Q484.SingleCrystal.ChainSigmaTower
+import Q484.SingleCrystal.ChainSignedFrameModel
+import Q484.SingleCrystal.ChainSignedManyFrameModel
+import Q484.SingleCrystal.ChainSignedManyWideDyadicActual
+import Q484.SingleCrystal.ChainSignedManyWideDyadicFrame
+import Q484.SingleCrystal.ChainSignedManyWideDyadicMarked
+import Q484.SingleCrystal.ChainSignedManyWideDyadicModel
+import Q484.SingleCrystal.ChainSignedManyWideNodes
+import Q484.SingleCrystal.ChainSignedWideDyadicActual
+import Q484.SingleCrystal.ChainSignedWideDyadicFrame
+import Q484.SingleCrystal.ChainSignedWideDyadicMarked
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSampleArchMerge
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSampleArchRatio
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSampleArchScale
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSampleArchTor
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSampleArchTorActual
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSampleArchVector
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSampleArchX
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainShiftJet
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainShiftJetBounds
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainShiftJetCoeffs
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainShiftJetEntry
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainShiftJetGeometry
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainShiftJetQPrice
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainShiftJetRaw
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaCanonical
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaDivision
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaRow
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaTower
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedFrameModel
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedManyFrameModel
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedManyWideDyadicActual
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedManyWideDyadicFrame
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedManyWideDyadicMarked
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedManyWideDyadicModel
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedManyWideNodes
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedWideDyadicActual
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedWideDyadicFrame
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedWideDyadicMarked

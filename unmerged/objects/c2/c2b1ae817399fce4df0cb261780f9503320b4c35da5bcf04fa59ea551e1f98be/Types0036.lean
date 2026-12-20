@@ -1,0 +1,65 @@
+import Q484.Checker.Signatures
+import Q484.Smooth.TensorLayers
+import Q484.Smooth.TensorShift
+import Q484.Smooth.TensorWave
+import Q484.Smooth.TestStation
+import Q484.Smooth.Truncate
+import Q484.Smooth.TruncateInv
+import Q484.Smooth.WaveBasis
+import Q484.Smooth.WaveNorm
+import Q484.Smooth.WordPhase
+import Q484.Spectral.ATG
+import Q484.Spectral.AbsError
+import Q484.Spectral.ActualStep
+import Q484.Spectral.AdjacentNetwork
+import Q484.Spectral.Assignment
+import Q484.Spectral.Boundary
+import Q484.Spectral.CheckPermutation
+import Q484.Spectral.ContractCompose
+import Q484.Spectral.CorrectionWireCost
+import Q484.Spectral.Cost
+import Q484.Spectral.DiagonalProduct
+import Q484.Spectral.DirectSum
+import Q484.Spectral.Discard
+import Q484.Spectral.Dyadic
+import Q484.Spectral.EdgeRank
+import Q484.Spectral.EdgeStep
+import Q484.Spectral.Entropy
+import Q484.Spectral.EntryRound
+import Q484.Spectral.Error
+import Q484.Spectral.ExtendedNetwork
+import Q484.Spectral.FlatPower
+set_option maxHeartbeats 0
+set_option pp.fullNames true
+set_option pp.proofs true
+set_option pp.maxSteps 1000000
+run_cmd Q484.Checker.signatures `Q484.Smooth.TensorLayers
+run_cmd Q484.Checker.signatures `Q484.Smooth.TensorShift
+run_cmd Q484.Checker.signatures `Q484.Smooth.TensorWave
+run_cmd Q484.Checker.signatures `Q484.Smooth.TestStation
+run_cmd Q484.Checker.signatures `Q484.Smooth.Truncate
+run_cmd Q484.Checker.signatures `Q484.Smooth.TruncateInv
+run_cmd Q484.Checker.signatures `Q484.Smooth.WaveBasis
+run_cmd Q484.Checker.signatures `Q484.Smooth.WaveNorm
+run_cmd Q484.Checker.signatures `Q484.Smooth.WordPhase
+run_cmd Q484.Checker.signatures `Q484.Spectral.ATG
+run_cmd Q484.Checker.signatures `Q484.Spectral.AbsError
+run_cmd Q484.Checker.signatures `Q484.Spectral.ActualStep
+run_cmd Q484.Checker.signatures `Q484.Spectral.AdjacentNetwork
+run_cmd Q484.Checker.signatures `Q484.Spectral.Assignment
+run_cmd Q484.Checker.signatures `Q484.Spectral.Boundary
+run_cmd Q484.Checker.signatures `Q484.Spectral.CheckPermutation
+run_cmd Q484.Checker.signatures `Q484.Spectral.ContractCompose
+run_cmd Q484.Checker.signatures `Q484.Spectral.CorrectionWireCost
+run_cmd Q484.Checker.signatures `Q484.Spectral.Cost
+run_cmd Q484.Checker.signatures `Q484.Spectral.DiagonalProduct
+run_cmd Q484.Checker.signatures `Q484.Spectral.DirectSum
+run_cmd Q484.Checker.signatures `Q484.Spectral.Discard
+run_cmd Q484.Checker.signatures `Q484.Spectral.Dyadic
+run_cmd Q484.Checker.signatures `Q484.Spectral.EdgeRank
+run_cmd Q484.Checker.signatures `Q484.Spectral.EdgeStep
+run_cmd Q484.Checker.signatures `Q484.Spectral.Entropy
+run_cmd Q484.Checker.signatures `Q484.Spectral.EntryRound
+run_cmd Q484.Checker.signatures `Q484.Spectral.Error
+run_cmd Q484.Checker.signatures `Q484.Spectral.ExtendedNetwork
+run_cmd Q484.Checker.signatures `Q484.Spectral.FlatPower

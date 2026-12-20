@@ -1,0 +1,82 @@
+import Q484.HeightFull.ActualVectorAtlasGroupOver
+import Q484.HeightFull.ActualVectorAtlasGroupInvCover
+import Q484.HeightFull.ActualVectorAtlasGroupAdd
+import Q484.HeightFull.ActualVectorAtlasGroupCover
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.AffineSpace
+open MonoidalCategory CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj CategoryTheory.Obj
+namespace Q484.HeightFull.ActualVectorAtlas
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 5400000
+variable {K : Type} [Field K] [Algebra K ℂ] {X : Scheme.{0}}
+variable (A : Over (Spec (.of K))) [GrpObj A] [LocallyOfFiniteType (A ⊗ A).hom]
+variable (U V : A.left.Opens) (π : X ⟶ A.left)
+local notation "I₀" => (U ⊓ V : A.left.Opens)
+local notation "σ" => A.hom
+local notation "μ₀" => (fst A A * snd A A).left
+local notation "ν₀" => ((𝟙 A)⁻¹).left
+theorem fiveOperations
+    (d : Γ((I₀).toScheme,⊤))
+    (i : 𝔸(Unit; U.toScheme) ⟶ X) (j : 𝔸(Unit; V.toScheme) ⟶ X)
+    (hi : IsPullback (𝔸(Unit; U.toScheme) ↘ U.toScheme) i U.ι π)
+    (hj : IsPullback (𝔸(Unit; V.toScheme) ↘ V.toScheme) j V.ι π)
+    (glue : picGeoGlueFirst U V ≫ i = second U V d ≫ j)
+    {P Q : Type} (B : P → (pullback σ σ).Opens) (C : Q → (pullback σ σ).Opens)
+    (cover : iSup (Sum.elim B C) = ⊤)
+    (p : ∀ k, (B k).toScheme ⟶ U.toScheme) (q : ∀ l, (C l).toScheme ⟶ V.toScheme)
+    (hp : ∀ k, p k ≫ U.ι = (B k).ι ≫ μ₀)
+    (hq : ∀ l, q l ≫ V.ι = (C l).ι ≫ μ₀)
+    (c : ∀ k, BaseCorrection U V σ (B k)) (e : ∀ l, BaseCorrection U V σ (C l))
+    (left : ∀ k l (T : Scheme.{0}) (a : T ⟶ (B k).toScheme) (b : T ⟶ (B l).toScheme),
+      a ≫ (B k).ι = b ≫ (B l).ι → Corrects d (c k) (c l) a b 0)
+    (right : ∀ k l (T : Scheme.{0}) (a : T ⟶ (C k).toScheme) (b : T ⟶ (C l).toScheme),
+      a ≫ (C k).ι = b ≫ (C l).ι → Corrects d (e k) (e l) a b 0)
+    (cross : ∀ k l (T : Scheme.{0}) (a : T ⟶ (B k).toScheme) (b : T ⟶ (C l).toScheme),
+      a ≫ (B k).ι = b ≫ (C l).ι → ∀ x : T ⟶ (I₀).toScheme,
+      x ≫ (I₀).ι = (a ≫ p k) ≫ U.ι → Corrects d (c k) (e l) a b (x.appTop d)) 
+    (nu : U.toScheme ⟶ U.toScheme) (nv : V.toScheme ⟶ V.toScheme)
+    (ni : (I₀).toScheme ⟶ (I₀).toScheme)
+    (hu : nu ≫ U.ι = U.ι ≫ ν₀) (hv : nv ≫ V.ι = V.ι ≫ ν₀)
+    (hn : ni ≫ (I₀).ι = (I₀).ι ≫ ν₀) (hnn : ν₀ ≫ ν₀ = 𝟙 A.left)
+    (hd : ni.appTop d = -d)
+    (hcover : U ⊔ V = ⊤) 
+    (o : Spec (.of K) ⟶ V.toScheme) (ho : o ≫ V.ι = (1 : Over.mk (𝟙 (Spec (.of K))) ⟶ A).left) :
+    let Y := Over.mk (π ≫ σ)
+    ∃ (proj : Y ⟶ A) (u : 𝟙_ (Over (Spec (.of K))) ⟶ Y) (v : Y ⟶ Y) (w : Y ⊗ Y ⟶ Y),
+      proj.left = π ∧ u.left = homOfVector o (fun _ : Unit => 0) ≫ j ∧
+      v.left ≫ π = π ≫ ν₀ ∧ w ≫ proj = (fst Y Y ≫ proj) * (snd Y Y ≫ proj) ∧
+      (∀ k, ∃ z, Computes i j (pullCorrection π σ (L := (pairBase π σ) ⁻¹ᵁ B k) (c k)
+        (IsOpenImmersion.lift (B k).ι (((pairBase π σ) ⁻¹ᵁ B k).ι ≫ pairBase π σ)
+          (by rw [Scheme.Opens.range_ι]; rintro _ ⟨y,rfl⟩; exact y.property))
+          (IsOpenImmersion.lift_fac _ _ _)) z ∧
+        ((pairBase π σ) ⁻¹ᵁ B k).ι ≫ w.left =
+          homOfVector ((IsOpenImmersion.lift (B k).ι (((pairBase π σ) ⁻¹ᵁ B k).ι ≫ pairBase π σ)
+          (by rw [Scheme.Opens.range_ι]; rintro _ ⟨y,rfl⟩; exact y.property)) ≫ p k)
+          (fun _ : Unit => z) ≫ i) ∧
+      (∀ k, ∃ z, Computes i j (pullCorrection π σ (L := (pairBase π σ) ⁻¹ᵁ C k) (e k)
+        (IsOpenImmersion.lift (C k).ι (((pairBase π σ) ⁻¹ᵁ C k).ι ≫ pairBase π σ)
+          (by rw [Scheme.Opens.range_ι]; rintro _ ⟨y,rfl⟩; exact y.property))
+          (IsOpenImmersion.lift_fac _ _ _)) z ∧
+        ((pairBase π σ) ⁻¹ᵁ C k).ι ≫ w.left =
+          homOfVector ((IsOpenImmersion.lift (C k).ι (((pairBase π σ) ⁻¹ᵁ C k).ι ≫ pairBase π σ)
+          (by rw [Scheme.Opens.range_ι]; rintro _ ⟨y,rfl⟩; exact y.property)) ≫ q k)
+          (fun _ : Unit => z) ≫ j) := by
+  intro Y
+  obtain ⟨m,hm,hl,hr⟩ := addFromBase U V π σ d i j hi hj glue μ₀ B C cover p q hp hq c e left right cross
+  obtain ⟨_,_,_,_,n,_,_,hn,_⟩ := inverseOnCover U V d π i j hi hj glue ν₀ nu nv ni hu hv hn hnn hd hcover
+  let zero := homOfVector o (fun _ : Unit => 0) ≫ j
+  have hzero : zero ≫ π = (1 : Over.mk (𝟙 (Spec (.of K))) ⟶ A).left := by
+    unfold zero
+    rw [Category.assoc,← hj.w,← Category.assoc,homOfVector_over,ho]
+  obtain ⟨proj,u,v,w,hp₀,hu₀,hv₀,hw₀,hbase⟩ := overOps A π zero n m hzero hn hm
+  refine ⟨proj,u,v,w,hp₀,hu₀,by rw [hv₀,hn],hbase,?_⟩
+  rw [hw₀]
+  exact ⟨hl,hr⟩
+
+#print axioms fiveOperations
+end
+end Q484.HeightFull.ActualVectorAtlas
+
+

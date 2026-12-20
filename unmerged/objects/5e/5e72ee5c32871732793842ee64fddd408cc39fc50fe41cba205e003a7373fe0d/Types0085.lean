@@ -1,0 +1,67 @@
+import Q484.Checker.Signatures
+import Q484.Signed.SigmaODEParity
+import Q484.Signed.SigmaODERadius
+import Q484.Signed.SigmaOrigin
+import Q484.Signed.SigmaPadic
+import Q484.Signed.SigmaPadicDisc
+import Q484.Signed.SigmaParameter
+import Q484.Signed.SigmaPointDisc
+import Q484.Signed.SigmaPointPrime
+import Q484.Signed.SigmaPointUnique
+import Q484.Signed.SigmaPointValue
+import Q484.Signed.SigmaPole
+import Q484.Signed.SigmaPrimeCount
+import Q484.Signed.SigmaPrimitiveRadius
+import Q484.Signed.SigmaProduct
+import Q484.Signed.SigmaRadius
+import Q484.Signed.SigmaRatio
+import Q484.Signed.SigmaRationalOrder
+import Q484.Signed.SigmaRegular
+import Q484.Signed.SigmaSubstValue
+import Q484.Signed.SigmaUnit
+import Q484.Signed.SigmaWeierstrass
+import Q484.Signed.SigmaWeierstrassDisc
+import Q484.Signed.Specialization
+import Q484.Signed.SprungLocal
+import Q484.Signed.SprungTrace
+import Q484.Signed.SubspaceDirection
+import Q484.Signed.TruncatedDual
+import Q484.Signed.Units
+import Q484.Signed.Vector
+import Q484.Smooth.AffineAlphabet
+set_option maxHeartbeats 0
+set_option pp.fullNames true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option maxRecDepth 16384
+set_option pp.maxSteps 10000000
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaODEParity
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaODERadius
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaOrigin
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPadic
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPadicDisc
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaParameter
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPointDisc
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPointPrime
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPointUnique
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPointValue
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPole
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPrimeCount
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaPrimitiveRadius
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaProduct
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaRadius
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaRatio
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaRationalOrder
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaRegular
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaSubstValue
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaUnit
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaWeierstrass
+run_cmd Q484.Checker.signatures `Q484.Signed.SigmaWeierstrassDisc
+run_cmd Q484.Checker.signatures `Q484.Signed.Specialization
+run_cmd Q484.Checker.signatures `Q484.Signed.SprungLocal
+run_cmd Q484.Checker.signatures `Q484.Signed.SprungTrace
+run_cmd Q484.Checker.signatures `Q484.Signed.SubspaceDirection
+run_cmd Q484.Checker.signatures `Q484.Signed.TruncatedDual
+run_cmd Q484.Checker.signatures `Q484.Signed.Units
+run_cmd Q484.Checker.signatures `Q484.Signed.Vector
+run_cmd Q484.Checker.signatures `Q484.Smooth.AffineAlphabet

@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.TransportPowerKillNatural
+import Q484.CrystalFull.TransportPowerKillRamified
+import Q484.CrystalFull.TransportPowerKillReference
+import Q484.CrystalFull.TransportPowerKillSpecial
+import Q484.CrystalFull.TransportPowerKillSquare
+import Q484.CrystalFull.TransportPowerKillTwin
+import Q484.CrystalFull.TransportReferenceDouble
+import Q484.CrystalFull.TransportReferenceDoubleFractions
+import Q484.CrystalFull.TransportReferenceDoubleOpen
+import Q484.CrystalFull.TransportReferenceOpenPair
+import Q484.CrystalFull.TransportReferencePolynomials
+import Q484.CrystalFull.TransportReferenceReadout
+import Q484.CrystalFull.TransportReferenceShared
+import Q484.CrystalFull.TransportReferenceSource
+import Q484.CrystalFull.TransportReferenceValue
+import Q484.CrystalFull.TransportSourceActual
+import Q484.CrystalFull.TransportSourceAt
+import Q484.CrystalFull.TransportSourceBridge
+import Q484.CrystalFull.TransportSourceLocal
+import Q484.CrystalFull.TransportSourceMaps
+import Q484.CrystalFull.TransportSourceOverlap
+import Q484.CrystalFull.TransportSourcePair
+import Q484.CrystalFull.TransportSourceSeparated
+import Q484.CrystalFull.TransportSourceSquare
+import Q484.HeightComplex.MarkedSectionChange
+import Q484.HeightComplex.MarkedTorBase
+import Q484.HeightComplex.PoleRootBaseDatum
+import Q484.HeightComplex.PoleRootBaseTor
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportPowerKillNatural
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportPowerKillRamified
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportPowerKillReference
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportPowerKillSpecial
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportPowerKillSquare
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportPowerKillTwin
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceDouble
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceDoubleFractions
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceDoubleOpen
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceOpenPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferencePolynomials
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceReadout
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceShared
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceSource
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceValue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceActual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceAt
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceBridge
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceLocal
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceMaps
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceOverlap
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourcePair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceSeparated
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceSquare
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.MarkedSectionChange
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.MarkedTorBase
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.PoleRootBaseDatum
+run_cmd Q484.Checker.auditModule `Q484.HeightComplex.PoleRootBaseTor

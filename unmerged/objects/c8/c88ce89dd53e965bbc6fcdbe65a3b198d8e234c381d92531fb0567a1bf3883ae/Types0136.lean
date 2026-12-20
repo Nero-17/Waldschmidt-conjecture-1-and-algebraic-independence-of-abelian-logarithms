@@ -1,0 +1,67 @@
+import Q484.Checker.Signatures
+import Q484.Tubes.Factor
+import Q484.Tubes.Frame
+import Q484.Tubes.Grid
+import Q484.Tubes.Inverse
+import Q484.Tubes.LabelNorm
+import Q484.Tubes.Labels
+import Q484.Tubes.Line
+import Q484.Tubes.Linear
+import Q484.Tubes.Lipschitz
+import Q484.Tubes.Marked
+import Q484.Tubes.MarkedGrid
+import Q484.Tubes.Minimum
+import Q484.Tubes.Nonvanishing
+import Q484.Tubes.NonzeroGerm
+import Q484.Tubes.Outer
+import Q484.Tubes.Pad
+import Q484.Tubes.Period
+import Q484.Tubes.PeriodCount
+import Q484.Tubes.Periodic
+import Q484.Tubes.Phase
+import Q484.Tubes.RealAnalyticBox
+import Q484.Tubes.RealAtlas
+import Q484.Tubes.RealDirection
+import Q484.Tubes.RealGrid
+import Q484.Tubes.RealLabels
+import Q484.Tubes.RealLine
+import Q484.Tubes.RealSlice
+import Q484.Tubes.RealSplit
+import Q484.Tubes.RealVolume
+import Q484.Tubes.Regular
+set_option maxHeartbeats 0
+set_option pp.fullNames true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option maxRecDepth 16384
+set_option pp.maxSteps 10000000
+run_cmd Q484.Checker.signatures `Q484.Tubes.Factor
+run_cmd Q484.Checker.signatures `Q484.Tubes.Frame
+run_cmd Q484.Checker.signatures `Q484.Tubes.Grid
+run_cmd Q484.Checker.signatures `Q484.Tubes.Inverse
+run_cmd Q484.Checker.signatures `Q484.Tubes.LabelNorm
+run_cmd Q484.Checker.signatures `Q484.Tubes.Labels
+run_cmd Q484.Checker.signatures `Q484.Tubes.Line
+run_cmd Q484.Checker.signatures `Q484.Tubes.Linear
+run_cmd Q484.Checker.signatures `Q484.Tubes.Lipschitz
+run_cmd Q484.Checker.signatures `Q484.Tubes.Marked
+run_cmd Q484.Checker.signatures `Q484.Tubes.MarkedGrid
+run_cmd Q484.Checker.signatures `Q484.Tubes.Minimum
+run_cmd Q484.Checker.signatures `Q484.Tubes.Nonvanishing
+run_cmd Q484.Checker.signatures `Q484.Tubes.NonzeroGerm
+run_cmd Q484.Checker.signatures `Q484.Tubes.Outer
+run_cmd Q484.Checker.signatures `Q484.Tubes.Pad
+run_cmd Q484.Checker.signatures `Q484.Tubes.Period
+run_cmd Q484.Checker.signatures `Q484.Tubes.PeriodCount
+run_cmd Q484.Checker.signatures `Q484.Tubes.Periodic
+run_cmd Q484.Checker.signatures `Q484.Tubes.Phase
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealAnalyticBox
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealAtlas
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealDirection
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealGrid
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealLabels
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealLine
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealSlice
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealSplit
+run_cmd Q484.Checker.signatures `Q484.Tubes.RealVolume
+run_cmd Q484.Checker.signatures `Q484.Tubes.Regular

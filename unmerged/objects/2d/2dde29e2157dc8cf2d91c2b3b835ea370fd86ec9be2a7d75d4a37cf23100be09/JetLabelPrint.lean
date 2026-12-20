@@ -1,0 +1,14 @@
+import Mathlib
+open WeierstrassCurve.Affine
+#check slope_of_Y_ne
+#print WeierstrassCurve.b₈
+#print WeierstrassCurve.b₆
+#print WeierstrassCurve.b₄
+#print WeierstrassCurve.b₂
+#print addX
+#print negAddY
+#print negY
+#check Point.add_self_of_Y_ne
+#check Polynomial.derivative_pow
+#check Polynomial.eval₂_at_apply
+#check WeierstrassCurve.Affine.nonsingular_iff

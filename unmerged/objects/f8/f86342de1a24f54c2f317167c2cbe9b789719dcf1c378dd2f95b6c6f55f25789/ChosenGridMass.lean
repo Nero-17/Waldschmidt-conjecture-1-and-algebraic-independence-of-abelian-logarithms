@@ -1,0 +1,61 @@
+import Q484.Readout.GridDenominator
+import Q484.Stopping.JetMatrix
+import Q484.HeightGrid.MassBounds
+import Q484.Quant.Support
+namespace Q484.HeightGrid
+open Q484.Criterion Q484.Readout Q484.Stopping MvPolynomial
+open scoped Classical
+set_option maxHeartbeats 2500000
+noncomputable section
+variable {D : ℕ} {F V : Type} [Field F] [CharZero F] [Fintype V]
+def gridWeightCoeff (j : Fin (D+1)) (n : ℕ) :=
+  (lagrangeRow (Finset.univ.erase j) (gridNode ℂ) (gridNode ℂ j)).coeff n
+
+theorem gridWeightCoeff_moment (i j : ℕ) (hi : i ≤ D) (hj : j ≤ D) :
+    ∑ a : Fin (D+1), gridNode ℂ a ^ i * gridWeightCoeff a j = if i = j then 1 else 0 := by
+  let x : Fin (D+1) → ℂ := gridNode ℂ
+  have hx : Function.Injective x := fun a b h => Fin.ext (Nat.cast_injective (α:=ℂ) h)
+  have h := congrFun (congrFun (mul_eq_one_comm.mp (jetBlock_left_inverse x hx))
+    (⟨i,by omega⟩ : Fin (D+1))) (⟨j,by omega⟩ : Fin (D+1))
+  simp only [Matrix.mul_apply,jetBlock,jetBlockInverse,Matrix.of_apply,Matrix.one_apply,
+    Fin.mk.injEq] at h
+  have hi' : (i.factorial:ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero i
+  have hj' : (j.factorial:ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero j
+  have h' : (∑ a, gridNode ℂ a ^ i * gridWeightCoeff (D:=D) a j) *
+      ((j.factorial:ℂ) / i.factorial) = if i = j then 1 else 0 := by
+    rw [Finset.sum_mul, ← h]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    unfold x gridWeightCoeff
+    ring
+  split_ifs at h' ⊢ with he
+  · subst j
+    simpa [hi'] using h'
+  · exact (mul_eq_zero.mp h').resolve_right (div_ne_zero hj' hi')
+
+theorem gridWeightCoeff_cartesian (m n : V →₀ ℕ) (hm : ∀ i, m i ≤ D) (hn : ∀ i, n i ≤ D) :
+    ∑ a : V → Fin (D+1), (∏ i, gridNode ℂ (a i) ^ m i) *
+      ∏ i, gridWeightCoeff (a i) (n i) = if m = n then 1 else 0 := by
+  simp_rw [← Finset.prod_mul_distrib]
+  rw [← Fintype.prod_sum (fun i (a : Fin (D+1)) => gridNode ℂ a ^ m i * gridWeightCoeff a (n i))]
+  simp_rw [gridWeightCoeff_moment _ _ (hm _) (hn _)]
+  split_ifs with h
+  · subst n; simp
+  · obtain ⟨i,hi⟩ := Function.ne_iff.mp (show (⇑m) ≠ (⇑n) from fun he => h (DFunLike.coe_injective he))
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+
+theorem gridMass_coeff (σ : F →ₐ[ℚ] ℂ) (p : MvPolynomial V F) (hd : p.totalDegree ≤ D)
+    (n : V →₀ ℕ) (hn : n ∈ p.support) :
+    σ (p.coeff n) = ∑ a : V → Fin (D+1), σ (eval (fun i => gridNode F (a i)) p) *
+      ∏ i, gridWeightCoeff (a i) (n i) := by
+  have he (m : V →₀ ℕ) (h : m ∈ p.support) (i : V) : m i ≤ D :=
+    (monomial_le_degreeOf i h).trans ((degreeOf_le_totalDegree p i).trans hd)
+  simp only [MvPolynomial.eval_eq', map_sum, map_mul, map_prod, map_pow, gridNode,
+    map_natCast, Finset.sum_mul, mul_assoc]
+  rw [Finset.sum_comm, Finset.sum_eq_single_of_mem n hn]
+  · rw [← Finset.mul_sum, gridWeightCoeff_cartesian n n (he n hn) (he n hn), if_pos rfl, mul_one]
+  · intro m hm hmn
+    rw [← Finset.mul_sum, gridWeightCoeff_cartesian m n (he m hm) (he n hn), if_neg hmn, mul_zero]
+
+#print axioms gridMass_coeff
+end
+end Q484.HeightGrid

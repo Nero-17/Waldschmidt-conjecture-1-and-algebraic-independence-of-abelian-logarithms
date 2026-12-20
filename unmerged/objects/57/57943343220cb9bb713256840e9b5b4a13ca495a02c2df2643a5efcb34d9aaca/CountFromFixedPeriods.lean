@@ -1,0 +1,24 @@
+import Q484.HeightFull.RankArchGeneratedSize
+import Q484.HeightFull.TowerDivision
+namespace Q484.Signed.Direct
+open Q484.Height Q484.HeightFull
+open scoped Classical
+set_option maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency true
+theorem countFromFixedPeriods {L D K : Type} [Field L] [Field D] [Countable D]
+    [Algebra L D] [Algebra.IsAlgebraic L D] [IsAlgClosed D] [Algebra D ℂ]
+    [Field K] [IsAlgClosed K] (σ : L →+* K) (W : WeierstrassCurve.Affine L)
+    (exp : ℂ →+ ((W.baseChange D).baseChange ℂ).Point) (Λ : ℤ × ℤ →+ ℂ)
+    (onto : Function.Surjective exp) (inj : Function.Injective Λ)
+    (ker : ∀ v, exp v = 0 ↔ ∃ z, Λ z = v) (n : ℕ) (hn : 0 < n) :
+    Nat.card {a : (WeierstrassCurve.map W σ).toAffine.Point // n • a = 0} = n^2 := by
+  letI : Algebra L K := σ.toAlgebra
+  let f : D →ₐ[L] K := IsAlgClosed.lift
+  have h := torsionCountOfPeriods (L:=D) W exp Λ onto inj ker n hn.ne'
+  have a := complexTorsion_card_of_basis n (periodBasis exp Λ onto inj ker n hn.ne') hn.ne'
+  have eq : WeierstrassCurve.map (W.baseChange D) f.toRingHom = WeierstrassCurve.map W σ := by
+    ext1 <;> exact f.commutes _
+  rw [← eq]
+  exact rankArchGeneratedSize (W.baseChange D) f.toRingHom (algebraMap D ℂ) hn h a
+#print axioms countFromFixedPeriods
+end Q484.Signed.Direct

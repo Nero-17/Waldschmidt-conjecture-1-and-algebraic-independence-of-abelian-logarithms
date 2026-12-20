@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.JointCrystal.ManyPairReceiveTransport
+import Q484.JointCrystal.ManyPairScaledMask
+import Q484.JointCrystal.ManyPairSharedLocal
+import Q484.JointCrystal.ManyPairSharedLocalScale
+import Q484.JointCrystal.ManyPairSlopeClassical
+import Q484.JointCrystal.ManyPairSlopeDisc
+import Q484.JointCrystal.ManyPairSlopeUnique
+import Q484.JointCrystal.ManyPairSlopeVector
+import Q484.JointCrystal.ManyPairSymbolClear
+import Q484.JointCrystal.ManyPairSymbolicActive
+import Q484.JointCrystal.ManyPairSymbolicActual
+import Q484.JointCrystal.ManyPairSymbolicArch
+import Q484.JointCrystal.ManyPairSymbolicBounds
+import Q484.JointCrystal.ManyPairSymbolicClear
+import Q484.JointCrystal.ManyPairSymbolicExpand
+import Q484.JointCrystal.ManyPairSymbolicFixed
+import Q484.JointCrystal.ManyPairSymbolicFullMargin
+import Q484.JointCrystal.ManyPairSymbolicFullSize
+import Q484.JointCrystal.ManyPairSymbolicJet
+import Q484.JointCrystal.ManyPairSymbolicMargin
+import Q484.JointCrystal.ManyPairSymbolicMoving
+import Q484.JointCrystal.ManyPairSymbolicNode
+import Q484.JointCrystal.ManyPairSymbolicOrbit
+import Q484.JointCrystal.ManyPairSymbolicPrice
+import Q484.JointCrystal.ManyPairSymbolicRetained
+import Q484.JointCrystal.ManyPairSymbolicRows
+import Q484.JointCrystal.ManyPairSymbolicScale
+import Q484.JointCrystal.ManyPairSymbolicSize
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairReceiveTransport
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairScaledMask
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSharedLocal
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSharedLocalScale
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSlopeClassical
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSlopeDisc
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSlopeUnique
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSlopeVector
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolClear
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicActive
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicActual
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicArch
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicBounds
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicClear
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicExpand
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicFixed
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicFullMargin
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicFullSize
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicJet
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicMargin
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicMoving
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicNode
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicOrbit
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicPrice
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicRetained
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicRows
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicScale
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.ManyPairSymbolicSize

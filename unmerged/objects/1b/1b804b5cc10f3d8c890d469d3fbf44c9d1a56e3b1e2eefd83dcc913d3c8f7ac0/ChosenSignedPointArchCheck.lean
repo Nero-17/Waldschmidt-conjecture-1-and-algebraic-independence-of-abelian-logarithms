@@ -1,0 +1,9 @@
+import Q484.HeightFull.VectorArchPeriods
+import Q484.HeightComplex.PeriodDomain
+import Q484.HeightFull.RankAnalyticPeriodPole
+#check IsCompact.induction_on
+#check IsCompact.elim_nhds_subcover
+#check PeriodPair.weierstrassP_add_coe
+#check norm_nsmul
+#check PeriodPair.compl_lattice_sdiff_singleton_mem_nhds
+#check PeriodPair.mem_lattice

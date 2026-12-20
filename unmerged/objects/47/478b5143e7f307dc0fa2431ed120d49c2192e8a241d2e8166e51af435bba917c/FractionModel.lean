@@ -1,0 +1,22 @@
+import Mathlib
+open scoped NumberField
+namespace Q484.Height
+#check IsFractionRing.of_algEquiv
+#check IsFractionRing.of_field_of_integral
+#check IsFractionRing.iff
+#check IsFractionRing.div_surjective
+#check IsFractionRing.isAlgebraic
+#check Algebra.IsAlgebraic.of_isLocalization
+#check Algebra.IsAlgebraic.tower_top
+#check IsAlgebraic.tower_top
+#check IsAlgebraic.div
+#check IsAlgebraic.map
+#check IsAlgClosed.lift
+#check AlgHom.fieldRange
+#check AlgEquiv.ofInjectiveField
+#check AlgHom.equivFieldRange
+#check NumberField.RingOfIntegers.injective
+#check IsIntegral.injective
+#check RingHom.injective_of_isIntegral
+#check IsFractionRing.lift_algebraMap
+end Q484.Height

@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.RankStopSectionBettiMultiple
+import Q484.HeightFull.RankStopSectionBettiQ
+import Q484.HeightFull.RankStopSectionCenter
+import Q484.HeightFull.RankStopSectionCenterBase
+import Q484.HeightFull.RankStopSectionCenterChart
+import Q484.HeightFull.RankStopSectionCenterGround
+import Q484.HeightFull.RankStopSectionCenterMilne
+import Q484.HeightFull.RankStopSectionCenterMultiple
+import Q484.HeightFull.RankStopSectionChain
+import Q484.HeightFull.RankStopSectionChainActual
+import Q484.HeightFull.RankStopSectionChainUniform
+import Q484.HeightFull.RankStopSectionCoordinateCast
+import Q484.HeightFull.RankStopSectionDoubleFast
+import Q484.HeightFull.RankStopSectionExp
+import Q484.HeightFull.RankStopSectionExpRead
+import Q484.HeightFull.RankStopSectionFWCost
+import Q484.HeightFull.RankStopSectionFWFast
+import Q484.HeightFull.RankStopSectionGroupChain
+import Q484.HeightFull.RankStopSectionGroupData
+import Q484.HeightFull.RankStopSectionGroupRecover
+import Q484.HeightFull.RankStopSectionJoint
+import Q484.HeightFull.RankStopSectionJointSpec
+import Q484.HeightFull.RankStopSectionLayerCol
+import Q484.HeightFull.RankStopSectionLayerColActual
+import Q484.HeightFull.RankStopSectionLayerCoords
+import Q484.HeightFull.RankStopSectionLayerInj
+import Q484.HeightFull.RankStopSectionLayerMarked
+import Q484.HeightFull.RankStopSectionLayerPoint
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionBettiMultiple
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionBettiQ
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionCenter
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionCenterBase
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionCenterChart
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionCenterGround
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionCenterMilne
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionCenterMultiple
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionChain
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionChainActual
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionChainUniform
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionCoordinateCast
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionDoubleFast
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionExp
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionExpRead
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionFWCost
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionFWFast
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGroupChain
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGroupData
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGroupRecover
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionJoint
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionJointSpec
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerCol
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerColActual
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerCoords
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerInj
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerMarked
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerPoint

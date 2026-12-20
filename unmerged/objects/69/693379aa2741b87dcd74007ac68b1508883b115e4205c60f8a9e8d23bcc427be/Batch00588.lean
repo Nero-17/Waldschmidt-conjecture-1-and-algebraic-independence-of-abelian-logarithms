@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.SingleCrystal.ChainSignedStrictFrob
+import Q484.SingleCrystal.DyadicStreamConditionalUnifiedJet
+import Q484.SingleCrystal.DyadicStreamNodeOrbitVary
+import Q484.SingleCrystal.ManyDyadicCommon
+import Q484.SingleCrystal.ManyDyadicStreamAt
+import Q484.SingleCrystal.ManyDyadicStreamData
+import Q484.SingleCrystal.ManyPairAtlasFiber
+import Q484.SingleCrystal.ManyPairCommonStream
+import Q484.SingleCrystal.ManyPairJetStream
+import Q484.SingleCrystal.ManyPairNodeFiber
+import Q484.SingleCrystal.ManyPairNodeModel
+import Q484.SingleCrystal.ManyPairSymbolicActual
+import Q484.SingleCrystal.ManyPairSymbolicFiber
+import Q484.SingleCrystal.StreamDirectionArch
+import Q484.SingleCrystal.StreamDirectionForms
+import Q484.SingleCrystal.StreamDirectionFrameModel
+import Q484.SingleCrystal.StreamDirectionGrowth
+import Q484.SingleCrystal.StreamDirectionPower
+import Q484.SingleCrystal.StreamDirectionSmallArch
+import Q484.SingleCrystal.StreamDirectionSymbol
+import Q484.SingleCrystal.StreamDirectionWeight
+import Q484.SingleCrystal.StreamNodeJetModel
+import Q484.SingleCrystal.StreamPrincipalSplit
+import Q484.SingleCrystal.StreamPrincipalSplitLimit
+import Q484.SingleCrystal.StreamSharedCut
+import Q484.SingleCrystal.StreamWideBudget
+import Q484.SingleCrystal.StreamWideDen
+import Q484.SingleCrystal.StreamWideEnd
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSignedStrictFrob
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.DyadicStreamConditionalUnifiedJet
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.DyadicStreamNodeOrbitVary
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyDyadicCommon
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyDyadicStreamAt
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyDyadicStreamData
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyPairAtlasFiber
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyPairCommonStream
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyPairJetStream
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyPairNodeFiber
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyPairNodeModel
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyPairSymbolicActual
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ManyPairSymbolicFiber
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionArch
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionForms
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionFrameModel
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionGrowth
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionPower
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionSmallArch
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionSymbol
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionWeight
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamNodeJetModel
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamPrincipalSplit
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamPrincipalSplitLimit
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamSharedCut
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamWideBudget
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamWideDen
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamWideEnd

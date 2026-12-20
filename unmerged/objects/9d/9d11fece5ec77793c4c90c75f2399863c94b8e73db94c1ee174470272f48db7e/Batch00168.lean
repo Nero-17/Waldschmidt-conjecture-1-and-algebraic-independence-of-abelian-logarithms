@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.SignedFull.DirectPsiTowerMoveXY
+import Q484.SignedFull.DirectPsiTowerReceive
+import Q484.SignedFull.DirectPsiTowerStart
+import Q484.SignedFull.DirectPsiWindowMarkedLift
+import Q484.SignedFull.DirectPsiWindowPeriod
+import Q484.SignedFull.DirectPsiWindowPeriodLift
+import Q484.SignedFull.DirectPsiWindowSingle
+import Q484.SignedFull.DirectPsiWindowTorusLaw
+import Q484.SingleCrystal.ChainSelectActual
+import Q484.SingleCrystal.ChainSelectAvoidXY
+import Q484.SingleCrystal.ChainSelectAxis
+import Q484.SingleCrystal.ChainSelectBetti
+import Q484.SingleCrystal.ChainSelectChart
+import Q484.SingleCrystal.ChainSelectEquiv
+import Q484.SingleCrystal.ChainSelectJin
+import Q484.SingleCrystal.ChainSelectLeftChart
+import Q484.SingleCrystal.ChainSelectMark
+import Q484.SingleCrystal.ChainSelectNormalized
+import Q484.SingleCrystal.ChainSelectWindowChart
+import Q484.SingleCrystal.ChainSigmaSectionRep
+import Q484.SingleCrystal.ChainSigmaSectionRepCast
+import Q484.SingleCrystal.ChainSigmaSectionRepZero
+import Q484.SingleCrystal.DyadicStreamConditionalJet
+import Q484.SingleCrystal.DyadicStreamConditionalUnifiedJet
+import Q484.SingleCrystal.StreamConditionalMeasured
+import Q484.SingleCrystal.StreamConditionalPrice
+import Q484.SingleCrystal.StreamDirectionCanonical
+import Q484.SingleCrystal.StreamDirectionCanonicalFixed
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiTowerMoveXY
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiTowerReceive
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiTowerStart
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowMarkedLift
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowPeriod
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowPeriodLift
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowSingle
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowTorusLaw
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectActual
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectAvoidXY
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectAxis
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectBetti
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectChart
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectEquiv
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectJin
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectLeftChart
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectMark
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectNormalized
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSelectWindowChart
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionRep
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionRepCast
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionRepZero
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.DyadicStreamConditionalJet
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.DyadicStreamConditionalUnifiedJet
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamConditionalMeasured
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamConditionalPrice
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionCanonical
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionCanonicalFixed

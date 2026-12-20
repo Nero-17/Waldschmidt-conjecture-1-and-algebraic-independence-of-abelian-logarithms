@@ -1,0 +1,40 @@
+import Q484.HeightFull.N7RowFees23
+import Q484.HeightFull.Rank61SingleSample
+
+namespace Q484.HeightFull
+open Q484.HeightGrid Q484.Height Finset
+open scoped Classical
+
+theorem n7BadFiber24 {I J : Type} {d N : ℕ} [NeZero N]
+    (e : Fin d ≃ SingleCol I J) (i : I ⊕ Fin 2)
+    (z : ZMod N × ZMod N)
+    (bad : Finset (Multiplicative (Fin d → ZMod N)))
+    (hit : ∀ y ∈ bad, rank61SingleSamplePair e i y.toAdd = z) :
+    bad.card ≤ Fintype.card (Multiplicative (Fin d → ZMod N)) / N^2 := by
+  classical
+  let shift := fun p : Multiplicative (Fin d → ZMod N) × (ZMod N × ZMod N) =>
+    Multiplicative.ofAdd (p.1.toAdd + rank61SingleShift e p.2)
+  have read (y : Fin d → ZMod N) (v : ZMod N × ZMod N) :
+      rank61SingleSamplePair e i (y + rank61SingleShift e v) =
+        rank61SingleSamplePair e i y + v := by
+    have h : rank61SingleSamplePair e i (y + rank61SingleShift e v) =
+        rank61SingleSamplePair e i y + rank61SingleSamplePair e i (rank61SingleShift e v) := by
+      cases i <;> rfl
+    exact h.trans (congrArg (rank61SingleSamplePair e i y + ·) (rank61SingleShift_pair e v i))
+  have inj : Set.InjOn shift (↑(bad ×ˢ (univ : Finset (ZMod N × ZMod N))) :
+      Set (Multiplicative (Fin d → ZMod N) × (ZMod N × ZMod N))) := by
+    rintro ⟨y,v⟩ hy ⟨w,u⟩ hw he
+    have h : y.toAdd + rank61SingleShift e v = w.toAdd + rank61SingleShift e u :=
+      congrArg Multiplicative.toAdd he
+    have r := congrArg (rank61SingleSamplePair e i) h
+    rw [read, read, hit y (mem_product.mp hy).1, hit w (mem_product.mp hw).1] at r
+    have vu : v = u := add_left_cancel r
+    subst u
+    exact Prod.ext (congrArg Multiplicative.ofAdd (add_right_cancel h)) rfl
+  have bound := card_le_univ ((bad ×ˢ (univ : Finset (ZMod N × ZMod N))).image shift)
+  rw [card_image_of_injOn inj, card_product, card_univ, Fintype.card_prod,
+    ZMod.card, ← pow_two] at bound
+  exact (Nat.le_div_iff_mul_le (pow_pos (NeZero.pos N) 2)).mpr bound
+
+#print axioms n7BadFiber24
+end Q484.HeightFull

@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.SignedFull.DirectPsiChainNodeRecv
+import Q484.SignedFull.DirectPsiManyChooseShift
+import Q484.SignedFull.DirectPsiManyMaskedStreamFamily
+import Q484.SignedFull.DirectPsiManyRankGood
+import Q484.SignedFull.DirectPsiManyRawLiftFamily
+import Q484.SignedFull.DirectPsiManyRawLiftReady
+import Q484.SignedFull.DirectPsiOrbitDenChain
+import Q484.SignedFull.DirectPsiOrbitDenCount
+import Q484.SignedFull.DirectPsiOrbitDenLoci
+import Q484.SignedFull.DirectPsiOrbitDenWindow
+import Q484.SignedFull.DirectPsiOrbitRecvScale
+import Q484.SignedFull.DirectPsiOrbitRecvTorus
+import Q484.SignedFull.DirectPsiOrbitRecvWindow
+import Q484.SignedFull.DirectPsiOrbitWindowInitial
+import Q484.SignedFull.DirectPsiRawWindowChain
+import Q484.SignedFull.DirectPsiRawWindowHeight
+import Q484.SignedFull.DirectPsiRawWindowVector
+import Q484.SignedFull.DirectPsiWindowPrices
+import Q484.SignedFull.DirectPsiWindowReal
+import Q484.SignedFull.DirectPsiWindowRealFromPrices
+import Q484.SignedFull.DirectPsiWindowReceivePrices
+import Q484.SingleCrystal.ChainNodeBettiCoordinates
+import Q484.SingleCrystal.ChainNodeBettiGround
+import Q484.SingleCrystal.ChainNodeBettiPriced
+import Q484.SingleCrystal.ChainRootActualBettiVector
+import Q484.SingleCrystal.ChainRootActualDisc
+import Q484.SingleCrystal.ChainRootActualMarkedVector
+import Q484.SingleCrystal.ChainRootActualSigma
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiChainNodeRecv
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiManyChooseShift
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiManyMaskedStreamFamily
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiManyRankGood
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiManyRawLiftFamily
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiManyRawLiftReady
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitDenChain
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitDenCount
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitDenLoci
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitDenWindow
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitRecvScale
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitRecvTorus
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitRecvWindow
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiOrbitWindowInitial
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiRawWindowChain
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiRawWindowHeight
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiRawWindowVector
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowPrices
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowReal
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowRealFromPrices
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.DirectPsiWindowReceivePrices
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainNodeBettiCoordinates
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainNodeBettiGround
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainNodeBettiPriced
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualBettiVector
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualDisc
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualMarkedVector
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootActualSigma

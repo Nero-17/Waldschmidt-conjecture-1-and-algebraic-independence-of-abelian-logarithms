@@ -1,0 +1,9 @@
+import Q484.Checker.Tools
+import Q484.SingleCrystal.StreamDirectionEquiv
+import Q484.SingleCrystal.StreamDirectionGridFixed
+import Q484.SingleCrystal.StreamDirectionGridLift
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionEquiv
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionGridFixed
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionGridLift

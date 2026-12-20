@@ -1,0 +1,107 @@
+import Q484.HeightComplex.Rank63ReadGeometry
+import Q484.HeightFull.Rank63DeepGeometry
+import Q484.HeightFull.GoodClassicalKer
+import Q484.HeightComplex.RankFrameImage
+import Q484.HeightComplex.RankChiNeighborhood
+import Q484.HeightComplex.RankFrameLogXY
+open CategoryTheory AlgebraicGeometry Q484.Geometry
+open scoped CategoryTheory.MonObj CategoryTheory.Obj
+namespace Q484.Height
+open Q484.HeightGrid Q484.Main Q484.Crystal Q484.Readout Q484.Stopping Q484.Criterion
+open Q484.Scales Q484.Signed Filter MvPolynomial Q484.HeightFull Topology Q484.HeightGrid.Direct
+open scoped Classical
+local instance rankActualDeepPrime (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
+variable {I : Type} [LinearOrder I] [Fintype I] [Fintype (Col I (PairIndex I))]
+    [DecidableEq (Col I (PairIndex I))]
+open Q484.Local Q484.AddSection Q484.AddGraph Q484.AddChange Q484.Projection.ProjectiveChart
+open Q484.Height.MarkedProjection Q484.HeightFull.MarkedArchClassical Q484.Mixed
+attribute [local instance] sectionAlgebra
+set_option maxHeartbeats 5200000
+set_option maxRecDepth 5000
+theorem rank63DeepRead
+    (W : WeierstrassCurve.Affine ℤ) (p : Nat.Primes)
+    (hW : W.Δ ≠ 0) [top : ∀ w, TopologicalSpace (bernardiFibre W w)] [IsTopologicalAddGroup (bernardiFibre W p)]
+    [CompactSpace (bernardiFibre W p)] [T2Space (bernardiFibre W p)]
+    [TotallyDisconnectedSpace (bernardiFibre W p)]
+    (q : (W.map (Int.castRingHom ℚ)).Point →+ ℚ_[p.val])
+    (P : I → (W.map (Int.castRingHom ℚ)).Point) (free : LinearIndependent ℤ P)
+    (globalLog : ∃ L : bernardiFibre W p →+ ℚ_[p.val], Continuous L ∧
+      q = L.comp (bernardiActualPoint W p.val))
+    {U : Set (bernardiFibre W p)} {V : Set ℚ_[p.val]}
+    (hU : U ∈ 𝓝 0) (hV : V ∈ 𝓝 0)
+    (topology : ∀ w, top w = rankProjectiveTopology W w)
+    {R : PowerSeries ℚ} (d : SigmaFormalChart (bernardiCurve W) R)
+    (eq : ∀ᶠ A in comap (bernardiActualPoint W p.val) (𝓝 0),
+        q A = bernardiActualLog W p.val d (bernardiActualPoint W p.val A))
+    (l : ℚ_[p.val]ˣ →* Multiplicative ℚ_[p.val])
+    {L : Type} [Field L] [NumberField L] [Algebra L ℂ] {A : AbelianVariety L}
+    {E : VectorExtension A} {plane : A.variety.left ⟶ space (Fin 3) L} [IsClosedImmersion plane]
+    {s : ∀ i, standardObject A plane i ⟶ E.total} {c : L}
+    (data : MarkedArchClassical E plane s c (algebraMap ℚ L ((W.c₄ : ℚ)/12)))
+    (hζ : ∀ u, data.S u ≠ 0 → HasDerivAt data.ζ (-data.X u) u)
+    (hX : data.X = FW.wp data.periods)
+    (horient : 0 < (data.periods.a / data.periods.b).im)
+    (legendre : classicalLegendreRelation) (dlmf : DlmfZetaPrime) :
+    let f := rankFrameImage W hW L
+    let R₀ := PowerSeries.map (algebraMap ℚ ℚ_[p.val]) R
+    let short := R₀ + PowerSeries.C ((W.b₂ : ℚ_[p.val])/12)
+    (∀ m : ℕ, 2 ≤ m →
+      (∀ a ∈ AddSubgroup.closure (Set.range P),
+        bernardiActualPoint W p.val (m • a) ∈ U ∧ q (m • a) ∈ V) →
+      (∀ a ∈ AddSubgroup.closure (Set.range P), m • a ≠ 0 →
+        q (m • a) ≠ 0 ∧ bernardiSum short (q (m • a)) ≠ 0 ∧
+        cmZeta ((bernardiCurve W).map (algebraMap ℚ ℚ_[p.val])) R₀ (q (m • a)) =
+          (∑' n : ℕ, PowerSeries.coeff n (PowerSeries.derivative (bernardiSeries short)) *
+            (q (m • a))^n) / bernardiSum short (q (m • a))) →
+      LinearIndependent ℤ (fun i => f (m • P i)) →
+      (∀ i, markedX (f (m • P i)) ≠ 0 ∧ markedY (f (m • P i)) ≠ 0) →
+      ∃ (z t : I → ℂ) (γ : PairIndex I → ℂ),
+      let Ω := twistPeriods data.Λ data.quasi
+      let B := twistLiftColumns z t
+      let row := fun j : PairIndex I => j.val.1
+      let col := fun j : PairIndex I => j.val.2
+      let x := rank63Frame W p.val R₀ l q P m
+      ∀ [Nonempty (MarkParam I (PairIndex I))],
+      ∀ f : MvPolynomial (MarkIndex I (PairIndex I)) ℚ, f ≠ 0 → aeval (projectMarks x) f = 0 →
+      ∀ a : MarkIndex I (PairIndex I) → ℤ, aeval (fun i => (a i : ℂ)) f ≠ 0 →
+      ∀ r : ℕ, 0 < r → ∀ c : (Fin (2*r) → Col I (PairIndex I)) → ℚ,
+      let Φ := continuousRationalFunctional ℂ c
+      (∀ y, Φ (markedSample r Ω.adjugate y) = Ω.adjugate.det ^ r * aeval y f) →
+      let d := Fintype.card (MarkWord I (PairIndex I) (2*r))
+      let w := twistStoppedVector row col 1 Ω B γ 0
+      ∃ b₀ : ℕ, 0 < b₀ ∧
+        ∀ j : ℕ → ℕ, Tendsto (fun l => stageSize d (level b₀ d l) (j l)) atTop atTop →
+        (∀ᶠ l in atTop, ∀ i < j l,
+          cutoff b₀ l i ≤ ((2^((stageSize d (level b₀ d l) (j l))^4) : ℕ) : ℤ) ∧
+          stageError d (level b₀ d l) i ≤ ((2:ℝ)^(2*(stageSize d (level b₀ d l) (j l))^5))⁻¹) →
+        (∀ᶠ t in atTop, markStopped r d w (cutoff b₀ t) (level b₀ d t) (j t)) →
+        let forms := fun t => stageForms (symmetryForms (Col I (PairIndex I)) (2*r)) (pureCoordinates (2*r) w)
+          (cutoff b₀ t) (stageError d (level b₀ d t)) (j t)
+        let pool := scaledPool b₀ j
+        ∀ seq q : ℕ → ℕ, PaperScale seq (fun t => degree b₀ t (j t)) →
+          (∀ t, NeZero (seq t ^ (2*r))) → (∀ t, q t ∣ seq t ^ (2*r)) →
+          (∀ t, ∀ l : ↥(pool t), l.val ∣ seq t ^ (2*r)) →
+          (∀ᶠ t in atTop, seq t = sampledIndex (forms t) (pool t) (q t) ∧
+            ConditionedAt (fun _ : Fin (2*r) => (Col.scalar : Col I (PairIndex I))) (pureCoordinates (2*r) w)
+              (forms t) (pool t) p.val (2*r) (stageSize d (level b₀ d t) (j t)) (q t)) →
+          MarkStable row col 1 1 r w (cutoff b₀) j (level b₀ d) ∧
+          ChosenOrbitSequence row col r f a p.val x seq) →
+    ∀ k : ℕ, 0 < k → ∃ m : ℕ, 0 < m ∧ k ∣ m ∧
+      rank63Batch (fun j : PairIndex I => j.val.1) (fun j => j.val.2)
+        (rank63Frame W p.val R₀ l q P m) := by
+  intro f R₀ short geometry
+  obtain ⟨U',hu,V',hv,hchi⟩ := rankChiNeighborhood W p topology d q eq
+  have hΩ := data.chartOmega legendre (classicalZetaDerivative_of_dlmf dlmf)
+    hζ (fun z _ => congrFun hX z) horient
+  intro k hk
+  obtain ⟨m,hm,dv,all⟩ := rank63FrameChoice W p q P free globalLog (inter_mem hU hu)
+    (inter_mem hV hv) f (rankFrameImage_injective W hW L) k hk
+  obtain ⟨small,ind,coords⟩ := all m (by omega) dvd_rfl
+  obtain ⟨z,t,γ,run⟩ := geometry m hm (fun a ha => ⟨(small a ha).1.1,(small a ha).2.1⟩)
+    (fun a ha hn => hchi _ hn (small a ha).1.2 (small a ha).2.2) ind coords
+  refine ⟨m,by omega,dv,rank63Batch.ofReadGeometry _ _ (twistPeriods data.Λ data.quasi)
+    (twistLiftColumns z t) γ p.val _ ?_ run⟩
+  rw [twist_det _ hΩ,twistTau]
+  exact mul_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) Complex.I_ne_zero
+#print axioms rank63DeepRead
+end Q484.Height

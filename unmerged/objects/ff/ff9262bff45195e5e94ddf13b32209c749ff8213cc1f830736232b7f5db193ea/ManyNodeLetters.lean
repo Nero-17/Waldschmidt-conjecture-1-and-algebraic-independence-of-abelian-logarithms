@@ -1,0 +1,69 @@
+import Q484.SingleCrystal.ChainShiftInput
+import Q484.SingleCrystal.ChainShiftHeight
+import Q484.JointCrystal.CurveBoxCharacter
+namespace Q484.JointCrystal
+open Q484.Compression Q484.PositiveSection Q484.MovingCompare Q484.Smooth Q484.Corners Q484.Upper Q484.Scales
+open scoped Classical
+set_option maxHeartbeats 380000
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
+
+theorem manyNodeLetters {K β σ S T : Type} [Field K] [NumberField K]
+    [Fintype β] [DecidableEq β] [Nonempty β] [Fintype σ] [DecidableEq σ]
+    {m k d J J₀ cc exponent N : ℕ} [NeZero k] [NeZero N] (hN : N = m^k) {R : ℝ}
+    (hm : 1 ≤ m) (hexp : 29 ≤ exponent) (hr : 4 ≤ R) (hcc : (cc:ℝ) ≤ R)
+    (hu : ((auxU k m/2 : ℕ):ℝ) ≤ R) (hlen : ((k*(3*2^k):ℕ):ℝ) ≤ R)
+    (mix : CurveMixResult (Fin k) β σ N k d m J J₀ cc R
+      ((m:ℝ)*R^((exponent+130:ℕ):ℝ)) ((m:ℝ)*R^((exponent+135:ℕ):ℝ)))
+    (P₀ : (↥(allSelections (Fin k) (β × Fin d)) → ZMod N) → Prop)
+    [Fintype (Subtype P₀)] [DecidableEq (Subtype P₀)]
+    (full : Finset σ) (τ : K →+* ℂ) (ζ : K) (hζ : ζ ^ N = 1)
+    (h₀ : τ ζ = Complex.exp (2 * Real.pi * Complex.I / N)) :
+    let G := Multiplicative (Fin d → ZMod N)
+    let X := Subtype P₀ × ((RetainedBox full m J × (Fin k × β → G)) ×
+      (Fin k × β → JetIndex d J₀))
+    let Ξ := T × ((Fin k → ℤ) ⊕ Finset (Fin k))
+    ∀ (raw : S → Matrix (JetIndex d J₀ × G) (JetIndex d J₀ × G) K)
+      (_ : CurveShiftInput m exponent cc R raw)
+      (pick : Ξ × (Fin k × β) → S)
+      (inc : ↥(allSelections (Fin k) (β × Fin d)) → σ → Prop)
+      (Q : Fin k × β → G → Fin d → ZMod N),
+      0 < Fintype.card X → Fintype.card X ≤ 2^(auxU k m/2) →
+      ∃ χ : G → G →* Kˣ, Function.Injective χ ∧
+      (∀ x y : G, (χ x y : K) = ζ ^ (∑ i, x.toAdd i * y.toAdd i).val) ∧
+      let sign := fun t : Ξ => Sum.elim (fun _ => (1:ℤ))
+        (fun mask : Finset (Fin k) => (-1:ℤ)^(k-mask.card)) t.2
+      let Z := letterBlocks (Ξ:=Ξ) (k:=k) (K:=K) (G:=G) P₀ full m J J₀ Prod.snd sign (fun p => raw (pick p))
+        (fun i j => if inc i j then 1 else 0) (fun _ => χ) ζ Q
+      let budget := (m:ℝ)*R^((exponent+135:ℕ):ℝ)
+      ∃ corr : Matrix X X K,
+        ((1-corr).rank:ℝ) * R^29 ≤ Fintype.card X * (8 * (cc:ℝ)) ∧
+        ∀ {n l : ℕ} (x : ℝ) (digits : Fin (n*l) × Bool → ℤ → List Ξ),
+          (∀ t z, (digits t z).length ≤ k * (3 * 2^k)) →
+          Nonempty (WordSize (n := n) (l := l) x (fun a => Z a * corr) digits budget ((2:ℝ)^budget)) := by
+  intro G X Ξ raw input pick inc Q hx hsize
+  obtain ⟨χ,hχ,_,formula⟩ := curveBoxCharacter d τ ζ hζ h₀
+  refine ⟨χ,hχ,formula,?_⟩
+  intro sign Z budget
+  obtain ⟨shift,hshift,henv,hinf⟩ := input.install hm hexp hr hcc
+  let shifted := fun t : Option S => Option.elim t 1 raw * shift
+  have hdim : Fintype.card (JetIndex d J₀ × G) ≤ 2^(auxU k m/2) :=
+    (curveShiftDimension (T := Fin k × β) (G := G) (J := JetIndex d J₀)
+      (A := Subtype P₀) (B := RetainedBox full m J) hx).trans hsize
+  have hraw := @curveShiftHeight K _ _ _ _ _ _ m (auxU k m/2) exponent (k*(3*2^k)) R
+    hm hr hu hlen hdim shifted henv hinf
+  have hg : Fintype.card G ≤ m^(k*d) := by
+    rw [Fintype.card_congr (Multiplicative.toAdd : G ≃ (Fin d → ZMod N)),
+      Fintype.card_fun, Fintype.card_fin, ZMod.card,hN, pow_mul]
+  have hs : ∀ t : Ξ, ∀ mask, t.2 = Sum.inr mask → sign t = 1 ∨ sign t = -1 := by
+    intro t mask he
+    simp only [sign,he,Sum.elim_inr]
+    rcases neg_one_pow_eq_or ℤ (k-mask.card) with h|h <;> simp [h]
+  have mixed := mix (G := G) hg (K := K) (Ξ := Ξ) (S := S) (k₂ := k)
+    P₀ full Prod.snd sign raw shift pick (fun i j => if inc i j then 1 else 0)
+    (fun _ => χ) ζ Q hs (by intro i j; split <;> simp) (by intro ψ i j; split <;> simp)
+    (fun _ => hχ) hζ hsize hshift @hraw
+  let C := globalBlocks (fun _ : Subtype P₀ => globalShiftJointField (RetainedBox full m J) (fun _ : Fin k × β => shift))
+  exact ⟨C,mixed.1,mixed.2⟩
+
+end Q484.JointCrystal

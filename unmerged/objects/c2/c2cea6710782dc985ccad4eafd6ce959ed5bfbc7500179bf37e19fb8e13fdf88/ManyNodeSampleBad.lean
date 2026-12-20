@@ -1,0 +1,48 @@
+import Q484.SingleCrystal.ChainSource
+import Q484.SingleCrystal.ChainPureHalfLocal
+import Q484.SingleCrystal.ChainPairedBounds
+
+namespace Q484.JointCrystal
+open Q484.Crystal Q484.Height Q484.Readout Finset
+open scoped Classical
+set_option maxHeartbeats 1200000
+variable {I J V : Type} [Fintype I] [DecidableEq I] {d N : ℕ} [NeZero N]
+    (idx : Fin d ≃ Col I J)
+
+def manyNodeSampleAccept
+    (test : V → CurveBoxBlock I → ZMod N → (Fin 2 → ZMod N) → Prop)
+    (v : V) (x : Fin d → ZMod N) : Prop :=
+  ∀ b, test v b (x (idx.symm .scalar)) (curveBoxPair idx b x)
+
+theorem manyNodeSampleBad
+    (test : V → CurveBoxBlock I → ZMod N → (Fin 2 → ZMod N) → Prop)
+    {C q : ℕ} (hcount : ∀ v b r, (univ.filter fun z => ¬test v b r z).card ≤ C)
+    (hq : Fintype.card (CurveBoxBlock I)*C*q ≤ N^2) (v : V) (x : Fin d → ZMod N) :
+    (univ.filter fun a => ¬manyNodeSampleAccept idx test v (x + curveSampleEmbed idx a)).card * q ≤
+      Fintype.card (CurveBoxBlock I → Fin 2 → ZMod N) := by
+  simpa only [curveBoxChartKeep,mem_filter,mem_univ,true_and,not_not,manyNodeSampleAccept] using
+    curveTranslatedBad idx (fun b r => univ.filter fun z => ¬test v b r z) (hcount v) hq x
+
+def manyNodePairedAccept (marked : V → I → FullGrid (Fin 2) N → Prop)
+    (pureTest : V → Unit → FullGrid (Fin 2) N → Prop) (v : V) (x : Fin d → ZMod N) : Prop :=
+  (∀ i, marked v i (curveMarkedSource idx i x)) ∧
+    ∀ i, pureTest v i (curvePureSource idx i x)
+
+theorem manyNodePairedBad (marked : V → I → FullGrid (Fin 2) N → Prop)
+    (pureTest : V → Unit → FullGrid (Fin 2) N → Prop) {q : ℕ}
+    (hm : ∀ v a x, (univ.filter fun y => ¬marked v a (x + gridTorsionEmbed (Fin 2) N y)).card *
+      (2*q * Fintype.card I) ≤ Fintype.card (Option (Fin 2) → Fin 2 → ZMod N))
+    (hp : ∀ v a x, (univ.filter fun y => ¬pureTest v a (x + gridTorsionEmbed (Fin 2) N y)).card *
+      (2*q * Fintype.card Unit) ≤ Fintype.card (Option (Fin 2) → Fin 2 → ZMod N))
+    (v : V) (x : Fin d → ZMod N) :
+    (univ.filter fun a => ¬manyNodePairedAccept idx marked pureTest v (x + curveSampleEmbed idx a)).card * q ≤
+      Fintype.card (CurveBoxBlock I → Fin 2 → ZMod N) := by
+  exact curvePairedTest (fun z => ∀ i, marked v i (curveMarkedSource idx i z))
+    (fun z => ∀ i, pureTest v i (curvePureSource idx i z))
+    (fun a => x + curveSampleEmbed idx a) (fun a => x + curveSampleEmbed idx a)
+    (Equiv.refl _) (fun _ => rfl) (curveVariableProjection idx (marked v) (2*q) (hm v) x)
+    (curvePureVariableProjection idx (pureTest v) (2*q) (hp v) x)
+
+#print axioms manyNodeSampleBad
+#print axioms manyNodePairedBad
+end Q484.JointCrystal

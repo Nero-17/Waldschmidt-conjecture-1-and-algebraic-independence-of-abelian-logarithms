@@ -1,0 +1,20 @@
+import Mathlib
+open Algebra
+#check Algebra.FiniteType.of_surjective
+#check Algebra.FiniteType.of_restrictScalars_finiteType
+#check Algebra.FiniteType.of_restrictScalars
+#check Algebra.IsAlgebraic.of_finiteType
+#check Algebra.finite_of_finiteType_of_isJacobsonRing
+#check Algebra.FiniteType.finite_of_isField
+#check IsAlgClosed.lift
+#check RingHom.liftOfSurjective
+#check RingHom.liftOfSurjective_comp_apply
+#check Ideal.exists_le_maximal
+#check Ideal.Quotient.mkₐ
+#check Ideal.mem_sup
+#check Ideal.mem_mul_span_singleton
+#check Ideal.mem_span_singleton_mul
+#check IsScalarTower.of_algebraMap_eq
+#check Ideal.Quotient.eq_zero_iff_mem
+#check Algebra.FiniteType.quotient
+

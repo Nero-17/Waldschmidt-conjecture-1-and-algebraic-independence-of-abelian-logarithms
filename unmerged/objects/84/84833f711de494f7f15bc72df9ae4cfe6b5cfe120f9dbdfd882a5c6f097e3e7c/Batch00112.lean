@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.ChosenTowerRowsHB
+import Q484.HeightFull.ChosenTowerSlopeShort
+import Q484.HeightFull.ChosenTowerWindowBeta
+import Q484.HeightFull.ChosenTowerWindowGeom
+import Q484.HeightFull.RankArchDiskFramePoint
+import Q484.HeightFull.RankArchDiskFrameRows
+import Q484.HeightFull.RankArchGeneratedAssemble
+import Q484.HeightFull.RankArchGeneratedBad
+import Q484.HeightFull.RankArchGeneratedBadRows
+import Q484.HeightFull.RankArchGeneratedBadSubgroup
+import Q484.HeightFull.RankArchGeneratedBaseSite
+import Q484.HeightFull.RankArchGeneratedCoord
+import Q484.HeightFull.RankArchGeneratedCoordBase
+import Q484.HeightFull.RankArchGeneratedDiskRows
+import Q484.HeightFull.RankArchGeneratedFrame
+import Q484.HeightFull.RankArchGeneratedFrameMap
+import Q484.HeightFull.RankArchGeneratedGamma
+import Q484.HeightFull.RankArchGeneratedGeom
+import Q484.HeightFull.RankArchGeneratedIntegral
+import Q484.HeightFull.RankArchGeneratedIntegralDisk
+import Q484.HeightFull.RankArchGeneratedJoin
+import Q484.HeightFull.RankArchGeneratedJoinGroup
+import Q484.HeightFull.RankArchGeneratedJoinLocal
+import Q484.HeightFull.RankArchGeneratedJoinPlaces
+import Q484.HeightFull.RankArchGeneratedLabels
+import Q484.HeightFull.RankArchGeneratedLayer
+import Q484.HeightFull.RankArchGeneratedLog
+import Q484.HeightFull.RankArchGeneratedPer
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenTowerRowsHB
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenTowerSlopeShort
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenTowerWindowBeta
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenTowerWindowGeom
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchDiskFramePoint
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchDiskFrameRows
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedAssemble
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedBad
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedBadRows
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedBadSubgroup
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedBaseSite
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedCoord
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedCoordBase
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedDiskRows
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedFrame
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedFrameMap
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedGamma
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedGeom
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedIntegral
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedIntegralDisk
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedJoin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedJoinGroup
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedJoinLocal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedJoinPlaces
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedLabels
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedLayer
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedLog
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankArchGeneratedPer

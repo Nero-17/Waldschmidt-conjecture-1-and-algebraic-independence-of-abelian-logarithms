@@ -1,0 +1,52 @@
+import Q484.Crystal.TraceTransportAffineDelta
+
+namespace Q484.Crystal
+open WeierstrassCurve KaehlerDifferential
+set_option maxHeartbeats 3000000
+
+private theorem neroOmegaUnique {A M : Type*} [CommRing A] [AddCommGroup M]
+    [Module A M] {a b : A} (cop : IsCoprime a b) {w z : M}
+    (hb : b • w = b • z) (ha : (-a) • w = (-a) • z) : w = z := by
+  obtain ⟨r,s,h⟩ := cop
+  rw [neg_smul,neg_smul,neg_inj] at ha
+  calc
+    w = (r*a + s*b) • w := by rw [h,one_smul]
+    _ = (r*a + s*b) • z := by
+      rw [add_smul,add_smul,mul_smul,mul_smul,ha,hb,mul_smul,mul_smul]
+    _ = z := by rw [h,one_smul]
+
+variable {S : Type*} [CommRing S] (W : WeierstrassCurve.Affine S) [W.IsElliptic]
+local notation "ι" => algebraMap S W.CoordinateRing
+
+theorem neroFirstOmega (f : W.CoordinateRing →ₐ[S] W.CoordinateRing)
+    (u : S) (hu : u^3 = 1) (h₁ : W.a₁ = 0) (h₂ : W.a₂ = 0) (h₄ : W.a₄ = 0)
+    (hx : f (traceFrobX W) = ι u * traceFrobX W)
+    (hy : f (traceFrobY W) = traceFrobY W) :
+    pdPull f (traceAffineOmega W) = ι u • traceAffineOmega W := by
+  have dx := congrArg (pdPull f) (trace_affine_omega_dx W)
+  have dy := congrArg (pdPull f) (trace_affine_omega_dy W)
+  rw [pdPull_D,hx,Derivation.leibniz,Derivation.map_algebraMap,smul_zero,
+    add_zero,trace_affine_omega_dx,pdPull_smul] at dx
+  rw [pdPull_D,hy,trace_affine_omega_dy,pdPull_smul] at dy
+  apply neroOmegaUnique (smooth_partials_coprime _ (trace_transport_frob_basis_affine W))
+  · change (2*traceFrobY W + ι W.a₁*traceFrobX W + ι W.a₃) • pdPull f (traceAffineOmega W) = (2*traceFrobY W + ι W.a₁*traceFrobX W + ι W.a₃) • (ι u • traceAffineOmega W)
+    simp only [h₁,map_zero,zero_mul,add_zero,map_add,map_mul,map_ofNat,hy,
+      AlgHom.commutes] at dx ⊢
+    rw [← dx,smul_comm]
+  · rw [neg_sub]
+    let c := 3*(traceFrobX W)^2 + 2*ι W.a₂*traceFrobX W + ι W.a₄ - ι W.a₁*traceFrobY W
+    change c • pdPull f (traceAffineOmega W) = c • (ι u • traceAffineOmega W)
+    unfold c
+    simp only [h₁,h₂,h₄,map_zero,mul_zero,zero_mul,add_zero,sub_zero,map_mul,
+      map_ofNat,map_pow,hx] at dy ⊢
+    have hc : (ι u)^3 = 1 := by rw [← map_pow,hu,map_one]
+    have hh := congrArg (fun v : KaehlerDifferential S W.CoordinateRing => ι u • v) dy.symm
+    dsimp only at hh
+    rw [← mul_smul, show ι u * (3 * (ι u * traceFrobX W)^2) =
+      3 * (traceFrobX W)^2 by
+        linear_combination 3 * (traceFrobX W)^2 * hc] at hh
+    rw [hh,smul_comm]
+
+#print axioms neroFirstOmega
+end Q484.Crystal
+

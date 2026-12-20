@@ -1,0 +1,84 @@
+import Q484.Geometry.BasePoints
+import Q484.Geometry.Galois
+import Q484.JointCrystal.Entry75JinTwistKernel
+open scoped CategoryTheory.MonObj
+open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+namespace Q484.JointCrystal
+open Q484.Geometry
+noncomputable section
+set_option maxHeartbeats 1200000
+variable {K L : Type} [Field K] [Field L] [Algebra K L]
+  (σ : L ≃ₐ[K] L) {X : Over (Spec (.of L))} {Y : Over (Spec (.of K))}
+
+abbrev jinTwistBase (X : Over (Spec (.of L))) : Over (Spec (.of L)) :=
+  Over.mk (pullback.snd X.hom (show Spec (.of L) ⟶ Spec (.of L) from (galoisArrow σ).left))
+
+def jinTwistPoint (x : fieldSource L ⟶ X) : fieldSource L ⟶ jinTwistBase σ X :=
+  Over.homMk (pullback.lift ((galoisArrow σ).left ≫ x.left) (𝟙 _) (by
+    rw [Category.assoc,Over.w,Category.id_comp]
+    exact Category.comp_id _)) (pullback.lift_snd _ _ _)
+
+def jinTwistArrow (f : X ⟶ ambientBase Y L) : jinTwistBase σ X ⟶ ambientBase Y L :=
+  Over.homMk (pullback.lift
+    (pullback.fst X.hom (galoisArrow σ).left ≫ f.left ≫ pullback.fst Y.hom (fieldSpecMap K L))
+    (pullback.snd X.hom (galoisArrow σ).left) (by
+      rw [Category.assoc,Category.assoc,pullback.condition]
+      have hf : f.left ≫ pullback.snd Y.hom (fieldSpecMap K L) = X.hom := Over.w f
+      have hg : (galoisArrow σ).left ≫ fieldSpecMap K L = fieldSpecMap K L := Over.w _
+      rw [← Category.assoc f.left,hf,← Category.assoc,pullback.condition,Category.assoc,hg]))
+    (pullback.lift_snd _ _ _)
+
+theorem jinTwistRead (f : X ⟶ ambientBase Y L) (x : fieldSource L ⟶ X) :
+    ambientForgetPoint (jinTwistPoint σ x ≫ jinTwistArrow σ f) =
+      galoisArrow σ ≫ ambientForgetPoint (x ≫ f) := by
+  apply Over.OverMorphism.ext
+  change ((jinTwistPoint σ x).left ≫ (jinTwistArrow σ f).left) ≫
+    pullback.fst Y.hom (fieldSpecMap K L) =
+      (galoisArrow σ).left ≫ (x.left ≫ f.left) ≫ pullback.fst Y.hom (fieldSpecMap K L)
+  have ha : (jinTwistArrow σ f).left ≫ pullback.fst Y.hom (fieldSpecMap K L) =
+      pullback.fst X.hom (galoisArrow σ).left ≫ f.left ≫ pullback.fst Y.hom (fieldSpecMap K L) :=
+    pullback.lift_fst _ _ _
+  have hb : (jinTwistPoint σ x).left ≫ pullback.fst X.hom (galoisArrow σ).left =
+      (galoisArrow σ).left ≫ x.left := pullback.lift_fst _ _ _
+  rw [Category.assoc,ha,← Category.assoc,hb,Category.assoc,Category.assoc]
+
+theorem jinTwistRead_smul [GrpObj Y] (f : X ⟶ ambientBase Y L) (x : fieldSource L ⟶ X) :
+    Additive.ofMul (ambientForgetPoint (jinTwistPoint σ x ≫ jinTwistArrow σ f)) =
+      σ • (Additive.ofMul (ambientForgetPoint (x ≫ f)) :
+        schemePoints Y (Over.mk (fieldSpecMap K L))) := by
+  rw [jinTwistRead]
+  rfl
+open Q484.Height
+set_option synthInstance.maxSize 8192
+set_option backward.isDefEq.respectTransparency true
+
+def jinFieldPoint {Z : Over (Spec (.of L))} (y : fieldSource L ⟶ Z) :
+    Over.mk (fieldSpecMap L L) ⟶ Z :=
+  Over.homMk y.left (by
+    rw [Over.w]
+    change 𝟙 _ = Spec.map (𝟙 (CommRingCat.of L))
+    simp)
+
+theorem jinFieldPoint_comp {Z U : Over (Spec (.of L))} (y : fieldSource L ⟶ Z) (g : Z ⟶ U) :
+    jinFieldPoint y ≫ g = jinFieldPoint (y ≫ g) := Over.OverMorphism.ext rfl
+
+theorem jinTwistBaseEvaluates [GrpObj Y] [GrpObj (ambientBase Y L)]
+    (f : X ⟶ ambientBase Y L) (g : jinTwistBase σ X ⟶ ambientBase Y L)
+    (read : schemePoints (ambientBase Y L) (Over.mk (fieldSpecMap L L)) →+
+      schemePoints Y (Over.mk (fieldSpecMap K L)))
+    (hr : ∀ y : fieldSource L ⟶ ambientBase Y L,
+      read (Additive.ofMul (jinFieldPoint y)) = Additive.ofMul (ambientForgetPoint y))
+    (x : fieldSource L ⟶ X) :
+    ∃ t : Over.mk (fieldSpecMap L L) ⟶ jinTwistBase σ X,
+      read (Additive.ofMul (t ≫ jinTwistArrow σ f)) =
+        σ • (Additive.ofMul (ambientForgetPoint (x ≫ f)) :
+          schemePoints Y (Over.mk (fieldSpecMap K L))) ∧
+      read (Additive.ofMul (t ≫ g)) =
+        Additive.ofMul (ambientForgetPoint (jinTwistPoint σ x ≫ g)) := by
+  refine ⟨jinFieldPoint (jinTwistPoint σ x),?_,?_⟩
+  · rw [jinFieldPoint_comp,hr]
+    exact jinTwistRead_smul σ f x
+  · rw [jinFieldPoint_comp,hr]
+#print axioms jinTwistBaseEvaluates
+end
+end Q484.JointCrystal

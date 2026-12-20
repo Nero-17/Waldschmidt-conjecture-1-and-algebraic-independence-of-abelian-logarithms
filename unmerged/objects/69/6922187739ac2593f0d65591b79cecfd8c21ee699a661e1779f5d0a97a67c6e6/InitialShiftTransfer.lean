@@ -1,0 +1,36 @@
+import Q484.HeightFull.ShiftTransfer
+import Q484.HeightFull.HValueCommonLaw
+namespace Q484.HeightDisk
+open PowerSeries Q484.HeightGrid
+variable {K L : Type} [NormedField K] [NormedField L] [CharZero K] [CharZero L]
+set_option maxHeartbeats 1800000
+def InitialShiftPair (x y b g₂ : K) (F : PowerSeries K) : Prop :=
+  ShiftPair x y (PowerSeries.mk fun n => initialX x y b g₂ n / n.factorial)
+    (PowerSeries.mk fun n => initialY x y b g₂ n / n.factorial) F (C (-2)*ySeries F)
+
+theorem initialShift_map (g : K →+* L) (x y b g₂ : K) :
+    PowerSeries.map g (PowerSeries.mk fun n => initialX x y b g₂ n / n.factorial) =
+      (PowerSeries.mk fun n => initialX (g x) (g y) (g b) (g g₂) n / n.factorial) ∧
+    PowerSeries.map g (PowerSeries.mk fun n => initialY x y b g₂ n / n.factorial) =
+      (PowerSeries.mk fun n => initialY (g x) (g y) (g b) (g g₂) n / n.factorial) := by
+  obtain ⟨h,hx,hy,hb⟩ := initial_spec x y b g₂
+  obtain ⟨h',hx',hy',hb'⟩ := initial_spec (g x) (g y) (g b) (g g₂)
+  have eq := (h.transport g).uniq h' (by simp only [Function.comp_apply,hx,hx'])
+    (by simp only [Function.comp_apply,hy,hy']) (by simp only [Function.comp_apply,hb,hb'])
+  constructor
+  · ext n
+    rw [coeff_map,coeff_mk,coeff_mk,map_div₀,map_natCast,(show g (initialX x y b g₂ n) = _ from (eq n).1)]
+  · ext n
+    rw [coeff_map,coeff_mk,coeff_mk,map_div₀,map_natCast,(show g (initialY x y b g₂ n) = _ from (eq n).2.1)]
+
+theorem initialShift_transfer (f : K →+* ℂ) (g : K →+* L) (x y b g₂ : K) (F : PowerSeries K)
+    (h : InitialShiftPair (f x) (f y) (f b) (f g₂) (PowerSeries.map f F)) :
+    InitialShiftPair (g x) (g y) (g b) (g g₂) (PowerSeries.map g F) := by
+  have e := shift_transfer f g x y (PowerSeries.mk fun n => initialX x y b g₂ n / n.factorial)
+    (PowerSeries.mk fun n => initialY x y b g₂ n / n.factorial) F (C (-2)*ySeries F)
+  rw [(initialShift_map f x y b g₂).1,(initialShift_map f x y b g₂).2,
+    (initialShift_map g x y b g₂).1,(initialShift_map g x y b g₂).2] at e
+  simp only [map_mul,PowerSeries.map_C,map_neg,map_ofNat,series_y_map] at e
+  exact e h
+#print axioms initialShift_transfer
+end Q484.HeightDisk

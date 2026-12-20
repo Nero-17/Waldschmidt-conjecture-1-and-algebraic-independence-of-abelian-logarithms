@@ -1,0 +1,14 @@
+import Mathlib
+open NumberField
+#check IsLocalization.exist_integer_multiples
+#check IsLocalization.exist_integer_multiples_of_finite
+#check Algebra.coe_norm_int
+#check Algebra.norm_localization
+#check IsIntegral.norm
+#check Rat.isIntegral_iff
+#check IsIntegrallyClosed.isIntegral_iff
+#check IsIntegral.algebraMap
+#check NumberField.RingOfIntegers.isIntegral
+#check NumberField.of_module_finite
+#check IntermediateField.val
+#check Algebra.norm_eq_prod_embeddings

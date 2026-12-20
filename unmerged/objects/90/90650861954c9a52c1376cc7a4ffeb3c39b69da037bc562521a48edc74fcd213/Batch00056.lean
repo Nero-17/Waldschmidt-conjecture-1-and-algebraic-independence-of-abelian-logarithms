@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.TransportIntegralReductionDirect
+import Q484.CrystalFull.TransportIntegralReductionField
+import Q484.CrystalFull.TransportIntegralReductionFieldSecond
+import Q484.CrystalFull.TransportIntegralReductionGeneric
+import Q484.CrystalFull.TransportIntegralReductionNonzero
+import Q484.CrystalFull.TransportIntegralReductionPreimage
+import Q484.CrystalFull.TransportIntegralReductionReads
+import Q484.CrystalFull.TransportIntegralReductionVertical
+import Q484.CrystalFull.TransportIntegralResidue
+import Q484.CrystalFull.TransportIntegralScheme
+import Q484.CrystalFull.TransportIntegralTargets
+import Q484.CrystalFull.TransportLiftComparisonActual
+import Q484.CrystalFull.TransportLiftComparisonMarked
+import Q484.CrystalFull.TransportLiftFreePair
+import Q484.CrystalFull.TransportLiftGenericPair
+import Q484.CrystalFull.TransportLiftLineMarked
+import Q484.CrystalFull.TransportLiftLineMarkedCore
+import Q484.CrystalFull.TransportLiftShiftCoords
+import Q484.CrystalFull.TransportLiftShiftPair
+import Q484.CrystalFull.TransportLiftUnramifiedPair
+import Q484.CrystalFull.TransportLiftVerticalPair
+import Q484.CrystalFull.TransportLineCanonical
+import Q484.CrystalFull.TransportLineDiagonal
+import Q484.CrystalFull.TransportLineEndpoint
+import Q484.CrystalFull.TransportLineFive
+import Q484.CrystalFull.TransportLineFrame
+import Q484.CrystalFull.TransportLineIntrinsic
+import Q484.CrystalFull.TransportLineNormalizedFlow
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionDirect
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionField
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionFieldSecond
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionGeneric
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionNonzero
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionPreimage
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionReads
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralReductionVertical
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralResidue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralScheme
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportIntegralTargets
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftComparisonActual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftComparisonMarked
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftFreePair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftGenericPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftLineMarked
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftLineMarkedCore
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftShiftCoords
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftShiftPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftUnramifiedPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftVerticalPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineCanonical
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineDiagonal
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineEndpoint
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineFive
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineFrame
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineIntrinsic
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLineNormalizedFlow

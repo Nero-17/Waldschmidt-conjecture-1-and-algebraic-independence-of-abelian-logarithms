@@ -1,0 +1,27 @@
+import Q484.Checker.Tools
+import Q484.SingleCrystal.ChainRootPricedLayer
+import Q484.SingleCrystal.ChainRootPricedSigma
+import Q484.SingleCrystal.ChainSigmaSectionCast
+import Q484.SingleCrystal.ChainSigmaSectionClosure
+import Q484.SingleCrystal.ChainSigmaSectionModel
+import Q484.SingleCrystal.ChainSigmaSectionOrigin
+import Q484.SingleCrystal.ChainSigmaSectionPriced
+import Q484.SingleCrystal.ChainSigmaSectionUnit
+import Q484.SingleCrystal.DyadicStreamNodeOrbit
+import Q484.SingleCrystal.StreamDirectionGrid
+import Q484.SingleCrystal.StreamDirectionGridAnchor
+import Q484.SingleCrystal.StreamDirectionGridEval
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootPricedLayer
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainRootPricedSigma
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionCast
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionClosure
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionModel
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionOrigin
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionPriced
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.ChainSigmaSectionUnit
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.DyadicStreamNodeOrbit
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionGrid
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionGridAnchor
+run_cmd Q484.Checker.auditModule `Q484.SingleCrystal.StreamDirectionGridEval

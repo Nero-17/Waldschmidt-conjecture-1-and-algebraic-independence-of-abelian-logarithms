@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.ChosenSignedFixedFieldMass
+import Q484.HeightFull.ChosenSignedFixedPiece
+import Q484.HeightFull.ChosenSignedFixedSplit
+import Q484.HeightFull.ChosenSignedFourActualScaled
+import Q484.HeightFull.ChosenSignedFourOmegaScaled
+import Q484.HeightFull.ChosenSignedManyDegree
+import Q484.HeightFull.ChosenSignedMarkedMass
+import Q484.HeightFull.ChosenSignedPsiBound
+import Q484.HeightFull.ChosenSignedPsiChartMass
+import Q484.HeightFull.ChosenSignedPsiCutCount
+import Q484.HeightFull.ChosenSignedPsiCutDegree
+import Q484.HeightFull.ChosenSignedPsiCutMass
+import Q484.HeightFull.ChosenSignedPsiDegree
+import Q484.HeightFull.ChosenSignedPsiFactorMass
+import Q484.HeightFull.ChosenSignedPsiFixed
+import Q484.HeightFull.ChosenSignedPsiFixedDegree
+import Q484.HeightFull.ChosenSignedPsiFixedIdeal
+import Q484.HeightFull.ChosenSignedPsiGlobal
+import Q484.HeightFull.ChosenSignedPsiIdeal
+import Q484.HeightFull.ChosenSignedPsiMarked
+import Q484.HeightFull.ChosenSignedPsiPieceCoeff
+import Q484.HeightFull.ChosenSignedPsiPieceIdeal
+import Q484.HeightFull.ChosenSignedPsiPieceRow
+import Q484.HeightFull.ChosenSignedPsiRow
+import Q484.HeightFull.ChosenSignedPsiSlice
+import Q484.HeightFull.ChosenSignedPsiSplitIdeal
+import Q484.HeightFull.ChosenSignedPsiSplitPieceIdeal
+import Q484.HeightFull.ChosenSignedWeightedDegree
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedFixedFieldMass
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedFixedPiece
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedFixedSplit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedFourActualScaled
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedFourOmegaScaled
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedManyDegree
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedMarkedMass
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiBound
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiChartMass
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiCutCount
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiCutDegree
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiCutMass
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiDegree
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiFactorMass
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiFixed
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiFixedDegree
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiFixedIdeal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiGlobal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiIdeal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiMarked
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiPieceCoeff
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiPieceIdeal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiPieceRow
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiRow
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiSlice
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiSplitIdeal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedPsiSplitPieceIdeal
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.ChosenSignedWeightedDegree

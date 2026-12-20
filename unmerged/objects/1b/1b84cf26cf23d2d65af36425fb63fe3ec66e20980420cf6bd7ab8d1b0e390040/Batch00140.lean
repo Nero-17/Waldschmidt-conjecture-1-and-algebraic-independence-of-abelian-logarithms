@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.MixedSlots.GridSampled
+import Q484.MixedSlots.Moving
+import Q484.MixedSlots.MovingStopping
+import Q484.MixedSlots.Stopping
+import Q484.MixedSlots.StoppingGalois
+import Q484.MixedSlots.SupportBasis
+import Q484.MixedSlots.SupportForms
+import Q484.SignedDirection.UnifiedContinuousFixed
+import Q484.SignedDirection.UnifiedFrobFixed
+import Q484.SignedDirection.UnifiedFrobFixedBigBound
+import Q484.SignedDirection.UnifiedFrobFixedBigBoundOne
+import Q484.SignedDirection.UnifiedGuardActualSlots
+import Q484.SignedDirection.UnifiedGuardAtomicPrice
+import Q484.SignedDirection.UnifiedGuardDigits
+import Q484.SignedDirection.UnifiedGuardLayerPrice
+import Q484.SignedDirection.UnifiedGuardPackingBig
+import Q484.SignedDirection.UnifiedGuardPackingRest
+import Q484.SignedDirection.UnifiedGuardPurePrice
+import Q484.SignedDirection.UnifiedGuardSampleIdeal
+import Q484.SignedDirection.UnifiedGuardShiftedBudget
+import Q484.SignedDirection.UnifiedGuardShiftedSlots
+import Q484.SignedDirection.UnifiedGuardSlotsBudget
+import Q484.SignedDirection.UnifiedPricedEnum
+import Q484.SignedDirection.UnifiedSelectedClassical
+import Q484.SignedDirection.UnifiedSelectedContinuous
+import Q484.SignedDirection.UnifiedSelectedFixedBigBound
+import Q484.SignedDirection.UnifiedSelectedFrob
+import Q484.SignedDirection.UnifiedSelectedFrobBigBound
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.GridSampled
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.Moving
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.MovingStopping
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.Stopping
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.StoppingGalois
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.SupportBasis
+run_cmd Q484.Checker.auditModule `Q484.MixedSlots.SupportForms
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedContinuousFixed
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedFrobFixed
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedFrobFixedBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedFrobFixedBigBoundOne
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardActualSlots
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardAtomicPrice
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardDigits
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardLayerPrice
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardPackingBig
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardPackingRest
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardPurePrice
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardSampleIdeal
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardShiftedBudget
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardShiftedSlots
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardSlotsBudget
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedPricedEnum
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedSelectedClassical
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedSelectedContinuous
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedSelectedFixedBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedSelectedFrob
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedSelectedFrobBigBound

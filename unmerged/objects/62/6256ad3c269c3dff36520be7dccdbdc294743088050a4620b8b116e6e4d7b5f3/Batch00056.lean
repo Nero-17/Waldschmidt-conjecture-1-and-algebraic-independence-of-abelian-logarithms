@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.TransportOpenBezoutChart
+import Q484.CrystalFull.TransportOpenBezoutLift
+import Q484.CrystalFull.TransportOpenBezoutPair
+import Q484.CrystalFull.TransportOpenFinite
+import Q484.CrystalFull.TransportOpenFiniteCommon
+import Q484.CrystalFull.TransportOpenFinitePower
+import Q484.CrystalFull.TransportOpenFiniteReduce
+import Q484.CrystalFull.TransportPreimageChanged
+import Q484.CrystalFull.TransportReferenceActual
+import Q484.CrystalFull.TransportReferenceAll
+import Q484.CrystalFull.TransportReferenceApply
+import Q484.CrystalFull.TransportReferenceClearFinite
+import Q484.CrystalFull.TransportReferenceClearPair
+import Q484.CrystalFull.TransportReferenceIntegralPair
+import Q484.CrystalFull.TransportReferencePreimage
+import Q484.CrystalFull.TransportReferencePreimageMap
+import Q484.CrystalFull.TransportReferencePreimageModels
+import Q484.CrystalFull.TransportReferenceSeries
+import Q484.CrystalFull.TransportReferenceSpecial
+import Q484.CrystalFull.TransportReferenceWitness
+import Q484.CrystalFull.TransportResidueAvoid
+import Q484.CrystalFull.TransportResidueAvoidLift
+import Q484.CrystalFull.TransportResidueAvoidPair
+import Q484.CrystalFull.TransportSourceOver
+import Q484.CrystalFull.TransportUnramifiedBall
+import Q484.CrystalFull.TransportUnramifiedComplete
+import Q484.CrystalFull.TransportUnramifiedFinite
+import Q484.CrystalFull.TransportUnramifiedKernel
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutChart
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutLift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenBezoutPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenFinite
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenFiniteCommon
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenFinitePower
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportOpenFiniteReduce
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportPreimageChanged
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceActual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceAll
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceApply
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceClearFinite
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceClearPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceIntegralPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferencePreimage
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferencePreimageMap
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferencePreimageModels
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceSeries
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceSpecial
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportReferenceWitness
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportResidueAvoid
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportResidueAvoidLift
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportResidueAvoidPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportSourceOver
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportUnramifiedBall
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportUnramifiedComplete
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportUnramifiedFinite
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportUnramifiedKernel

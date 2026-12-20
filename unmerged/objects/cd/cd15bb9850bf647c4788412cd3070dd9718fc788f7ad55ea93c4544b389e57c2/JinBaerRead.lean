@@ -1,0 +1,97 @@
+import Q484.JointCrystal.JinComparisonRead
+import Q484.JointCrystal.Entry75JinBaerPic
+open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open scoped CategoryTheory.MonObj CategoryTheory.Obj
+namespace Q484.JointCrystal
+open Q484.Geometry Q484.Height Q484.Readout Q484.Curve
+noncomputable section
+set_option maxHeartbeats 5000000
+set_option synthInstance.maxHeartbeats 300000
+set_option synthInstance.maxSize 8192
+set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 8192
+set_option quotPrecheck false
+section
+variable {L D E : Type} [Field L] [AddCommGroup D] [AddCommGroup E]
+def jinBaerDiagramRead (C : CurveBaerDiagram L D) (e : D ≃+ E) : CurveBaerDiagram L E :=
+  { C with v := e.toAddMonoidHom.comp C.v }
+
+theorem jinBaerEvaluateRead (C : CurveBaerDiagram L D) (e : D ≃+ E)
+    {a b c : D} (h : C.Evaluates a b c) :
+    (jinBaerDiagramRead C e).Evaluates (e a) (e b) (e c) := by
+  obtain ⟨x,h₁,h₂,h₃⟩ := h
+  exact ⟨x,congrArg e h₁,congrArg e h₂,congrArg e h₃⟩
+end
+
+variable {K L : Type} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
+    {G H R X Z : Over (Spec (.of L))} {Y : Over (Spec (.of K))}
+    [GrpObj X] [IsCommMonObj X] [GrpObj H] [IsCommMonObj H]
+    [GrpObj Y] [IsCommMonObj Y] [GrpObj G] [IsCommMonObj G]
+    [GrpObj R] [IsCommMonObj R] [GrpObj Z] [IsCommMonObj Z]
+variable (A : AbelianVariety K) (N : ℕ)
+local notation "Base75" => ambientBase A.variety L
+local notation "n" => (Over.pullback (fieldSpecMap K L)).map (A.multiplication (N : ℤ))
+local notation "m" => (modelBaseObject A L).multiplication (N : ℤ)
+local notation "read" => (jinRowRead (B:=A.variety) (L:=L))
+variable (p : G ⟶ Base75) (s : H ⟶ Base75) (r : R ⟶ Base75) [IsMonHom p] [IsMonHom s] [IsMonHom r]
+
+def jinBaerReadFibre (A : AbelianVariety K) (N : ℕ) : baerFibre (jinReadProjection p) ((jinRowRead (B:=A.variety) (L:=L)).toAddMonoidHom.comp (mapFieldPoints s)) →+
+    baerFibre (mapFieldPoints (L:=L) p) (mapFieldPoints (L:=L) s) :=
+  AddMonoidHom.mk' (fun z => ⟨(markedSelfEquiv G z.val.1,z.val.2), by
+    apply read.injective
+    rw [jinRowRead_map,AddEquiv.symm_apply_apply]
+    exact z.property⟩) (by
+      intro x y
+      apply Subtype.ext
+      exact Prod.ext (map_add (markedSelfEquiv G) x.val.1 y.val.1) rfl)
+
+theorem jinBaerRead
+    (u : X ⟶ G) (v : X ⟶ Base75) [IsMonHom u] [IsMonHom v]
+    (sq : IsPullback u v p m) (sq' : IsPullback u v p n)
+    (φ : X ≅ ambientBase Y L) [IsMonHom φ.hom]
+    (w : Z ⟶ R) (y : Z ⟶ Base75) [IsMonHom w] [IsMonHom y]
+    (sr : IsPullback w y r m) (sr' : IsPullback w y r n)
+    (ψ : Z ≅ ambientBase Y L) [IsMonHom ψ.hom]
+    (F : baerFibre (mapFieldPoints (L:=L) p) (mapFieldPoints (L:=L) s) →+ fieldRows R L)
+    (overSum : ∀ z, mapFieldPoints r (F z) = mapFieldPoints p z.val.1)
+    (C : CurveBaerDiagram L (fieldRows (ambientBase Y L) L))
+    (δ : fieldRows Base75 L → fieldRows H L → fieldRows (ambientBase Y L) L)
+    (coord : ∀ a (z : baerFibre (mapFieldPoints (L:=L) p) (mapFieldPoints (L:=L) s)) (h : N • a = mapFieldPoints p z.val.1),
+      C.Evaluates
+        (curveComparisonPoints (modelBaseObject A L) N r w y sr ψ
+          (baerPoint N _ a (F z) (h.trans (overSum z).symm)))
+        (curveComparisonPoints (modelBaseObject A L) N p u v sq φ
+          (baerPoint N _ a z.val.1 h)) (δ a z.val.2)) :
+    ∃ f : baerFibre (jinReadProjection p) (read.toAddMonoidHom.comp (mapFieldPoints s)) →+
+        schemePoints R (fieldSource L),
+    ∃ hf : ∀ z, jinReadProjection r (f z) = jinReadProjection p z.val.1,
+    ∀ a (z : baerFibre (jinReadProjection p) (read.toAddMonoidHom.comp (mapFieldPoints s))) (h : N • a = jinReadProjection p z.val.1),
+      (jinBaerDiagramRead C jinRowRead).Evaluates
+        (jinReadComparison N r n w y sr' (jinReadMultiply A N) ψ
+          (baerPoint N _ a (f z) (h.trans (hf z).symm)))
+        (jinReadComparison N p n u v sq' (jinReadMultiply A N) φ
+          (baerPoint N _ a z.val.1 h)) (jinRowRead (δ (read.symm a) z.val.2)) := by
+  let l := jinBaerReadFibre A p s
+  let f := (markedSelfEquiv R).symm.toAddMonoidHom.comp (F.comp l)
+  have hl : ∀ z, read (mapFieldPoints p (l z).val.1) = jinReadProjection p z.val.1 := by
+    intro z
+    rw [jinRowRead_map]
+    exact congrArg (jinReadProjection p) ((markedSelfEquiv G).symm_apply_apply z.val.1)
+  have hf : ∀ z, jinReadProjection r (f z) = jinReadProjection p z.val.1 := by
+    intro z
+    exact (jinRowRead_map r (F (l z))).symm.trans ((congrArg read (overSum (l z))).trans (hl z))
+  refine ⟨f,hf,?_⟩
+  intro a z h
+  have ha : N • read.symm a = mapFieldPoints p (l z).val.1 := by
+    apply read.injective
+    rw [map_nsmul,AddEquiv.apply_symm_apply,hl,h]
+  have he := jinBaerEvaluateRead C jinRowRead (coord _ _ ha)
+  rw [jinComparisonRead A N r w y sr n sr' (jinReadMultiply A N) ψ,
+      jinComparisonRead A N p u v sq n sq' (jinReadMultiply A N) φ] at he
+  have hg : (markedSelfEquiv G).symm (l z).val.1 = z.val.1 :=
+    (markedSelfEquiv G).symm_apply_apply z.val.1
+  simpa only [AddEquiv.apply_symm_apply,hg] using he
+
+#print axioms jinBaerRead
+end
+end Q484.JointCrystal

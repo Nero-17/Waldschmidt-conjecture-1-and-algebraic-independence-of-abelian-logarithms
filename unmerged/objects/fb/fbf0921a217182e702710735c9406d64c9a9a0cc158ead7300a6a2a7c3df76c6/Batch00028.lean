@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.TransportDoubleOpenData
+import Q484.CrystalFull.TransportDoubleReduced
+import Q484.CrystalFull.TransportFractionAll
+import Q484.CrystalFull.TransportFractionAway
+import Q484.CrystalFull.TransportFractionCharts
+import Q484.CrystalFull.TransportFractionCoefficients
+import Q484.CrystalFull.TransportFractionEventual
+import Q484.CrystalFull.TransportFractionMatch
+import Q484.CrystalFull.TransportFractionNatural
+import Q484.CrystalFull.TransportFractionPair
+import Q484.CrystalFull.TransportFractionPlane
+import Q484.CrystalFull.TransportFractionPush
+import Q484.CrystalFull.TransportFractionZero
+import Q484.CrystalFull.TransportLiftDoubleBall
+import Q484.CrystalFull.TransportLiftDoubleOpen
+import Q484.CrystalFull.TransportLiftDoubleReduced
+import Q484.CrystalFull.TransportLiftReduced
+import Q484.CrystalFull.TransportLiftSquareAway
+import Q484.CrystalFull.TransportLiftSquareBall
+import Q484.CrystalFull.TransportLiftSquareCommon
+import Q484.CrystalFull.TransportLiftSquareDegree
+import Q484.CrystalFull.TransportLiftSquareFixed
+import Q484.CrystalFull.TransportLiftSquareFrob
+import Q484.CrystalFull.TransportLiftSquareFrobEventually
+import Q484.CrystalFull.TransportLiftSquareFrobPair
+import Q484.CrystalFull.TransportLiftSquareOverlap
+import Q484.CrystalFull.TransportLiftSquarePair
+import Q484.CrystalFull.TransportLiftSquareRings
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleOpenData
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportDoubleReduced
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionAll
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionAway
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionCharts
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionCoefficients
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionEventual
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionMatch
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionNatural
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionPlane
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionPush
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportFractionZero
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftDoubleBall
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftDoubleOpen
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftDoubleReduced
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftReduced
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareAway
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareBall
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareCommon
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareDegree
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareFixed
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareFrob
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareFrobEventually
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareFrobPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareOverlap
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquarePair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportLiftSquareRings

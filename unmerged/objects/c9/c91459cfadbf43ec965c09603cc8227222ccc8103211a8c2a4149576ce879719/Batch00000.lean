@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.JetModelCenterOfPeriods
+import Q484.CrystalFull.JetModelFortyWindow
+import Q484.CrystalFull.JetModelHorizontalUnique
+import Q484.CrystalFull.JetModelRealMark
+import Q484.CrystalFull.JetModelRealReceive
+import Q484.CrystalFull.JetModelRealResults
+import Q484.CrystalFull.JetModelRealWindow
+import Q484.CrystalFull.JetModelSeriesChar
+import Q484.CrystalFull.JetModelSharedForty
+import Q484.CrystalFull.JetModelSharedFrames
+import Q484.CrystalFull.JetModelSharedReal
+import Q484.CrystalFull.JetModelSharedResults
+import Q484.CrystalFull.TransportAvoidKernelChart
+import Q484.CrystalFull.TransportAvoidKernelCommon
+import Q484.CrystalFull.TransportAvoidKernelDense
+import Q484.CrystalFull.TransportAvoidKernelDouble
+import Q484.CrystalFull.TransportAvoidKernelFaithful
+import Q484.CrystalFull.TransportAvoidKernelGlue
+import Q484.CrystalFull.TransportAvoidKernelIdentify
+import Q484.CrystalFull.TransportAvoidKernelLocalPair
+import Q484.CrystalFull.TransportAvoidKernelMatch
+import Q484.CrystalFull.TransportAvoidKernelNatural
+import Q484.CrystalFull.TransportAvoidKernelPoint
+import Q484.CrystalFull.TransportAvoidKernelRefine
+import Q484.CrystalFull.TransportAvoidKernelRestriction
+import Q484.CrystalFull.TransportAvoidKernelSource
+import Q484.CrystalFull.TransportAvoidKernelTransfer
+import Q484.CrystalFull.TransportAvoidKernelUnique
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelCenterOfPeriods
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelFortyWindow
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelHorizontalUnique
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelRealMark
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelRealReceive
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelRealResults
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelRealWindow
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelSeriesChar
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelSharedForty
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelSharedFrames
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelSharedReal
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.JetModelSharedResults
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelChart
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelCommon
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelDense
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelDouble
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelFaithful
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelGlue
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelIdentify
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelLocalPair
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelMatch
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelNatural
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelPoint
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelRefine
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelRestriction
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelSource
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelTransfer
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportAvoidKernelUnique

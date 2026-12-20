@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.Katz.FullDenPrice
+import Q484.Katz.GridEndpointCoeffs
+import Q484.Katz.GridTargetUniform
+import Q484.SignedDirection.Entry75GuardJoinedDenBigBound
+import Q484.SignedDirection.Entry75GuardRowsBigBound
+import Q484.SignedDirection.Entry75GuardRowsPriced
+import Q484.SignedDirection.Entry75GuardTowerBigBound
+import Q484.SignedDirection.Entry75GuardTowerPriced
+import Q484.SignedDirection.Entry75GuardUnifiedBigBound
+import Q484.SignedDirection.Entry75GuardUnifiedFieldBigBound
+import Q484.SignedDirection.Entry75GuardUnifiedFieldPriced
+import Q484.SignedDirection.Entry75GuardUnifiedJetBigBound
+import Q484.SignedDirection.Entry75GuardUnifiedJetPriced
+import Q484.SignedDirection.Entry75GuardUnifiedPriced
+import Q484.SignedDirection.UnifiedActual
+import Q484.SignedDirection.UnifiedActualFrob
+import Q484.SignedDirection.UnifiedApply
+import Q484.SignedDirection.UnifiedApplyBigBound
+import Q484.SignedDirection.UnifiedApplyFixed
+import Q484.SignedDirection.UnifiedApplyFixedBigBound
+import Q484.SignedDirection.UnifiedApplyPriced
+import Q484.SignedDirection.UnifiedAt
+import Q484.SignedDirection.UnifiedCanonical
+import Q484.SignedDirection.UnifiedChosen
+import Q484.SignedDirection.UnifiedContinuous
+import Q484.SignedDirection.UnifiedEndpoint
+import Q484.SignedDirection.UnifiedEndpointFixed
+import Q484.SignedDirection.UnifiedEndpointFixedBigBound
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.Katz.FullDenPrice
+run_cmd Q484.Checker.auditModule `Q484.Katz.GridEndpointCoeffs
+run_cmd Q484.Checker.auditModule `Q484.Katz.GridTargetUniform
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardJoinedDenBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardRowsBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardRowsPriced
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardTowerBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardTowerPriced
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardUnifiedBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardUnifiedFieldBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardUnifiedFieldPriced
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardUnifiedJetBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardUnifiedJetPriced
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.Entry75GuardUnifiedPriced
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedActual
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedActualFrob
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedApply
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedApplyBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedApplyFixed
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedApplyFixedBigBound
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedApplyPriced
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedAt
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedCanonical
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedChosen
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedContinuous
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedEndpoint
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedEndpointFixed
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedEndpointFixedBigBound

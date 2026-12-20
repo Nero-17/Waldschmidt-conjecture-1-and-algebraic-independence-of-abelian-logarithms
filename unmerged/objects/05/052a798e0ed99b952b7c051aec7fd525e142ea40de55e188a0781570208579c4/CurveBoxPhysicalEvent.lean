@@ -1,0 +1,135 @@
+import Q484.JointCrystal.ManyNodeFrameDoublePhysicalAct
+import Q484.JointCrystal.CurveBoxDyadicEvent
+open Filter
+open Q484.FourierCut
+open Q484.Criterion Q484.Tensor Q484.Scales
+noncomputable section
+namespace Q484.JointCrystal
+open Q484.Upper Q484.Height Q484.Crystal
+open Q484.Smooth Q484.Stopping Q484.Main
+open Q484.Corners Q484.Compression Q484.Readout Q484.Arch Matrix
+open scoped Classical Fin.CommRing
+set_option maxHeartbeats 6000000
+set_option synthInstance.maxHeartbeats 40000
+set_option synthInstance.maxSize 8192
+set_option maxRecDepth 8192
+set_option quotPrecheck false
+
+variable {I : Type} {d : ℕ} [LinearOrder I] [Fintype (Col I (PairIndex I))]
+    [DecidableEq (Col I (PairIndex I))]
+    (h : Fin d ≃ Col I (PairIndex I))
+    (U B : Matrix (Fin 2) (Fin 2) ℂ)
+    (mark : MarkIndex I (PairIndex I) → ℂ) (c : Cross I (PairIndex I) ℂ)
+
+open Q484.Height.MarkedProjection Q484.Height.ComplexFactor Q484.HeightFull Q484.Mixed
+local notation "Lab" => Labels (upperMarks (I := I))
+attribute [local instance] modeLabelsFintype
+open WeierstrassCurve.Affine
+theorem curveBoxPhysicalEvent [Fintype I] {m D : ℕ → ℕ} (scale : PaperScale m D)
+    {k₁ : ℕ} (hk₁ : 2 ≤ k₁) {a : ℝ} (ha : 0 < a)
+    (d₀ : ℕ) (hd : k₁+75 ≤ d₀)
+    {T₀ : ℝ} (hT : 0 ≤ T₀) (b₀ p : ℕ) (C : ℝ)
+    (hC : ((d₀+6:ℕ):ℝ)+1+T₀+(k₁:ℝ)+70+((b₀:ℝ)+1)+1+20 ≤ C)
+    (n D₀ d₁ : ℕ) (Q₀ F₀ : ℝ) :
+    ∀ᶠ i in atTop,
+    let x := smoothR (m i)
+    let P := precision a (m i) (D i)
+    let P₀ := precision 0 (m i) (D i)
+    let M := ⌈P₀ * x ^ ((d₀+1:ℕ):ℝ)⌉₊
+    let deg := ((n+1) * (D₀+d₁+2) + 2) * (M+1)
+    let B₀ := Real.exp (((↑(n+1 : ℕ) : ℝ) * (3 + Real.log Q₀) + 2) * M)
+    let side := ⌊(m i:ℝ)*(D i:ℝ)^(2*a)*x^C⌋₊
+    let J₀ := m i * ⌈x⌉₊^(k₁+65)
+    let β := Fin ⌈X (m i)^3⌉₊
+    let Wmax := (2:ℝ)^((m i:ℝ)*x^((d₀+10:ℕ):ℝ))
+    let N := m i ^ k₁
+    ∀ [NeZero N] [Nonempty β] {T K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra L K] [IsScalarTower ℚ L K] {k : ℕ}
+    {E A₀ A₁ : Type} [AddCommGroup E] [AddCommGroup A₀] [AddCommGroup A₁]
+    [DistribMulAction (K ≃ₐ[L] K) E] [DistribMulAction (K ≃ₐ[L] K) A₀] [DistribMulAction (K ≃ₐ[L] K) A₁]
+    (P₂ Q : E) (hQ : N • Q = P₂) (fixed : ∀ g : K ≃ₐ[L] K, g • P₂ = P₂)
+    (basis : killedBy N E ≃+ TorsionCoords I N)
+    (β₀ : killedBy N A₀ ≃+ ZMod N × ZMod N)
+    (β₁ : killedBy N A₁ ≃+ ZMod N × ZMod N)
+    [DecidableEq K]
+    (W₀ W₁ : WeierstrassCurve.Affine L)
+    (base : E → I → A₁) (mark : ∀ i, upperMarks i → A₁)
+    (φ₀ : A₀ → Point (W₀.baseChange K)) (φ₁ : A₁ → Point (W₁.baseChange K))
+    (vec : ZMod N → E → (Fin 2 → A₀) → (Fin 2 → A₁) → (I ⊕ (Bool × Fin 2)) → K)
+    (tor : ZMod N → E → (Fin 2 → A₀) → (Fin 2 → A₁) → ∀ i, Lab i → K)
+
+
+    (hq : ∀ (g : K ≃ₐ[L] K) z i, g • base z i = base (g • z) i)
+    (hd' : ∀ (g : K ≃ₐ[L] K) i j, g • mark i j = mark i j)
+
+    (he₀ : ∀ (g : K ≃ₐ[L] K) (y : A₀), φ₀ (g • y) = Point.map (W' := W₀) g.toAlgHom (φ₀ y))
+    (he₁ : ∀ (g : K ≃ₐ[L] K) (y : A₁), φ₁ (g • y) = Point.map (W' := W₁) g.toAlgHom (φ₁ y))
+    (hb : ∀ (g : K ≃ₐ[L] K) (r : ZMod N) (z : E) (a : Fin 2 → A₀) (b : Fin 2 → A₁), manyNodeDoubleGood base mark r z a b →
+      ∀ i, g (vec r z a b i) = vec r (g • z) (fun j => g • a j) (fun j => g • b j) i)
+    (hc' : ∀ (g : K ≃ₐ[L] K) (r : ZMod N) (z : E) (a : Fin 2 → A₀) (b : Fin 2 → A₁), manyNodeDoubleGood base mark r z a b →
+      ∀ i j, g (tor r z a b i j) = tor r (g • z) (fun j => g • a j) (fun j => g • b j) i j),
+    let ok := manyNodeDoubleGood (N := N) (A₀ := A₀) base mark
+    let v := manyNodeDoublePhysical (K:=L) (F:=K) W₀ W₁ base mark φ₀ φ₁ vec tor
+    let ρ := columnProduct (columnLinear N P₂ Q hQ fixed basis) (doublePure N β₀ β₁)
+    let keep := manyNodeDoubleRows P₂ Q hQ basis β₀ β₁ h ok
+    let values := manyNodeDoubleRows P₂ Q hQ basis β₀ β₁ h v
+    let σ := wordRepresentation k₁ ρ
+    ∀
+    (S₀ : AddSubgroup (((Fin k₁) → Col I (PairIndex I)) → ZMod N)) (τ₀ : K →ₐ[ℚ] ℂ) (ζ : K) (hζ : ζ ^ N = 1)
+    (h₀ : τ₀ ζ = Complex.exp (2 * Real.pi * Complex.I / N))
+    (e : Fin k ≃ (Fin k₁) × β × Fin d) (slot : T → Fin k₁ ↪ Fin k)
+
+    {U₀ : Type}
+    (E₀ : EllipticChart Lab) (e₁ : AnalyticIndex Lab ≃ Fin d)
+    (P₁ : Matrix (Fin d) (Fin d) ℂ) (s : Fin d → Bool) (hM : ∀ l, algebraicMatrix e₁ (fun i j => E₀.ζ (E₀.q i j)) E₀.q P₁ s *ᵥ
+      symbolDirections (curveBoxBasis h U B mark c) l = flipLabel s (Pi.single l 1))
+    (g₂ : L) (Y : ∀ t, Lab t → L)
+    (q : U₀ → MvPolynomial (Unit × MarkedProjection.P Lab) L)
+    (pick : (T × ((Fin k₁ → ℤ) ⊕ Finset (Fin k₁))) × (Fin k₁ × β) → U₀)
+
+    (hdeg : ∀ u, (q u).totalDegree ≤ deg)
+    (hcoeff : ∀ u (τ : L →+* ℂ) j, ‖τ ((q u).coeff j)‖ ≤ B₀ * Real.exp (F₀ * P₀) + 2)
+    (event : (K ≃ₐ[L] K) → Prop),
+    let Z₀ := periodForms e₁ P₁ s
+    let W := fun i => frameW g₂ Y (signedFrame (L := L) e₁ s i)
+    let pt := fun y => MarkedProjection.point (keep y) (values y)
+    let G := Multiplicative (Fin d → ZMod N)
+    let raw := fun u : U₀ => productJet J₀ (fun y : G => jetAtPoint (MarkedProjection.denom Lab) W q (pt y.toAdd) u)
+    ∀ (periods : FW.Periods) (S : _ → Finset ℂ) (r : ℝ),
+    DyadicGeometry (m := m i) (k := k₁) Z₀ E₀ periods S (fun x => keep x.toAdd) p b₀ r →
+    τ₀ (algebraMap L K g₂) = E₀.g₂ →
+    (∀ i j, τ₀ (algebraMap L K (Y i j)) = E₀.Y (E₀.q i j)) →
+    (∀ y, keep y → GridValues τ₀.toRingHom (values y) Z₀ E₀
+      (fun j => (Q484.FourierCut.gridPoint (torsionEquiv d N y) j : ℂ))) →
+    ∃ χ₀ : (Multiplicative (Fin d → ZMod N)) → (Multiplicative (Fin d → ZMod N)) →* Kˣ, Function.Injective χ₀ ∧ (∀ a b, χ₀ (a*b) = χ₀ a * χ₀ b) ∧
+    (∀ y z : (Multiplicative (Fin d → ZMod N)), (χ₀ y z : K) = ζ ^ (∑ i, y.toAdd i * z.toAdd i).val) ∧
+    ∃ w : ↥(allSelections (Fin k₁) (β × Fin d)) → ↥((fullSelectionIndices (Fin k₁) (β × Fin d))ᶜ) ⊕ ((Fin k₁) → β) → K,
+    (∀ τ : K →+* ℂ, ∀ c j, τ (w c j) = expandMatrix (fullSelectionIndices (Fin k₁) (β × Fin d))
+      (fullDirectionMatrix β (pureCoordinates k₁ (jetDirection I (PairIndex I) ℂ ∘ h))) c j) ∧
+    (∀ i j, ((1 : ℕ) : K) * w i j ∈ (integralClosure ℤ K).toSubring) ∧
+    (∀ ψ : K →+* ℂ, ∀ i j, ‖ψ (w i j)‖ ≤ 1) ∧
+    let e₀ := (targetEquiv N (Equiv.arrowCongr (Equiv.refl (Fin k₁)) h)).toAddMonoidHom
+    let P₀ := allowedLabels β (S₀.map e₀ : Set _)
+    let χ := fun _ : (Fin k₁) × β => χ₀
+    let Q₀ := fun _ : (Fin k₁) × β => fun x : (Multiplicative (Fin d → ZMod N)) => x.toAdd
+    let A := letterBlocks («G» := (Multiplicative (Fin d → ZMod N))) P₀ (collapsedFull ↥((fullSelectionIndices (Fin k₁) (β × Fin d))ᶜ) ((Fin k₁) → β)) (m i) (jetOrder (m i)) J₀ (towerLetter slot) towerSign (fun l => raw (pick l)) w χ ζ Q₀
+    let M₀ := fun _ : Fin k₁ => curveBoxBasis h U B mark c
+    let direction := pureCoordinates k₁ (jetDirection I (PairIndex I) ℂ ∘ h)
+    let R := ⌈x⌉₊
+    let tol := (2:ℝ)^(-3*P)
+    ∀ g₀ : (K ≃ₐ[L] K), event g₀ →
+    let Sg := S₀.map (σ g₀).toAddEquiv.toAddMonoidHom
+    BoxStageInput (m := m i) (J := jetOrder (m i)) (J₀ := J₀) («G» := (Multiplicative (Fin d → ZMod N))) (k := k)
+      (Equiv.arrowCongr (Equiv.refl (Fin k₁)) h) Sg P₀ (Q484.Quant.orbitEmbedding τ₀ g₀).toRingHom M₀ direction side R tol A Wmax := by
+  filter_upwards [curveBoxDyadicEvent h U B mark c scale hk₁ ha d₀ hd hT b₀ p C hC
+    n D₀ d₁ Q₀ F₀] with i run
+  intro x P P₀ M deg B₀ side J₀ β Wmax N instN instβ T K L instK instNF instL instNL alg tower k
+    E A₀ A₁ _ _ _ _ _ _ P₂ Q hQ fixed basis β₀ β₁ _ W₀ W₁ base mark φ₀ φ₁ vec tor hq hd' he₀ he₁ hb hc' ok v ρ keep values
+    σ S₀ τ₀ ζ hζ h₀ e slot U₀ E₀ e₁ P₁ s hM g₂ Y q pick
+    hdeg hcoeff event Z₀ W pt G raw periods S r geom h₂ hY hval
+  exact run (T:=T) (K:=K) (L:=L) P₂ Q hQ fixed basis β₀ β₁ ok v
+    (fun g => manyNodeDoubleGood_act base mark g (hq g) (hd' g))
+    (fun g => manyNodeDoublePhysical_act W₀ W₁ base mark φ₀ φ₁ vec tor g (hq g) (hd' g)
+      (he₀ g) (he₁ g) (hb g) (hc' g))
+    S₀ τ₀ ζ hζ h₀ e slot E₀ e₁ P₁ s hM g₂ Y q pick hdeg hcoeff event periods S r geom h₂ hY hval
+#print axioms curveBoxPhysicalEvent
+end Q484.JointCrystal

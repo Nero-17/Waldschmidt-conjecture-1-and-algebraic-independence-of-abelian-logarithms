@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.RankStopSectionGeneratedCenter
+import Q484.HeightFull.RankStopSectionGeneratedChain
+import Q484.HeightFull.RankStopSectionGeneratedChart
+import Q484.HeightFull.RankStopSectionGeneratedCoeff
+import Q484.HeightFull.RankStopSectionGeneratedGroup
+import Q484.HeightFull.RankStopSectionGeneratedMarks
+import Q484.HeightFull.RankStopSectionLayerReady
+import Q484.HeightFull.RankStopSectionRowConstruct
+import Q484.HeightFull.RankStopSectionRowGround
+import Q484.HeightFull.RankStopSectionRowJoin
+import Q484.HeightFull.RankStopSectionRowRun
+import Q484.HeightFull.RankStopWaveFieldCast
+import Q484.HeightFull.RankStopWaveReady
+import Q484.HeightFull.RankStopWaveSectionApply
+import Q484.HeightFull.RankStopWaveSectionBase
+import Q484.HeightFull.RankStopWaveSectionFields
+import Q484.JointCrystal.Entry75JinBaerKappa
+import Q484.JointCrystal.Entry75JinBaerRigid
+import Q484.JointCrystal.Entry75JinCharacter
+import Q484.JointCrystal.Entry75JinCoordinateCut
+import Q484.JointCrystal.Entry75JinGuardCoords
+import Q484.JointCrystal.Entry75JinLogInvariants
+import Q484.JointCrystal.Entry75JinLogShort
+import Q484.JointCrystal.Entry75JinMarkedOrdinate
+import Q484.JointCrystal.Entry75JinMarkedVector
+import Q484.JointCrystal.Entry75JinRigidTransport
+import Q484.JointCrystal.Entry75JinShiftedAll
+import Q484.JointCrystal.Entry75JinShiftedBase
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGeneratedCenter
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGeneratedChain
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGeneratedChart
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGeneratedCoeff
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGeneratedGroup
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionGeneratedMarks
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerReady
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowConstruct
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowGround
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowJoin
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowRun
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFieldCast
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveReady
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionApply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionBase
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionFields
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinBaerKappa
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinBaerRigid
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinCharacter
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinCoordinateCut
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinGuardCoords
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinLogInvariants
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinLogShort
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinMarkedOrdinate
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinMarkedVector
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinRigidTransport
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinShiftedAll
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry75JinShiftedBase

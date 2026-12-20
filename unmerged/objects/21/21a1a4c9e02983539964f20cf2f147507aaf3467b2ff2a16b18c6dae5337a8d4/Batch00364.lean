@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.SignedDirection.InjectActualStage
+import Q484.SignedDirection.UnifiedActualStrict
+import Q484.SignedDirection.UnifiedContinuousFixedOne
+import Q484.SignedDirection.UnifiedGuardAllBudget
+import Q484.SignedDirection.UnifiedGuardAllSlots
+import Q484.SignedDirection.UnifiedGuardBaseDen
+import Q484.SignedDirection.UnifiedGuardCombine
+import Q484.SignedDirection.UnifiedGuardCoordinateDen
+import Q484.SignedDirection.UnifiedGuardCoordinatePrice
+import Q484.SignedDirection.UnifiedGuardHJetDen
+import Q484.SignedDirection.UnifiedGuardInvActual
+import Q484.SignedDirection.UnifiedGuardInvDiff
+import Q484.SignedDirection.UnifiedGuardInvMarked
+import Q484.SignedDirection.UnifiedGuardInvTotal
+import Q484.SignedDirection.UnifiedGuardJetPrice
+import Q484.SignedDirection.UnifiedGuardPackingFees
+import Q484.SignedDirection.UnifiedGuardSampleFees
+import Q484.SignedDirection.UnifiedGuardScaleWord
+import Q484.SignedDirection.UnifiedGuardTotalFees
+import Q484.SignedDirection.UnifiedGuardWeighted
+import Q484.SignedDirection.UnifiedGuardWeightedBudget
+import Q484.SignedDirection.UnifiedGuardWeightedSlots
+import Q484.SignedDirection.UnifiedSelectedClassicalOne
+import Q484.SignedDirection.UnifiedStreamDivision
+import Q484.SignedDirection.UnifiedStreamShifted
+import Q484.SignedFull.AxisKeepRawLift
+import Q484.SignedFull.AxisKeepShift
+import Q484.SignedFull.CountFromFixedPeriods
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.InjectActualStage
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedActualStrict
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedContinuousFixedOne
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardAllBudget
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardAllSlots
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardBaseDen
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardCombine
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardCoordinateDen
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardCoordinatePrice
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardHJetDen
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardInvActual
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardInvDiff
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardInvMarked
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardInvTotal
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardJetPrice
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardPackingFees
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardSampleFees
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardScaleWord
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardTotalFees
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardWeighted
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardWeightedBudget
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedGuardWeightedSlots
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedSelectedClassicalOne
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedStreamDivision
+run_cmd Q484.Checker.auditModule `Q484.SignedDirection.UnifiedStreamShifted
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.AxisKeepRawLift
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.AxisKeepShift
+run_cmd Q484.Checker.auditModule `Q484.SignedFull.CountFromFixedPeriods

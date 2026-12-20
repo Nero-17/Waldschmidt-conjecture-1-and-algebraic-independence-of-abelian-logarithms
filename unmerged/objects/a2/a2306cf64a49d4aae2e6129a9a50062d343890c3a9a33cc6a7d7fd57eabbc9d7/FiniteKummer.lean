@@ -1,0 +1,14 @@
+import Q484.HeightFull.OpenImage
+#check IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
+#check IsCompact.nonempty_iInter_of_directed_nonempty_isClosed
+#check IsCompact.nonempty_iInter_of_finiteInter
+#check Nat.coprime_prod_right_iff
+#check Nat.coprime_primes
+#check IsCoprime
+#check Nat.coprime_iff_isCoprime
+#check Infinite.natEmbedding
+#check QuotientAddGroup.eq
+#check Fintype.exists_ne_map_eq_of_card_lt
+#check AddSubgroup.index_eq_card
+#check Nat.card_pos
+#check Set.Finite.exists_max_image

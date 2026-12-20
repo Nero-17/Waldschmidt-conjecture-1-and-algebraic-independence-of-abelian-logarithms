@@ -1,0 +1,11 @@
+import Q484.Local.FlowBall
+import Q484.HeightDisk.ValueRing
+import Q484.HeightDisk.UnitOps
+#check HasFPowerSeriesOnBall.deriv
+#check HasFPowerSeriesOnBall.fderiv
+#check FormalMultilinearSeries.derivSeries
+#check FormalMultilinearSeries.derivSeries_apply
+#check FormalMultilinearSeries.derivSeries_coeff
+#check HasFPowerSeriesOnBall.hasDerivAt
+#check HasFPowerSeriesOnBall.analyticAt
+#check PowerSeries.coeff_derivative

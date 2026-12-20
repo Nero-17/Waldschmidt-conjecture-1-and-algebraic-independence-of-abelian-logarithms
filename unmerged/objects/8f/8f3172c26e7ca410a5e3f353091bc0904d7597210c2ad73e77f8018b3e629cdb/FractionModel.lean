@@ -1,0 +1,42 @@
+import Mathlib
+open scoped NumberField
+namespace Q484.Height
+
+theorem exists_fractionModel (K Ω : Type*) [Field K] [NumberField K] [Field Ω]
+    [Algebra K Ω] [IsAlgClosed Ω] {O : Type*} [CommRing O] [IsDomain O] [CharZero O]
+    [Algebra.IsAlgebraic ℤ O] (base : 𝓞 K →+* O) :
+    ∃ (H : IntermediateField K Ω) (_ : Algebra O H), IsFractionRing O H ∧
+      ∀ x : 𝓞 K, algebraMap O H (base x) = algebraMap K H (x : K) := by
+  let i := (algebraMap O (FractionRing O)).comp base
+  have hi : Function.Injective i := by
+    refine (injective_iff_map_eq_zero i).mpr ?_
+    intro x hx
+    have h := congrArg i.toIntAlgHom (minpoly.aeval ℤ x)
+    rw [← Polynomial.aeval_algHom_apply, map_zero] at h
+    change Polynomial.aeval (i x) _ = 0 at h
+    rw [hx, Polynomial.aeval_zero] at h
+    exact minpoly.eq_zero_of_coeff_zero_eq_zero (Algebra.IsIntegral.isIntegral x)
+      (by simpa using h)
+  letI : Algebra K (FractionRing O) := (IsFractionRing.lift (K := K) hi).toAlgebra
+  have ha (x : O) : IsAlgebraic K (algebraMap O (FractionRing O) x) :=
+    IsAlgebraic.extendScalars (R := ℤ) (by exact Int.cast_injective)
+      ((Algebra.IsAlgebraic.isAlgebraic (R := ℤ) x).algHom
+        (algebraMap O (FractionRing O)).toIntAlgHom)
+  haveI : Algebra.IsAlgebraic K (FractionRing O) := by
+    constructor
+    intro z
+    obtain ⟨x, y, _, rfl⟩ := IsFractionRing.div_surjective O z
+    exact mem_algebraicClosure_iff.mp ((algebraicClosure K (FractionRing O)).div_mem
+      (mem_algebraicClosure_iff.mpr (ha x)) (mem_algebraicClosure_iff.mpr (ha y)))
+  let f : FractionRing O →ₐ[K] Ω := IsAlgClosed.lift
+  let e := f.equivFieldRange
+  letI : Algebra O f.fieldRange := (e.toRingEquiv.toRingHom.comp
+    (algebraMap O (FractionRing O))).toAlgebra
+  refine ⟨f.fieldRange, inferInstance, IsFractionRing.of_algEquiv
+    (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (fun _ => rfl)), ?_⟩
+  intro x
+  change e (i x) = _
+  rw [← IsFractionRing.lift_algebraMap (K := K) hi x]
+  exact e.commutes (x : K)
+
+end Q484.Height

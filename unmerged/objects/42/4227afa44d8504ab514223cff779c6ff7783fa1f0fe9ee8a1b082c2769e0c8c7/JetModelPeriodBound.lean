@@ -1,0 +1,10 @@
+import Q484.CrystalFull.JetModelLayer
+import Q484.Height.PeriodQuotient
+import Q484.Height.ComplexTorsion
+#print PeriodPair
+#print PeriodPair.lattice
+#check PeriodPair.mem_lattice_iff
+#check PeriodPair.linearIndependent
+#check LinearIndependent.pair_iff
+#check Submodule.mem_span_pair
+#check Q484.Height.complexTorsion_card_of_basis

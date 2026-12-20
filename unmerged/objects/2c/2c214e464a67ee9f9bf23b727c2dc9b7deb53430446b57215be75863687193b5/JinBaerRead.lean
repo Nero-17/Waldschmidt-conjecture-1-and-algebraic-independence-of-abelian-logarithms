@@ -1,0 +1,44 @@
+import Q484.JointCrystal.JinComparisonRead
+import Q484.JointCrystal.Entry75JinBaerPic
+open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open scoped CategoryTheory.MonObj CategoryTheory.Obj
+namespace Q484.JointCrystal
+open Q484.Geometry Q484.Height Q484.Readout Q484.Curve
+noncomputable section
+set_option maxHeartbeats 100000
+set_option synthInstance.maxHeartbeats 300000
+set_option synthInstance.maxSize 8192
+set_option backward.isDefEq.respectTransparency true
+set_option maxRecDepth 8192
+set_option quotPrecheck false
+section
+variable {L D E : Type} [Field L] [AddCommGroup D] [AddCommGroup E]
+def jinBaerDiagramRead (C : CurveBaerDiagram L D) (e : D ≃+ E) : CurveBaerDiagram L E :=
+  { C with v := e.toAddMonoidHom.comp C.v }
+
+theorem jinBaerEvaluateRead (C : CurveBaerDiagram L D) (e : D ≃+ E)
+    {a b c : D} (h : C.Evaluates a b c) :
+    (jinBaerDiagramRead C e).Evaluates (e a) (e b) (e c) := by
+  obtain ⟨x,h₁,h₂,h₃⟩ := h
+  exact ⟨x,congrArg e h₁,congrArg e h₂,congrArg e h₃⟩
+end
+
+variable {K L : Type} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
+    {G H R X Z : Over (Spec (.of L))} {Y : Over (Spec (.of K))}
+    [GrpObj X] [IsCommMonObj X] [GrpObj H] [IsCommMonObj H]
+    [GrpObj Y] [IsCommMonObj Y] [GrpObj G] [IsCommMonObj G]
+    [GrpObj R] [IsCommMonObj R] [GrpObj Z] [IsCommMonObj Z]
+variable (A : AbelianVariety K) (N : ℕ)
+local notation "Base75" => ambientBase A.variety L
+local notation "n" => (Over.pullback (fieldSpecMap K L)).map (A.multiplication (N : ℤ))
+local notation "m" => (modelBaseObject A L).multiplication (N : ℤ)
+local notation "read" => (jinRowRead (B:=A.variety) (L:=L))
+variable (p : G ⟶ ambientBase A.variety L) (s : H ⟶ ambientBase A.variety L) (r : R ⟶ ambientBase A.variety L) [IsMonHom p] [IsMonHom s] [IsMonHom r]
+
+
+#check jinRowRead_map
+#check jinReadProjection
+#check baerFibre
+
+end
+end Q484.JointCrystal

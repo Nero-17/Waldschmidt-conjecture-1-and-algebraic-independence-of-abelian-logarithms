@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.RankStopSectionLayerPrime
+import Q484.HeightFull.RankStopSectionLayerRoot
+import Q484.HeightFull.RankStopSectionLayerRow
+import Q484.HeightFull.RankStopSectionLayerSite
+import Q484.HeightFull.RankStopSectionLayerUnit
+import Q484.HeightFull.RankStopSectionRowBetti
+import Q484.HeightFull.RankStopSectionRowFill
+import Q484.HeightFull.RankStopSectionRowImages
+import Q484.HeightFull.RankStopSectionRowLayer
+import Q484.HeightFull.RankStopSectionRowSources
+import Q484.HeightFull.RankStopSectionRowStage
+import Q484.HeightFull.RankStopSectionSite
+import Q484.HeightFull.RankStopSectionSiteActual
+import Q484.HeightFull.RankStopSectionSiteMarks
+import Q484.HeightFull.RankStopSectionSubgroup
+import Q484.HeightFull.RankStopSectionTorsion
+import Q484.HeightFull.RankStopSectionTorsionActual
+import Q484.HeightFull.RankStopSectionTorsionCenter
+import Q484.HeightFull.RankStopSectionTorsionMark
+import Q484.HeightFull.RankStopSectionTorsionRecover
+import Q484.HeightFull.RankStopSectionTransfer
+import Q484.HeightFull.RankStopSectionWindowAt
+import Q484.HeightFull.RankStopSectionWindowGround
+import Q484.HeightFull.RankStopSigmaDouble
+import Q484.HeightFull.RankStopSigmaOfArch
+import Q484.HeightFull.RankStopSigmaParity
+import Q484.HeightFull.RankStopToriChoice
+import Q484.HeightFull.RankStopToriModel
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerPrime
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerRoot
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerRow
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerSite
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionLayerUnit
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowBetti
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowFill
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowImages
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowLayer
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowSources
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionRowStage
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionSite
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionSiteActual
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionSiteMarks
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionSubgroup
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionTorsion
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionTorsionActual
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionTorsionCenter
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionTorsionMark
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionTorsionRecover
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionTransfer
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionWindowAt
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSectionWindowGround
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSigmaDouble
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSigmaOfArch
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopSigmaParity
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopToriChoice
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopToriModel

@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.CrystalFull.TransportArrowMergeClass20
+import Q484.CrystalFull.TransportArrowMergeClosed20
+import Q484.CrystalFull.TransportArrowMergeExact20
+import Q484.CrystalFull.TransportArrowMergeFour20
+import Q484.CrystalFull.TransportArrowMergeGrid20
+import Q484.CrystalFull.TransportArrowMergeGridClosed20
+import Q484.CrystalFull.TransportArrowMergeGridCycle20
+import Q484.CrystalFull.TransportArrowMergeGridRead20
+import Q484.CrystalFull.TransportArrowMergeLift20
+import Q484.CrystalFull.TransportArrowMergeRow20
+import Q484.CrystalFull.TransportArrowMergeSide20
+import Q484.CrystalFull.TransportArrowSubordinate20
+import Q484.HeightFull.DescendActionGraph
+import Q484.HeightFull.DescendActionUnique
+import Q484.HeightFull.DescendActualOpenLaw
+import Q484.HeightFull.DescendActualTriple
+import Q484.HeightFull.DescendEdgeIdentity
+import Q484.HeightFull.DescendGraphCompose
+import Q484.HeightFull.DescendGraphEdge
+import Q484.HeightFull.DescendOpenAction
+import Q484.HeightFull.DescendOpenLaw
+import Q484.HeightFull.DescendTripleGraph
+import Q484.HeightFull.PicGeoAxisProductMilne
+import Q484.HeightFull.PicGeoConstantDescend
+import Q484.HeightFull.PicGeoConstantLiftPower
+import Q484.HeightFull.PicGeoConstantLocalLift
+import Q484.HeightFull.PicGeoConstantOverGlue
+import Q484.HeightFull.PicGeoConstantRatio
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeClass20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeClosed20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeExact20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeFour20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeGrid20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeGridClosed20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeGridCycle20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeGridRead20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeLift20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeRow20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowMergeSide20
+run_cmd Q484.Checker.auditModule `Q484.CrystalFull.TransportArrowSubordinate20
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendActionGraph
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendActionUnique
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendActualOpenLaw
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendActualTriple
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendEdgeIdentity
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendGraphCompose
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendGraphEdge
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendOpenAction
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendOpenLaw
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.DescendTripleGraph
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.PicGeoAxisProductMilne
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.PicGeoConstantDescend
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.PicGeoConstantLiftPower
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.PicGeoConstantLocalLift
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.PicGeoConstantOverGlue
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.PicGeoConstantRatio

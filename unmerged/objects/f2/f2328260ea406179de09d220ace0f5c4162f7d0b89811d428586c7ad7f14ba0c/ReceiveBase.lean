@@ -1,0 +1,19 @@
+import Q484.HeightFull.EtaleLift
+open NumberField IsLocalRing Algebra TensorProduct
+#check Algebra.TensorProduct.liftEquivRight
+#check Algebra.TensorProduct.includeRight
+#check Algebra.IsEtaleAt.exists_isStandardEtale
+#check IsAlgClosed.lift
+#check Ideal.Quotient.field
+#check Ideal.Quotient.mk_surjective
+#check Ideal.Quotient.eq_zero_iff_mem
+#check Ideal.Quotient.charP
+#check Ideal.LiesOver.over
+#check Ideal.mem_of_liesOver
+#check CharP.of_prime_eq_zero
+#check ZMod.algebra
+#check IsLocalRing.residue_eq_zero_iff
+#check IsLocalRing.residue_eq_zero_iff_mem
+#check Algebra.TensorProduct.liftEquivRight_apply
+#check Algebra.IsIntegral.of_finite
+#check Algebra.IsEtaleAt

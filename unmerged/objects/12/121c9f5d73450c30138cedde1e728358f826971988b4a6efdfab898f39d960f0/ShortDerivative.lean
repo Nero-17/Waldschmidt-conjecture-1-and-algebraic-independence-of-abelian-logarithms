@@ -1,0 +1,19 @@
+import Q484.HeightFull.ShortSeries
+import Q484.HeightDisk.LongUnits
+open PowerSeries Filter Topology
+#check HasFPowerSeriesAt.iteratedDeriv_eq
+#check HasFPowerSeriesAt.analyticAt
+#check AnalyticAt.hasSum
+#check AnalyticAt.hasFPowerSeriesAt
+#check AnalyticAt.deriv
+#check Complex.hasSum_taylorSeries_on_ball
+#check iteratedDeriv_succ
+#check iteratedDeriv_succ'
+#check HasFPowerSeriesAt.deriv
+#check FormalMultilinearSeries.coeff_derivSeries
+#check HasFPowerSeriesAt.hasSum_iteratedDeriv
+#check AnalyticAt.eventually_analyticAt
+#check Metric.mem_nhds_iff
+#check AnalyticAt.differentiableAt
+#check HasFPowerSeriesAt.hasSum_sub
+#check eventually_nhdsWithin_iff

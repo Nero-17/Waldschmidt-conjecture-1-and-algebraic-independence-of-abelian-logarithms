@@ -1,0 +1,67 @@
+import Q484.Checker.Signatures
+import Q484.Quant.Norm
+import Q484.Quant.Orbit
+import Q484.Quant.PaperPrecision
+import Q484.Quant.PaperTrace
+import Q484.Quant.Pool
+import Q484.Quant.PowerLevel
+import Q484.Quant.PowerSampling
+import Q484.Quant.PowerStop
+import Q484.Quant.Precision
+import Q484.Quant.Prepare
+import Q484.Quant.PrimeInvariance
+import Q484.Quant.Ratio
+import Q484.Quant.Readout
+import Q484.Quant.RealAvoidance
+import Q484.Quant.RealSampling
+import Q484.Quant.RealSupply
+import Q484.Quant.Recurrence
+import Q484.Quant.Reduction
+import Q484.Quant.RoundedPool
+import Q484.Quant.SampleCost
+import Q484.Quant.SampledGrid
+import Q484.Quant.Scale
+import Q484.Quant.SectionBudget
+import Q484.Quant.SectionDimension
+import Q484.Quant.Selected
+import Q484.Quant.SelectedGrid
+import Q484.Quant.ShearTests
+import Q484.Quant.ShortStop
+import Q484.Quant.SmallBuild
+import Q484.Quant.SmallDisc
+set_option maxHeartbeats 0
+set_option pp.fullNames true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option maxRecDepth 16384
+set_option pp.maxSteps 10000000
+run_cmd Q484.Checker.signatures `Q484.Quant.Norm
+run_cmd Q484.Checker.signatures `Q484.Quant.Orbit
+run_cmd Q484.Checker.signatures `Q484.Quant.PaperPrecision
+run_cmd Q484.Checker.signatures `Q484.Quant.PaperTrace
+run_cmd Q484.Checker.signatures `Q484.Quant.Pool
+run_cmd Q484.Checker.signatures `Q484.Quant.PowerLevel
+run_cmd Q484.Checker.signatures `Q484.Quant.PowerSampling
+run_cmd Q484.Checker.signatures `Q484.Quant.PowerStop
+run_cmd Q484.Checker.signatures `Q484.Quant.Precision
+run_cmd Q484.Checker.signatures `Q484.Quant.Prepare
+run_cmd Q484.Checker.signatures `Q484.Quant.PrimeInvariance
+run_cmd Q484.Checker.signatures `Q484.Quant.Ratio
+run_cmd Q484.Checker.signatures `Q484.Quant.Readout
+run_cmd Q484.Checker.signatures `Q484.Quant.RealAvoidance
+run_cmd Q484.Checker.signatures `Q484.Quant.RealSampling
+run_cmd Q484.Checker.signatures `Q484.Quant.RealSupply
+run_cmd Q484.Checker.signatures `Q484.Quant.Recurrence
+run_cmd Q484.Checker.signatures `Q484.Quant.Reduction
+run_cmd Q484.Checker.signatures `Q484.Quant.RoundedPool
+run_cmd Q484.Checker.signatures `Q484.Quant.SampleCost
+run_cmd Q484.Checker.signatures `Q484.Quant.SampledGrid
+run_cmd Q484.Checker.signatures `Q484.Quant.Scale
+run_cmd Q484.Checker.signatures `Q484.Quant.SectionBudget
+run_cmd Q484.Checker.signatures `Q484.Quant.SectionDimension
+run_cmd Q484.Checker.signatures `Q484.Quant.Selected
+run_cmd Q484.Checker.signatures `Q484.Quant.SelectedGrid
+run_cmd Q484.Checker.signatures `Q484.Quant.ShearTests
+run_cmd Q484.Checker.signatures `Q484.Quant.ShortStop
+run_cmd Q484.Checker.signatures `Q484.Quant.SmallBuild
+run_cmd Q484.Checker.signatures `Q484.Quant.SmallDisc

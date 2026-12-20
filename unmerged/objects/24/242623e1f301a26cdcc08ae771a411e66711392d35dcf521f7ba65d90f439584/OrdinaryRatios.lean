@@ -1,0 +1,11 @@
+import Mathlib
+open MvPolynomial
+#check isWeightedHomogeneous_X
+#check isWeightedHomogeneous_C
+#check IsWeightedHomogeneous.add
+#check IsWeightedHomogeneous.mul
+#check IsWeightedHomogeneous.pow
+#check isHomogeneous_C
+#check X_ne_zero
+#check aeval_X
+#check algebraicIndependent_iff

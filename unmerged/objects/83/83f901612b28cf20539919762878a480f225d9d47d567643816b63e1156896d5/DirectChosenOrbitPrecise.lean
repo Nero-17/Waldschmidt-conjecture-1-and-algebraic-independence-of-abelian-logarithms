@@ -1,0 +1,140 @@
+import Q484.SignedFull.DirectChosenOrbitUnion
+import Q484.SignedFull.DirectOrbitRawCost
+namespace Q484.HeightGrid.Direct
+open Q484.Signed Q484.Upper Q484.Smooth Q484.Compression Q484.Division IsDedekindDomain Q484.Height NumberField Q484.Crystal Q484.Readout Q484.Criterion Q484.Tensor Q484.Spectral MvPolynomial
+noncomputable section
+variable {I J F : Type} [Field F] [NumberField F]
+variable [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+variable [Fintype (Col I J)] [DecidableEq (Col I J)]
+variable (row col : J → I) (r : ℕ) (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
+
+
+
+open Q484.Corners Q484.General Q484.TraceFull Q484.ExtensionsFull Q484.MovingCompare Q484.TraceNext Q484.CompareFull Q484.Quant Q484.Scales Filter Asymptotics
+set_option maxHeartbeats 12500000
+set_option maxRecDepth 16384
+set_option synthInstance.maxSize 8192
+open Q484.Signed.Direct
+open Q484.ReceivingFull
+set_option backward.isDefEq.respectTransparency true
+theorem chosen_orbit_precise_scale [Nonempty (MarkParam I J)] {seq Δ : ℕ → ℕ} (scale : PaperScale seq Δ)
+    {k d₀ : ℕ} (hk : 2 ≤ k) (hd : 0 < d₀) (hpositive : 0 < exponent d₀ k)
+    (initial : ℕ → ℝ)
+    (hinitial : ∀ c : ℝ, initial =o[atTop] (fun i => (auxU k (seq i):ℝ)^(-c)))
+    (eF eD D₁ : ℕ) (BF cW cM : ℝ) {α b : ℝ} (ha : 0 < α)
+    (he : α/2 ≤ 2*exponent d₀ k) (hb : 0 ≤ b) (cA E : ℝ) (hbA : cA+2 ≤ b)
+    (hcE : cA+1 ≤ E) (hwE : max cW 0 + 4 ≤ E)
+    {Base : Type} [Field Base] [NumberField Base]
+    (p : ℕ) [Fact p.Prime] (place : Ideal (𝓞 Base)) [place.IsMaximal]
+    [place.LiesOver (Ideal.span {(p : ℤ)})]
+    [(Ideal.span {(p : ℤ)}).IsMaximal] {α₁ : ℝ} (hα₁ : α < α₁)
+    (U : Matrix (Fin 2) (Fin 2) ℂ) {L : Type} [Field L] [NumberField L] [Algebra L ℂ] :
+    ∀ᶠ i in atTop,
+    let m := seq i
+    let u := auxU k m
+    let t := u^100
+    let rad := smoothR m
+    let P₀ := (m:ℝ)*(Δ i:ℝ)^(2*exponent d₀ k)
+
+    let height := Q484.Scales.precision ((α₁+α)/2) m (Δ i)
+    let rawPrec := Q484.Scales.precision α₁ m (Δ i)
+    let radius := ((2:ℝ)^(m^4))⁻¹
+
+    ∀ {F : Type} [Field F] [NumberField F] [Algebra Base F]
+    [Algebra L F] [FiniteDimensional L F] [IsScalarTower ℚ L F] [IsGalois L F]
+    [Fintype (F ≃ₐ[L] F)] {event : (F ≃ₐ[L] F) → Prop}
+    {W₀ R prec : ℝ} (o : OrbitStream event u m eF W₀ R prec),
+    ∀ (x : MarkParam I J → ℚ_[p])
+    (d : ℕ) (hfield : (Module.finrank ℚ F : ℝ) + Q484.Division.rootDiscr F ≤ BF*(m:ℝ)^eF)
+    (hdGrid : d ≤ m^eD)
+
+    (letters : ↥(primesOverFinset place (𝓞 F)) → o.Ξ → Matrix o.X o.X (MvPolynomial (MarkParam I J) F))
+    {n deg len : ℕ} (hLen : t*d+1 ≤ m^D₁)
+    (hdeg : n*(len*deg) + fixedDegree row col r f a ≤ d)
+    {den : Ideal (𝓞 F)}
+    (hlen : ∀ wt : sliceWords o.n o.l, (word wt).length ≤ n)
+    (degBound : ∀ v t i j, (letters v t i j).totalDegree ≤ deg)
+
+    (hl : ∀ t z, (o.digits t z).length ≤ len)
+    (hletters : ∀ v t i j, gridIdealClear den (letters v t i j))
+
+    (hden : den ≠ ⊥)
+    (M archM : ℝ) (hM : 0 ≤ M) (hdM : (deg:ℝ) ≤ archM)
+    (hArch : ∀ v (σ : F →ₐ[ℚ] ℂ) q x, ∑ y, nodeMass σ 1 (letters v q x y) ≤ (2:ℝ)^archM)
+
+    (hbb₁ : 20*W₀ ≤ P₀*rad^cA) (harch₁ : archM ≤ P₀*rad^cA)
+    (hM₀ : M ≤ (m:ℝ)*rad^cM)
+
+    (pair : ∀ v l i j, localPair ((2:ℝ)^M) ((2:ℝ)^(-40*rawPrec)) (algebraMap F (receiveField F p place v) (o.Z l i j))
+      (eval ((algebraMap ℚ_[p] (receiveField F p place v)) ∘ x)
+        (MvPolynomial.map (algebraMap F (receiveField F p place v)) (letters v l i j))))
+
+    (imag : L) (hi : imag ^ 2 = -1)
+    [DecidablePred (pairedProlongation (F := F) L)]
+    (fw : Q484.Local.complexBallApproximation F)
+    (hfa : aeval (fun i => (a i : ℂ)) f ≠ 0)
+    (W : Submodule ℂ (MarkPower I J r)) (Φ : MarkPower I J r →L[ℂ] ℂ)
+    (read : ∀ z, Φ (markedSample r U z) = U.det ^ r * aeval z f)
+    (polar modulus : ℂ) (hmodulus : modulus ≠ 0) (v₁ : I → ℂ × ℂ) (z₁ : J → ℂ)
+    (hu₁ : U.det ≠ 0) (l₁ j₁ : ℕ) (H₁ : ℕ → ℤ) (ε₁ : ℕ → ℝ)
+    (hl₁ : stageCutoff r row col polar modulus U v₁ z₁ hmodulus hu₁ f a Φ hfa read D₁ ≤ l₁)
+    (hk₁ : l₁ ≤ m) (hk₂ : m ≤ 2*l₁)
+    (prev : ∀ i < j₁, H₁ i ≤ ((2^(l₁^4) : ℕ) : ℤ) ∧ ε₁ i ≤ ((2:ℝ)^(2*l₁^5))⁻¹)
+    (hW₁ : W = markedStage r (markNormalized row col polar modulus U v₁ z₁ 0 0) H₁ ε₁ j₁)
+    (stable : ∀ idx c, ∀ x ∈ W, tensorAction (2*r) (markMatrix row col polar modulus idx c) x ∈ W)
+    (hdenCost : normalizedLogNorm den / Real.log 2 ≤ P₀*rad^cA)
+    (hn₁ : n ≤ d₀^k*⌈(X m)^3⌉₊^k*gridS k m) (hl₁₀ : len ≤ k*(3*2^k)),
+
+    ∀ {Γ : Type*} (plane : PlanarInput Γ)
+    (hwidth : W₀*R ≤ (m:ℝ)*rad^cW)
+    (size : ((o.n*o.l : ℕ):ℝ) + Real.logb 2 (Fintype.card (sliceData o.H o.n o.N₀ o.l)) ≤ (u:ℝ)/2)
+    [Nonempty (↥(primesOverFinset place (𝓞 F)) × (MarkParam I J → Fin (t*d+1)) × (F →ₐ[L] ℂ))]
+
+    [Nonempty (Fin ⌈(X m)^3⌉₊)] [NeZero (m^k)]
+    (power : ℕ) (heightLoss loss Cside C₁ z : ℝ)
+    (S : AddSubgroup ((Fin k → Fin d₀) → ZMod (m^k)))
+    (hτ : ∀ a : L, o.τ (algebraMap L F a) = algebraMap L ℂ a)
+    (register : RealizedRegister (Base:=L) r m k d₀ power (Δ i:ℝ) heightLoss loss Cside C₁ E z (b+4+6)
+      row col a o.H o.N₀ o.x o.digits (receiveField F p place)
+      (fun v => algebraMap F (receiveField F p place v))
+      (fun v => (algebraMap ℚ_[p] (receiveField F p place v)) ∘ x) letters o.Z
+      1 1 (fun _ => Equiv.refl o.X) (fun _ _ => 0) 0 1 1 M rawPrec)
+    (models : ∀ (v : ↥(primesOverFinset place (𝓞 F))) (j : MarkParam I J → Fin (t*d+1)) (g : F ≃ₐ[L] F),
+      ∃ (g₀ : (Matrix (Fin d₀) (Fin d₀) (ZMod (m^k)))ˣ) (direction : (Fin k → Fin d₀) → ℂ),
+        Four (relabelGroup g₀ S) (Δ i:ℝ) heightLoss m direction ∧
+        Q484.CompareFull.Split.LocalizedLetters (Δ i:ℝ) E (some (b+4+6)) power loss Cside C₁ S g₀ direction
+          (orbitEmbedding o.τ g).toRingHom o.X
+          (fun q => (letters v q).map (eval (fun a => gridNode F (j a)))) o.H o.n o.N₀ o.l)
+    (hsu : o.n*o.l ≤ u)
+
+    (hrank : (o.r:ℝ) ≤ initial i*Fintype.card o.X) (hradius : o.x = gridY m)
+    (hlen₀ : 1 ≤ len),
+    ReceivingBatch row col r f a p x U W Φ radius t d := by
+  filter_upwards [chosen_orbit_union_scale row col r f a scale hk hd hpositive initial hinitial
+    eF eD D₁ BF cW ha he hb cA E hbA hcE hwE p place hα₁ U (L:=L),
+    orbit_raw_cost scale hk d₀ (le_refl 0) (ha.trans hα₁) cW cM,
+    precision_gap scale (show (α₁+α)/2 < α₁ by linarith) k 1 0 0] with i recv cost gap
+  intro m u t rad P₀ height rawPrec radius F _ _ _ _ _ _ _ _ event W₀ R prec o x d hfield hdGrid
+    letters n deg len hLen hdeg den hlen degBound hl hletters hden
+    M archM hM hdM hArch hbb₁ harch₁ hM₀ pair imag hi _ fw hfa W Φ
+    read polar modulus hmodulus v₁ z₁ hu₁ l₁ j₁ H₁ ε₁ hl₁ hk₁ hk₂ prev hW₁ stable hdenCost hn₁ hl₁₀
+    Γ plane hwidth size _ _ _ power heightLoss loss Cside C₁ z S hτ register models
+    hsu hrank hradius hlen₀
+  have hh : 0 ≤ height := by unfold height Q484.Scales.precision; positivity
+  have hW : 0 ≤ W₀ := (Nat.cast_nonneg _).trans o.hMW
+  have hR : 1 ≤ R := by
+    have hu : (1024:ℝ) ≤ u := by exact_mod_cast o.hu
+    linarith only [hu,o.hR]
+  have hM' : Q484.Scales.precision 0 m (Δ i)*rad^cM ≥ M := by
+    simpa only [Q484.Scales.precision,mul_zero,Real.rpow_zero,mul_one] using hM₀
+  have hcost := cost hn₁ hl₁₀ hW hR hwidth hM'
+  simp only [Real.rpow_zero, one_mul, mul_one] at gap
+  exact recv (F:=F) (den:=den) o x d hfield hdGrid letters hLen hdeg height hh
+    hlen degBound hl hletters (by change height/3 ≤ height; linarith only [hh]) hden
+    M archM rawPrec hM hdM hArch hbb₁ harch₁ gap hcost pair imag hi fw hfa W Φ
+    read polar modulus hmodulus v₁ z₁ hu₁ l₁ j₁ H₁ ε₁ hl₁ hk₁ hk₂ prev hW₁ stable hdenCost hn₁ hl₁₀
+    plane hwidth size power heightLoss loss Cside C₁ z S hτ register models hsu hrank hradius hlen₀
+
+#print axioms chosen_orbit_precise_scale
+end
+end Q484.HeightGrid.Direct

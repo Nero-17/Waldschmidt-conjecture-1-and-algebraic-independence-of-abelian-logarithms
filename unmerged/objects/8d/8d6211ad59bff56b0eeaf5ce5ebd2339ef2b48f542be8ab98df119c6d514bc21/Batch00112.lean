@@ -1,0 +1,59 @@
+import Q484.Checker.Tools
+import Q484.HeightFull.RankStopToriReduced
+import Q484.HeightFull.RankStopToriSite
+import Q484.HeightFull.RankStopToriSiteApply
+import Q484.HeightFull.RankStopWaveAligned
+import Q484.HeightFull.RankStopWaveAlignedApply
+import Q484.HeightFull.RankStopWaveDirectionOfExact
+import Q484.HeightFull.RankStopWaveFinishTorAll
+import Q484.HeightFull.RankStopWaveFinishTorApply
+import Q484.HeightFull.RankStopWaveFinishTorCited
+import Q484.HeightFull.RankStopWaveFinishTorCitedBatch
+import Q484.HeightFull.RankStopWaveFinishTorCitedCore
+import Q484.HeightFull.RankStopWaveFinishTorEnd
+import Q484.HeightFull.RankStopWaveFinishTorPic
+import Q484.HeightFull.RankStopWaveFinishTorRaw
+import Q484.HeightFull.RankStopWaveFinishTorRun
+import Q484.HeightFull.RankStopWaveFinishTorUniform
+import Q484.HeightFull.RankStopWavePaperColumns
+import Q484.HeightFull.RankStopWavePaperGeneratedColumns
+import Q484.HeightFull.RankStopWavePaperReduction
+import Q484.HeightFull.RankStopWaveReady
+import Q484.HeightFull.RankStopWaveSection
+import Q484.HeightFull.RankStopWaveSectionApply
+import Q484.HeightFull.RankStopWaveSectionBase
+import Q484.HeightFull.RankStopWaveSectionDirection
+import Q484.HeightFull.RankStopWaveSectionExact
+import Q484.HeightFull.RankStopWaveSectionFields
+import Q484.JointCrystal.Entry74Real19
+import Q484.JointCrystal.JinBaerPicApply19
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopToriReduced
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopToriSite
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopToriSiteApply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveAligned
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveAlignedApply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveDirectionOfExact
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorAll
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorApply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorCited
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorCitedBatch
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorCitedCore
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorEnd
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorPic
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorRaw
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorRun
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveFinishTorUniform
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWavePaperColumns
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWavePaperGeneratedColumns
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWavePaperReduction
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveReady
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionApply
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionBase
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionDirection
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionExact
+run_cmd Q484.Checker.auditModule `Q484.HeightFull.RankStopWaveSectionFields
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.Entry74Real19
+run_cmd Q484.Checker.auditModule `Q484.JointCrystal.JinBaerPicApply19

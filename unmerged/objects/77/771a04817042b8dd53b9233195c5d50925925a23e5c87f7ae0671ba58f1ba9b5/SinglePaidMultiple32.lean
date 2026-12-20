@@ -1,0 +1,61 @@
+import Q484.SignedFull.SinglePaidMultipleApply32
+import Q484.SignedFull.SinglePoincarePaidApplyV7
+import Q484.SignedFull.SinglePoincareNormalizedV7
+import Q484.SignedFull.SinglePaidPullSampling28
+open Q484.Height
+namespace Q484.CompareFull.Split
+open Q484.TraceNext Q484.Quant Q484.TraceFull Q484.HeightGrid Q484.Upper
+open Q484.Criterion Q484.Tensor Q484.Spectral Q484.Smooth Q484.Readout Real
+open Q484.Scales Q484.Corners Q484.Compression Q484.General Q484.MovingCompare
+open Q484.Crystal Q484.Mixed Q484.Local
+open scoped Classical
+set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 1600000
+set_option pp.proofs false
+set_option synthInstance.maxSize 8192
+set_option maxRecDepth 16384
+
+open Filter Q484.Signed Q484.QuantTheta Q484.Main Q484.NodeVary Q484.Stopping Matrix
+attribute [local irreducible] singlePaidMultipleAt32 singlePoincarePaidAtV7 ConditionedAt sampledIndex
+theorem singlePaidMultiple32 {I : Type} [ordI : LinearOrder I] [fi : Fintype I] [fp : Fintype (PairIndex I)]
+    [fc : Fintype (Col I (PairIndex I))] [dc : DecidableEq (Col I (PairIndex I))]
+    (r₀ : ℕ) (hr : 0 < r₀) (row col : (PairIndex I) → I) (sign n : ℂ) (U : Matrix (Fin 2) (Fin 2) ℂ)
+    (v : I → ℂ × ℂ) (z : (PairIndex I) → ℂ) (hU : U.det ≠ 0)
+    {b : ℕ} (hb : 0 < b) {j : ℕ → ℕ}
+    (stop : ∀ᶠ t in atTop, let d := Fintype.card (MarkWord I (PairIndex I) (2*r₀))
+      markStopped r₀ d (markNormalized row col sign n U v z 0 0) (cutoff b t) (level b d t) (j t))
+    (p : ℕ) (hp : p.Prime) :
+    let d := Fintype.card (MarkWord I (PairIndex I) (2*r₀))
+    let h := pureCoordinates (2*r₀) (markNormalized row col sign n U v z 0 0)
+    let e := fun _ : Fin (2*r₀) => (Sum.inl () : SingleCol I (PairIndex I))
+    let F := fun t => stageForms (symmetryForms (Col I (PairIndex I)) (2*r₀)) h (cutoff b t)
+      (stageError d (level b d t)) (j t)
+    let P := scaledPool b j
+    ∃ seq aux : ℕ → ℕ, PaperScale seq (fun t => degree b t (j t)) ∧
+      ∃ (nz : ∀ t, NeZero (seq t ^ (2*r₀))) (hq₀ : ∀ t, aux t ∣ seq t ^ (2*r₀))
+      (hd₀ : ∀ t, ∀ l : ↥(P t), l.val ∣ seq t ^ (2*r₀)),
+      ∀ᶠ t in atTop, (seq t = sampledIndex (F t) (P t) (aux t) ∧
+        ConditionedAt (selectCol ∘ e) h (F t) (P t) p (2*r₀)
+          (stageSize d (level b d t) (j t)) (aux t) ∧
+        seq t = sampledIndex (singlePullForms28 (2*r₀) (F t)) (P t) (aux t) ∧
+        ConditionedAt e (fun a => h (selectCol ∘ a)) (singlePullForms28 (2*r₀) (F t))
+          (P t) p (2*r₀) (stageSize d (level b d t) (j t)) (aux t)) ∧
+    ∀ [inst : NeZero (seq t ^ (2*r₀))] [facts : ∀ l : ↥(P t), Fact l.val.Prime],
+    @singlePaidMultipleAt32 I ordI fi fp fc dc row col U hU r₀ (seq t) (aux t) inst (P t) facts
+      (hq₀ t) (hd₀ t) (singlePullForms28 (2*r₀) (F t)) e := by
+  intro d h e F P
+  have hk : 0 < 2*r₀ := Nat.mul_pos (by decide) hr
+  have source := @singlePoincareNormalizedV7 I (PairIndex I) fi fp inferInstance inferInstance fc dc
+    r₀ row col sign n U v z 0 0 hU b hb j stop (2*r₀) (Nat.mul_le_mul_left 2 hr) p hp
+  refine source.elim fun seq hs => hs.elim fun aux haux => ?_
+  refine ⟨seq,aux,haux.1,haux.2.1,haux.2.2.1,haux.2.2.2.1,?_⟩
+  refine haux.2.2.2.2.mono fun t ht => ⟨ht,?_⟩
+  intro inst facts
+  refine @singlePaidMultipleApply32 I ordI fi fp fc dc row col U hU r₀ (seq t) (aux t) inst (P t) facts
+    (haux.2.2.1 t) (haux.2.2.2.1 t) (singlePullForms28 (2*r₀) (F t)) e ?_
+  exact @singlePoincarePaidApplyV7 I ordI fi fp fc dc row col U hU (2*r₀) (seq t) (aux t)
+    inst (P t) facts (haux.2.2.1 t) (haux.2.2.2.1 t) hk sign n v z (cutoff b t)
+    (stageError d (level b d t)) (j t) (stageSize d (level b d t) (j t)) p ht.2.2.1 ht.2.2.2
+
+#print axioms singlePaidMultiple32
+end Q484.CompareFull.Split

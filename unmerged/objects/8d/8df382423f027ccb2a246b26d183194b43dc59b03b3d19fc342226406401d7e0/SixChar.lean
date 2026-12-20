@@ -1,0 +1,14 @@
+import Mathlib
+#check AddChar.card_eq
+#check AddChar.card_eq_card
+#check AddChar.card_addChar_le
+#check AddChar.compAddMonoidHom
+#check ZMod.stdAddChar_injective
+#check ZMod.stdAddChar_eq_one_iff
+#check Fintype.card_lt_of_injective_not_surjective
+#check AddSubgroup.card_lt_card
+#check Fintype.exists_ne_map_eq_of_card_lt
+#check AddChar.mk
+#check AddChar.card_le
+#check Nat.card_le_card_of_injective
+#check AddSubgroup.card_lt_card_of_ne_top
