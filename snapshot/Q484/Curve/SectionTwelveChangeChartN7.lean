@@ -9,16 +9,9 @@ attribute [local instance] fieldPointModule endTensorModule endRatAlgebra
 variable {F k : Type} [Field k] [Field F] [Algebra k F] {V I : Type*} [AddCommGroup V] [Module F V]
     [IsAlgClosed F] [CharZero F]  [Fintype I]
 
-set_option maxHeartbeats 50000000 in
-set_option maxRecDepth 1000000 in
-theorem sectionTwelveChangeChartN7 {S L : Type} [CommRing S] [IsDomain S] [Algebra F S]
-    [NontriviallyNormedField L] [Algebra F L] (x : S →ₐ[F] L)
-    (hk : Algebra.trdeg F (FractionRing S) ≤ 1)
-    (t : S) (ht : Transcendental F (x t)) (w : S) (hw : w ≠ 0) :
-    let O := PrimeSpectrum.basicOpen w
-    letI : Algebra F Γ(Spec (.of S), O) := sectionAlgebra (A := Over.mk (chartBase F S)) O
-    letI := basicOpenDomain w hw
-    let K := FractionRing Γ(Spec (.of S), O)
+abbrev chartChangeStatement (F k : Type) [Field k] [Field F] [Algebra k F]
+    (K : Type) [Field K] [Algebra F K] (V I : Type*) [AddCommGroup V] [Module F V]
+    [IsAlgClosed F] [CharZero F] [Fintype I] : Prop :=
     ∀
     (pull : Module.Dual F V →ₗ[F] Module.Dual K (Derivation F K K))
     (n d c m : I → ℕ) [∀ i, NeZero (n i)] (σ τ : I → Type*) [∀ i, Fintype (σ i)] [∀ i, Fintype (τ i)]
@@ -57,9 +50,31 @@ theorem sectionTwelveChangeChartN7 {S L : Type} [CommRing S] [IsDomain S] [Algeb
       (a j - m j.1 * n j.1)) =
     ∑ j, finrank K (Submodule.span K (Set.range (fun r p => pull
       ((LinearMap.proj p).comp (stackedProjection n d c τ b U J j r))))) *
-      (b j - m j.1 * n j.1) := by
-  obtain ⟨hK,δ,hδ⟩ := sectionTwelveChartDerivationN7 x hk t ht w hw
-  exact sectionTwelveChangeIntegralN7 hK δ _ hδ pull n d c m σ τ a b T U J A Bfac iso Cfac hgfac D R W W' hT hU
+      (b j - m j.1 * n j.1)
+
+set_option maxHeartbeats 3000000 in
+private theorem chartFromWitness {K : Type} [Field K] [Algebra F K] {u : K}
+    (h : Algebra.trdeg F K ≤ 1 ∧ ∃ D : Derivation F K K, D u = 1) :
+    chartChangeStatement F k K V I := by
+  letI : CharZero K := ⟨fun m n h => Nat.cast_injective (R := F) ((algebraMap F K).injective (by simpa only [map_natCast] using h))⟩
+  obtain ⟨hK, δ, hδ⟩ := h
+  exact sectionTwelveChangeIntegralN7 (F:=F) (k:=k) (I:=I) (V:=V) hK δ u hδ
+
+set_option maxHeartbeats 1500000 in
+set_option maxRecDepth 1000000 in
+theorem sectionTwelveChangeChartN7 {S L : Type} [CommRing S] [IsDomain S] [Algebra F S]
+    [NontriviallyNormedField L] [Algebra F L] (x : S →ₐ[F] L)
+    (hk : Algebra.trdeg F (FractionRing S) ≤ 1)
+    (t : S) (ht : Transcendental F (x t)) (w : S) (hw : w ≠ 0) :
+    let O := PrimeSpectrum.basicOpen w
+    letI : Algebra F Γ(Spec (.of S), O) := sectionAlgebra (A := Over.mk (chartBase F S)) O
+    letI := basicOpenDomain w hw
+    let K := FractionRing Γ(Spec (.of S), O)
+    chartChangeStatement F k K V I := by
+  let O := PrimeSpectrum.basicOpen w
+  letI : Algebra F Γ(Spec (.of S), O) := sectionAlgebra (A := Over.mk (chartBase F S)) O
+  letI := basicOpenDomain w hw
+  exact chartFromWitness (F:=F) (k:=k) (I:=I) (V:=V) (sectionTwelveChartDerivationN7 x hk t ht w hw)
 
 #print axioms sectionTwelveChangeChartN7
 end Q484.Curve

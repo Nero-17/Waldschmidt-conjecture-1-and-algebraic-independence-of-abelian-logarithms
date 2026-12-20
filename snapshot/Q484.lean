@@ -24269,3 +24269,15 @@ import Q484.ZeroTower.Regular
 import Q484.ZeroTower.RegularPlaces
 import Q484.ZeroTower.RegularProduct
 import Q484.ZeroTower.Sample
+
+import Q484.Curve.TraceWeierstrassJointRankN7
+import Q484.Eight3.Assembly
+import Q484.Eight3.Field
+import Q484.Eight3.IsogenySubspace
+import Q484.Eight3.Omit
+import Q484.Eight3.Rational
+import Q484.Eight3.Scale
+import Q484.Main.IntroFour
+import Q484.Main.IntroKernel
+import Q484.Eight3.SignedInput
+import Q484.Eight3.Combined

@@ -9,7 +9,7 @@ open Q484.Scales Q484.Corners Q484.Compression Q484.General Q484.MovingCompare
 open Q484.Arch Q484.Mixed Q484.ChartPhysical Q484.FourierCut Q484.Height Q484.Crystal MvPolynomial Matrix
 open Q484.Height.MarkedProjection Q484.Main Filter
 open scoped Classical
-set_option maxHeartbeats 100000000
+set_option maxHeartbeats 6500000
 set_option maxRecDepth 16384
 set_option backward.isDefEq.respectTransparency true
 variable {I : Type} [LinearOrder I] [Fintype I] 
@@ -196,8 +196,9 @@ def singlePaidTowerFixedTarget33 [Fintype (PairIndex I)] {marks : I → Type} [�
     Function.Injective χ → S.index = m ∧
     singlePaidMaskedConclusion30 (k:=k) (m:=m) (d:=d) S sh exc left node T lift w χ ζ σ.toRingHom (Δ i) E target power K Cside C b
 
+private abbrev paidCanonical (I : Type) [LinearOrder I] [Fintype I] : Fintype (PairIndex I) := inferInstance
 set_option Elab.async false in
-theorem singlePaidTowerFixed33 [Fintype (PairIndex I)] {marks : I → Type} [∀ i,Fintype (marks i)] [Fintype (MarkParam I J)] [Nonempty (MarkParam I J)]
+theorem singlePaidTowerFixed33 [pairInst : Fintype (PairIndex I)] {marks : I → Type} [∀ i,Fintype (marks i)] [Fintype (MarkParam I J)] [Nonempty (MarkParam I J)]
     {E : ℝ} {target : Option ℝ} {K Cside C : ℝ}
     (e : Fin d ≃ SingleCol I J) (idx : Fin d₀ ≃ Col I J) (row col : J → I)
     (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
@@ -231,6 +232,8 @@ theorem singlePaidTowerFixed33 [Fintype (PairIndex I)] {marks : I → Type} [∀
       e idx row col f a u v n hn hd hr hu hv side cost E₀ W T hw hflow axis
       marksX b₀ a₀ h₁ h₂ scale hα hα' hc₀
       deg c k hnc hs g hg₂ data analytic p place eF BF h1 h2 h3 h4 h6 hdim loss := by
+  have pair_eq : pairInst = paidCanonical I := Subsingleton.elim _ _
+  subst pairInst
   unfold singlePaidTowerFixedTarget33
   intro U
   let src := rank83SingleTowerPricedPhysical (marks:=marks) (E:=E) (target:=target) (K:=K)
@@ -294,8 +297,7 @@ theorem singlePaidTowerFixed33 [Fintype (PairIndex I)] {marks : I → Type} [∀
   intro labels price
   intro g₂ diagMap point letter D₀ bits G deg₁ size₁ deg₂ size₂ ξ cut series q left
   obtain ⟨envelope,models₀⟩ := price letter D₀ bits G deg₁ size₁ deg₂ size₂
-  dsimp [m] at envelope models₀ ⊢
-  refine ⟨envelope,?_⟩
+  refine ⟨@envelope,?_⟩
   intro σ s L hl hL x cop node act hn₀ M h₀
   have model := models₀ σ L hl hL x cop
   refine ⟨model,?_⟩
@@ -307,6 +309,7 @@ theorem singlePaidTowerFixed33 [Fintype (PairIndex I)] {marks : I → Type} [∀
     ne E (Δ i) target power K Cside C (orbitGridUnit e act) σ.toRingHom χ ζ
     rr cc ff hf sh hs hval left f a L x (n:ℂ) hn₀ (Ω s) model c₁ s₀ hr8 hc T₁ ht
 
+#print axioms singlePaidTowerFixed33
 end
 end Q484.CompareFull.Split
 

@@ -31,7 +31,8 @@ attribute [local instance] sectionAlgebra
 open NumberField IsDedekindDomain Q484.Division
 open scoped NumberField
 open Q484.Signed Q484.QuantTheta Q484.NodeVary Q484.Stopping
-theorem singlePaidTowerDeleted42 [Fintype (PairIndex I)] {marks : I → Type} [∀ i,Fintype (marks i)] [Fintype (MarkParam I J)] [Nonempty (MarkParam I J)]
+set_option Elab.async false in
+def singlePaidTowerDeleted42Target [Fintype (PairIndex I)] {marks : I → Type} [∀ i,Fintype (marks i)] [Fintype (MarkParam I J)] [Nonempty (MarkParam I J)]
     {E : ℝ} {target : Option ℝ} {K Cside C : ℝ}
     (e : Fin d ≃ SingleCol I J) (idx : Fin d₀ ≃ Col I J) (row col : J → I)
     (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
@@ -60,7 +61,7 @@ theorem singlePaidTowerDeleted42 [Fintype (PairIndex I)] {marks : I → Type} [�
     [place.LiesOver (Ideal.span {(p : ℤ)})] (eF : ℕ) (BF : ℝ)
     (h1 : IsIntegral ℤ E₀.a₁) (h2 : IsIntegral ℤ E₀.a₂) (h3 : IsIntegral ℤ E₀.a₃)
     (h4 : IsIntegral ℤ E₀.a₄) (h6 : IsIntegral ℤ E₀.a₆) (hdim : 1 ≤ d₀)
-    (loss : target.elim 2 (fun t => max (E+3) t + 4) ≤ (u:ℝ)) :
+    (loss : target.elim 2 (fun t => max (E+3) t + 4) ≤ (u:ℝ)) : Prop :=
     let U := fun s : L₀ →ₐ[ℚ] ℂ => letI := s.toRingHom.toAlgebra
       (twistPeriods (data s.toRingHom).Λ (data s.toRingHom).quasi).adjugate
     ∃ hτ : ∀ s, (U s).det ≠ 0,
@@ -203,13 +204,55 @@ theorem singlePaidTowerDeleted42 [Fintype (PairIndex I)] {marks : I → Type} [�
       tensorAction k (markedIncrementMatrix row col (fullPoint a (some x)) (n:ℂ) hn₀ (Ω s) (U s) (hτ s)) coeff (selectCol ∘ e ∘ u))))
       (complexSpace V : Set (EuclideanSpace ℂ (Fin k → Fin d))) ≤ (2:ℝ)^(-((m:ℝ)^4))) →
     Function.Injective χ → S.index = m ∧
-    singlePaidMaskedConclusion30 (k:=k) (m:=m) (d:=d) S sh arch left node T lift w χ ζ σ.toRingHom (Δ i) E target power K Cside C b := by
+    singlePaidMaskedConclusion30 (k:=k) (m:=m) (d:=d) S sh arch left node T lift w χ ζ σ.toRingHom (Δ i) E target power K Cside C b
+
+set_option Elab.async false in
+theorem singlePaidTowerDeleted42 [Fintype (PairIndex I)] {marks : I → Type} [∀ i,Fintype (marks i)] [Fintype (MarkParam I J)] [Nonempty (MarkParam I J)]
+    {E : ℝ} {target : Option ℝ} {K Cside C : ℝ}
+    (e : Fin d ≃ SingleCol I J) (idx : Fin d₀ ≃ Col I J) (row col : J → I)
+    (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
+    (u v : ℕ)
+    (n : ℕ) (hn : 0 < n) (hd : 0 < d) (hr : 0 < r) (hu : 41 ≤ u) (hv : 154 ≤ v)
+    (side : ((u+v+50:ℕ):ℝ) ≤ Cside) (cost : ((u+v+50:ℕ):ℝ) ≤ C)
+    (E₀ : WeierstrassCurve ℚ) (W T : PowerSeries ℚ)
+    (hw : LongWEquation E₀ W) (hflow : PowerSeries.derivative (PowerSeries.X*T) =
+      PowerSeries.subst (PowerSeries.X*T) (longField E₀ W))
+    {A₀ : PsiAxis I → Type} [∀ i, Fintype (A₀ i)] (axis : Sigma A₀ ≃ J)
+    {L₀ : Type} [Field L₀] [NumberField L₀] (marksX : ∀ i : I, upperMarks i → L₀) (b₀ a₀ : ℕ) (h₁ : b₀+8 ≤ a₀) (h₂ : a₀+4 ≤ u)
+    {seq Δ : ℕ → ℕ} (scale : PaperScale seq Δ)
+    {α Ccut : ℝ} (hα : 0 ≤ α) (hα' : α ≤ exponent d (2*r)) (hc₀ : 1 ≤ Ccut)
+    {A : AbelianVariety L₀}
+    {Ext : VectorExtension A} {emb : A.variety.left ⟶ space (Fin 3) L₀} [IsClosedImmersion emb]
+    {sec : ∀ i, standardObject A emb i ⟶ Ext.total}
+    (deg : Ext.degree = 1) (c : L₀) (k : Fin Ext.degree) (hnc : c ≠ 0)
+    (hs : ∀ i, sec i ≫ Ext.projection = standardMap A emb i)
+    (g : L₀) (hg₂ : algebraMap ℚ L₀ (E₀.c₄/12) = g)
+    (data : ∀ σ : L₀ →+* ℂ, letI := σ.toAlgebra; MarkedArchClassical Ext emb sec c g)
+    (analytic : ∀ σ : L₀ →+* ℂ, letI := σ.toAlgebra
+      0 < ((data σ).periods.a / (data σ).periods.b).im ∧
+      (data σ).X = FW.wp (data σ).periods ∧
+      ∀ z, (data σ).S z ≠ 0 → HasDerivAt (data σ).ζ (-(data σ).X z) z)
+    (p : ℕ) [Fact p.Prime] (place : Ideal (𝓞 L₀)) [place.IsMaximal]
+    [place.LiesOver (Ideal.span {(p : ℤ)})] (eF : ℕ) (BF : ℝ)
+    (h1 : IsIntegral ℤ E₀.a₁) (h2 : IsIntegral ℤ E₀.a₂) (h3 : IsIntegral ℤ E₀.a₃)
+    (h4 : IsIntegral ℤ E₀.a₄) (h6 : IsIntegral ℤ E₀.a₆) (hdim : 1 ≤ d₀)
+    (loss : target.elim 2 (fun t => max (E+3) t + 4) ≤ (u:ℝ)) :
+    singlePaidTowerDeleted42Target (marks:=marks) (E:=E) (target:=target) (K:=K)
+    e idx row col f a u v n hn hd hr hu hv side cost E₀ W T hw hflow axis
+    marksX b₀ a₀ h₁ h₂ scale hα hα' hc₀
+    deg c k hnc hs g hg₂ data analytic p place eF BF h1 h2 h3 h4 h6 hdim loss := by
+  unfold singlePaidTowerDeleted42Target
   intro U
-  obtain ⟨hτ,power,models⟩ := singlePaidTowerFixed33 (marks:=marks) (E:=E) (target:=target) (K:=K)
+  let src := singlePaidTowerFixed33 (marks:=marks) (E:=E) (target:=target) (K:=K)
     e idx row col f a u v n hn hd hr hu hv side cost E₀ W T hw hflow axis
     marksX b₀ a₀ h₁ h₂ scale hα hα' hc₀
     deg c k hnc hs g hg₂ data analytic p place eF BF h1 h2 h3 h4 h6 hdim loss
-  refine ⟨hτ,power,?_⟩
+  let hτ := src.choose
+  let power := src.choose_spec.choose
+  have models := src.choose_spec.choose_spec
+  refine Exists.intro hτ ?_
+  intro Ω
+  refine Exists.intro power ?_
   have ht : Tendsto (fun i => smoothR (seq i)) atTop atTop := smooth_top.comp scale.m_top
   filter_upwards [models, ht.eventually (eventually_ge_atTop 16)] with i run hR
   intro m D nz ne N R Y hK F G₀ fld nf alg tower group σ₀ root β₀ curve φ orig hu₀ B₀ B β coord
@@ -219,7 +262,14 @@ theorem singlePaidTowerDeleted42 [Fintype (PairIndex I)] {marks : I → Type} [�
   obtain ⟨ζ,χ,changeRoot,chart,arch,hζ,hroot,hχ,hval,eqζ,powζ,expζ,chartEq,half,ok₀,
     sub,extra,total,valid,finite,labels,price⟩ := stage R₀ Q hQ basis base mark coords
   refine ⟨ζ,χ,changeRoot,chart,arch,hζ,hroot,hχ,hval,eqζ,powζ,expζ,chartEq,half,ok₀,
-    sub,extra,total,valid,?_,labels,price⟩
+    sub,extra,total,valid,?_,labels,?_⟩
+  swap
+  · intro g₂ diagMap point letter D₀ bits G deg₁ size₁ deg₂ size₂ ξ cut series q left
+    refine And.imp_right ?_ (price letter D₀ bits G deg₁ size₁ deg₂ size₂)
+    intro models₀ σ s L hl hL x cop node act hn₀ M h₀
+    refine And.imp_right ?_ (models₀ σ L hl hL x cop)
+    intro fixed level ω coeff w
+    exact fixed arch total
   intro Kloc CLoc _ _ _ _ _ prime _ _ cop P inj disk param size small
   obtain ⟨except,hsub,hcount,hgood⟩ :=
     finite (K:=Kloc) prime cop P inj disk param size small
@@ -237,7 +287,7 @@ theorem singlePaidTowerDeleted42 [Fintype (PairIndex I)] {marks : I → Type} [�
       Nat.div_le_self _ _
     have trunc' : Fintype.card Y / ⌊smoothR m⌋₊^40 ≤ (Finset.univ : Finset Y).card :=
       by rw [Finset.card_univ]; exact trunc
-    obtain ⟨s,_,hs⟩ := Finset.exists_subset_cardinality_eq trunc'
+    obtain ⟨s,_,hs⟩ := Finset.exists_subset_card_eq trunc'
     have hbound := singleBadJet39 (d:=d) (r:=r) (m:=m) hR s
       (by rw [hs]; exact Nat.div_mul_le_self _ _)
     dsimp only at hbound

@@ -12,15 +12,9 @@ attribute [local instance] fieldPointModule endTensorModule endRatAlgebra
 variable {F k : Type} [Field k] [Field F] [Algebra k F] {V I : Type*} [AddCommGroup V] [Module F V]
     [IsAlgClosed F] [CharZero F]  [Fintype I]
 
-set_option maxHeartbeats 5000000 in
-theorem sectionTwelveSecondSplitN7 {S L : Type} [CommRing S] [IsDomain S] [Algebra F S]
-    [NontriviallyNormedField L] [Algebra F L] (x : S →ₐ[F] L)
-    (hk : Algebra.trdeg F (FractionRing S) ≤ 1)
-    (t : S) (ht : Transcendental F (x t)) (w : S) (hw : w ≠ 0) :
-    let O := PrimeSpectrum.basicOpen w
-    letI : Algebra F Γ(Spec (.of S), O) := sectionAlgebra (A := Over.mk (chartBase F S)) O
-    letI := basicOpenDomain w hw
-    let K := FractionRing Γ(Spec (.of S), O)
+abbrev chartSecondStatement (F k : Type) [Field k] [Field F] [Algebra k F]
+    (K : Type) [Field K] [Algebra F K] (V I : Type*) [AddCommGroup V] [Module F V]
+    [IsAlgClosed F] [CharZero F] [Fintype I] : Prop :=
     ∀
     (pull : Module.Dual F V →ₗ[F] Module.Dual K (Derivation F K K))
     (n d c m : I → ℕ) [∀ i, NeZero (n i)] (σ τ : I → Type*) [∀ i, Fintype (σ i)] [∀ i, Fintype (τ i)]
@@ -60,14 +54,35 @@ theorem sectionTwelveSecondSplitN7 {S L : Type} [CommRing S] [IsDomain S] [Algeb
       (a j - m j.1 * n j.1)) =
     ∑ j, finrank K (Submodule.span K (Set.range (fun r p => pull
       ((LinearMap.proj p).comp (stackedProjection n d c τ b U J j r))))) *
-      (b j - m j.1 * n j.1) := by
+      (b j - m j.1 * n j.1)
+
+universe us ut ud
+set_option maxHeartbeats 4000000 in
+private theorem secondFromChange {K : Type} [Field K] [Algebra F K]
+    (h : chartChangeStatement.{_,_,us,ut,ud} F k K V I) :
+    chartSecondStatement.{_,_,us,ut,ud} F k K V I := by
   classical
-  intro O alg dom K pull n d c m hn σ τ hσ hτ a T J A Bfac iso mi mj Cfac hgfac D hd ad R W W' hT
+  intro pull n d c m hn σ τ hσ hτ a T J A Bfac iso mi mj Cfac hgfac D hd ad R W W' hT
   choose b₀ U hU using fun i =>
     fieldLieSplit (A i) (Bfac i) (iso i) (Cfac i) (hgfac i) (sigmaMilneFiniteFlat (A i)) (R i) (W' i)
   let b := fun j : Σ i, τ i => b₀ j.1 j.2
   refine ⟨b,U,fun j => hU j.1 j.2,?_⟩
-  exact sectionTwelveChangeChartN7 x hk t ht w hw pull n d c m σ τ a b T U J A Bfac iso Cfac hgfac D R W W' hT (fun j => hU j.1 j.2)
+  exact h pull n d c m σ τ a b T U J A Bfac iso Cfac hgfac D R W W' hT (fun j => hU j.1 j.2)
+
+set_option maxHeartbeats 5000000 in
+theorem sectionTwelveSecondSplitN7 {S L : Type} [CommRing S] [IsDomain S] [Algebra F S]
+    [NontriviallyNormedField L] [Algebra F L] (x : S →ₐ[F] L)
+    (hk : Algebra.trdeg F (FractionRing S) ≤ 1)
+    (t : S) (ht : Transcendental F (x t)) (w : S) (hw : w ≠ 0) :
+    let O := PrimeSpectrum.basicOpen w
+    letI : Algebra F Γ(Spec (.of S), O) := sectionAlgebra (A := Over.mk (chartBase F S)) O
+    letI := basicOpenDomain w hw
+    let K := FractionRing Γ(Spec (.of S), O)
+    chartSecondStatement.{_,_,us,ut,ud} F k K V I := by
+  let O := PrimeSpectrum.basicOpen w
+  letI : Algebra F Γ(Spec (.of S), O) := sectionAlgebra (A := Over.mk (chartBase F S)) O
+  letI := basicOpenDomain w hw
+  exact secondFromChange (F:=F) (k:=k) (I:=I) (V:=V) (sectionTwelveChangeChartN7 x hk t ht w hw)
 
 #print axioms sectionTwelveSecondSplitN7
 end Q484.Curve
