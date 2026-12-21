@@ -1,0 +1,78 @@
+import Q484.JointCrystal.ManyPairRawActual
+namespace Q484.JointCrystal.ManyNodeVectorModel
+open NumberField CategoryTheory AlgebraicGeometry Q484.Geometry Q484.AddSection Q484.AddGraph
+open Q484.Local Q484.AddChange Q484.Projection.ProjectiveChart Q484.Height.MarkedProjection
+open Q484.HeightFull Q484.Division Q484.Height Q484.HeightGrid WeierstrassCurve.Affine
+open scoped CategoryTheory.MonObj Classical
+attribute [local instance] sectionAlgebra
+set_option Elab.async false
+set_option maxHeartbeats 3700000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency true
+noncomputable section
+open Q484.Height.SigmaPeriods Q484.Crystal Q484.CrystalFull Q484.Signed.Direct
+variable {S : Type} [Fintype S] [DecidableEq S] {d : ℕ} (h : Fin d ≃ Q484.CrystalFull.Letter S)
+open IsLocalRing
+open Q484.Scales Q484.Smooth Q484.Mixed Filter
+def PairRawAllStage {L : Type} [Field L] [NumberField L] [Algebra L ℂ]
+    (C D₀ : Option S → Fin 5 → L) (u : L) (ℓ : ℕ) [Fact ℓ.Prime]
+    (seq : ℕ → ℕ) (b : ℝ) (i : ℕ) : Prop :=
+    let J := fun s => jetModelFive (C s) (D₀ s)
+    let A := fun s => (J s).c₄ * Polynomial.C (12:L)⁻¹
+    let GD := fun s => (J s).c₆ * Polynomial.C (216:L)⁻¹
+    let cap := (seq i:ℝ)*smoothR (seq i)^b
+    let bound := (seq i:ℝ)*smoothR (seq i)^(b+1)
+    let field := fun l => frameManyW (fun j => (A j.1).eval u) (fun _ j => Empty.elim j) (manyPairUnit h L l)
+    ∀ {F V Y U₀ : Type} [DecidableEq Y] [Field F] [NumberField F]
+    {Recv : V → Type} [∀ v, NormedField (Recv v)] (ρ : ∀ v, F →+* Recv v)
+    [Algebra L F] {K : V → Type} [∀ v, NontriviallyNormedField (K v)] [∀ v, NormedAlgebra ℚ_[ℓ] (K v)] [∀ v, CharZero (K v)]
+    [∀ v, CompleteSpace (K v)] [∀ v, IsUltrametricDist (K v)] [∀ v, IsAlgClosed (K v)]
+    [∀ v, Algebra L (K v)] (σ : ∀ v, F →ₐ[L] K v) (eqNorm : ∀ v x, ‖ρ v x‖ = ‖σ v x‖) (R : ∀ v, Subring (K v)) [∀ v, IsLocalRing (R v)]
+    [∀ v, HenselianRing (R v) (maximalIdeal (R v))] 
+    [∀ v, CharP (ResidueField (PowerSeries (R v))) ℓ]
+    (mem : ∀ v, ∀ a : K v, a ∈ R v ↔ ‖a‖ ≤ 1)
+    (hp : ℓ.Prime) (c d₀ : ∀ v, Option S → Fin 5 → R v) 
+    (eqC : ∀ v s, ((σ v).toRingHom.comp (algebraMap L F)) ∘ C s = (R v).subtype ∘ c v s)
+    (eqD : ∀ v s, ((σ v).toRingHom.comp (algebraMap L F)) ∘ D₀ s = (R v).subtype ∘ d₀ v s)
+    [∀ v s, ((jetModelFive (c v s) (d₀ v s)).map (Polynomial.evalRingHom 0)).IsElliptic]
+    (count : ∀ v s, ∀ n : ℕ, ¬ ℓ ∣ n → Nat.card {T :
+      ((jetModelFive (C s) (D₀ s)).map ((Polynomial.evalRingHom 0).comp (Polynomial.mapRingHom ((σ v).toRingHom.comp (algebraMap L F))))).toAffine.Point //
+        n • T = 0} = n^2)
+    (hu : ∀ v, ‖((σ v).toRingHom.comp (algebraMap L F)) u‖ < 1)
+    (e : ∀ v, PowerSeries (R v) →+* K v) (ex : ∀ v, e v PowerSeries.X = ((σ v).toRingHom.comp (algebraMap L F)) u)
+    (es : ∀ v, ∀ s : PowerSeries (R v), HasSum (fun n : ℕ => (R v).subtype (PowerSeries.coeff n s) * (((σ v).toRingHom.comp (algebraMap L F)) u)^n) (e v s))
+    (n : ℕ) [NeZero n] (hn : 0 < n) (prime : ¬ ℓ ∣ n),
+    let W := fun s => ((J s).map (Polynomial.evalRingHom u)).toAffine
+    ∀ (disc : ∀ s, (A s^3-27*GD s^2).eval 0 ≠ 0) [∀ i, (W i).IsElliptic]
+    (P : Y → ManyNodePoints (fun i => markedShort ((W i).c₄/12) ((W i).c₆/216)) F n)
+    (τ : F →ₐ[L] ℂ)
+    (M₁ : Option S → ManyNodeVectorModel L)
+    (data₁ : ∀ i, MarkedArchClassical (M₁ i).E (M₁ i).e (M₁ i).s (M₁ i).c ((W i).c₄/12))
+    (φ₁ : ∀ i, (M₁ i).A.pointsOver F →+ Point ((markedShort ((W i).c₄/12) ((W i).c₆/216)).baseChange F))
+    (inj₁ : ∀ i, Function.Injective (φ₁ i))
+    (compat₁ : ∀ i z x y h, φ₁ i z = .some x y h →
+      ∃ hy : z.toMul.left (⊥ : PrimeSpectrum F) ∈ (M₁ i).e ⁻¹ᵁ U L 2, pivotRatios (M₁ i).e 2 z hy = ![x,y,1])
+    (deg₁ : ∀ i, (M₁ i).E.degree = 1) 
+    (β₁ : ∀ i, killedBy n ((M₁ i).A.pointsOver F) ≃+ ZMod n × ZMod n)
+    (q₁ : ∀ i, killedBy n ((markedShort ((W i).c₄/12) ((W i).c₆/216)).baseChange F).Point → killedBy n ((M₁ i).A.pointsOver F))
+    (hq₁ : ∀ i p, φ₁ i (q₁ i p).val = p.val)
+    (f : U₀ → MvPolynomial (Unit × Q484.Height.MarkedProjection.P (fun _ : Option S × Fin 2 => Empty)) L)
+    (J₁ deg bits : ℕ) (im : L) (_him : im^2 = -1)
+    (_hd : ∀ z, (f z).totalDegree ≤ deg)
+    (_hf : ∀ z m, ∃ x y : ℤ, (2:L)^bits * (f z).coeff m = (x:L)+(y:L)*im),
+    (deg:ℝ) ≤ cap → (bits:ℝ) ≤ cap → (J₁:ℝ) ≤ cap →
+    let av := manyPairValues P (manyPairVectorFamily M₁ (fun i => markedShort ((W i).c₄/12) ((W i).c₆/216)) β₁ q₁ P)
+    ∀ v z x y, ‖ρ v (productJet J₁ (fun w => jetAtPoint (denom (fun _ : Option S × Fin 2 => Empty)) field f (point (manyPairValid P w) (av w)) z) x y)‖ ≤ (2:ℝ)^bound
+theorem manyPairRawPlaces {L : Type} [Field L] [NumberField L] [Algebra L ℂ]
+    (C D₀ : Option S → Fin 5 → L) (u : L) (ℓ : ℕ) [Fact ℓ.Prime]
+    {seq Δ : ℕ → ℕ} (paper : PaperScale seq Δ) (b : ℝ) :
+    ∀ᶠ i in atTop, PairRawAllStage h C D₀ u ℓ seq b i := by
+  refine (manyPairRawActual h C D₀ u ℓ paper b).mono ?_
+  intro i run
+  unfold PairRawAllStage
+  intro J A GD cap bound field F V Y U₀ _ _ _ Recv _ ρ _ K _ _ _ _ _ _ _ σ eqNorm R _ _ _ mem hp c d₀ eqC eqD _ count hu e ex es n _ hn prime W disc iw P τ M₁ data₁ φ₁ inj₁ compat₁ deg₁ β₁ q₁ hq₁ f J₁ deg bits im him hd hf hd' hb hj av v z x y
+  rw [eqNorm]
+  exact run (σ v) (R v) (mem v) hp (c v) (d₀ v) (eqC v) (eqD v) (count v) (hu v) (e v) (ex v) (es v) n hn prime disc P τ M₁ data₁ φ₁ inj₁ compat₁ deg₁ β₁ q₁ hq₁ f J₁ deg bits im him hd hf hd' hb hj z x y
+#print axioms manyPairRawPlaces
+end
+end Q484.JointCrystal.ManyNodeVectorModel

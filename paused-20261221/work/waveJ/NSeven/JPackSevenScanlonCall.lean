@@ -1,0 +1,44 @@
+import JPackSevenScanlonSupport
+import JPackSevenWeilMaximal
+open Q484.PackSeven
+
+
+open CategoryTheory AlgebraicGeometry Q484.Geometry Q484.Projection.ProjectiveChart
+open Filter Topology
+open scoped CategoryTheory.MonObj
+namespace Q484.Main
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1600000
+
+theorem corpet_of_scanlon_support
+    (components : ∀ (p : ℕ) [Fact p.Prime] (L : Type) [NontriviallyNormedField L] [CharZero L]
+    [NormedAlgebra ℚ_[p] L] [CompleteSpace L] [IsAlgClosed L],
+    Dense {z : L | IsAlgebraic ℚ_[p] z} →
+    ∀ (K : Type) [Field K] [Algebra K L] (M : IntermediateField ℚ_[p] L)
+      [FiniteDimensional ℚ_[p] M] [Algebra K M] [IsScalarTower K M L]
+      (A : AbelianVariety K) (I : Type) [Fintype I]
+      (f : A.variety.left ⟶ space I K) [IsClosedImmersion f],
+      f ≫ projection I K = A.variety.hom →
+      ∀ (i j : I), ∃ (n : ℕ) (m : Fin n → ℕ) (D : Fin n → Set (A.pointsOver L))
+        (err : ℝ) (w : Fin n → A.pointsOver L → ℝ),
+        {P : A.pointsOver L | ¬ inChart (P.toMul.left ≫ f) i} = (⋃ l, D l) ∧
+        (∀ l, ∃ B : ℝ, ∀ P : A.pointsOver L,
+          (∃ k : ℕ, 0 < k ∧ k • P = 0) → P ∉ D l → w l P ≤ B) ∧
+        ∀ P : A.pointsOver L, ∀ hj : inChart (P.toMul.left ≫ f) j,
+        (∀ k, ‖affineCoord (P.toMul.left ≫ f) j hj k‖ ≤ 1) →
+        inChart (P.toMul.left ≫ f) i →
+        Real.log (Finset.univ.sup' (show (Finset.univ : Finset I).Nonempty from
+          ⟨j,Finset.mem_univ j⟩) (fun k => ‖affineCoord (P.toMul.left ≫ f) j hj k‖) /
+          ‖affineCoord (P.toMul.left ≫ f) j hj i‖) ≤ err + ∑ l, (m l : ℝ) * w l P) :
+    corpetReduction := by
+  apply corpet_of_weil_components
+  intro p hp L hL hzero halg hcomp hclosed dense K hK hKL M hfin hKM ht A I hI f hf hproj i j
+  obtain ⟨n,m,D,err,w,hD,scan,hadd⟩ := components p L dense K M A I f hproj i j
+  obtain ⟨B,hB⟩ := n7_scanlon_support A f i D hD w scan
+  refine ⟨n,m,B,err,w,?_⟩
+  intro P tors hj hint hi
+  obtain ⟨_,hpos,he⟩ := n7_weil_maximal_chart (P.toMul.left ≫ f) i j hj hint hi
+  exact ⟨hpos,he.symm.trans_le (hadd P hj hint hi),fun l => (hB P tors hi l).2⟩
+
+end Q484.Main
+

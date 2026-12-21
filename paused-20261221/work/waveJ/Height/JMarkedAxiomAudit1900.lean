@@ -1,0 +1,5 @@
+import JActualHeightMarkedMultiple
+import JActualHeightMarkedDerivative
+
+#print axioms Q484.Height.actualMarkedMultiple
+#print axioms Q484.Height.actualMarkedDerivative

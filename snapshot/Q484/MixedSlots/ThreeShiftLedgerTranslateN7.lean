@@ -1,0 +1,32 @@
+import Q484.MixedSlots.ThreeGridTowerSlotN7
+import Q484.MixedSlots.ThreeGridProjectionN6
+import Q484.MixedSlots.ThreeShiftFixedTranslateN7
+
+namespace Q484.ChartPhysical
+open Q484.Height Q484.JointCrystal Q484.Crystal.NeroFirstCopy Q484.MixedSlots
+attribute [local instance] jetAdditive
+
+theorem threeShiftLedgerTranslateN7 {I J A : Type} [Fintype I] [Fintype J]
+    {k d m n : ℕ} [NeZero (m^n)]
+    (w : J → Fin k → I × Fin 4) (first : Fin k) (e : Coord I J ≃ Fin d)
+    {K L M : Type} [Field K] [Field L] [Algebra K L]
+    [DecidableEq L] [Algebra L ℂ] [Field M] [Algebra K M] [Algebra M L]
+    [IsScalarTower K M L] [Normal K M]
+    {E : I × Fin 4 → WeierstrassCurve.Affine K} (c : ∀ a, CurveBetti (E a) L)
+    (t : Multiplicative (Fin d → ZMod (m^n)) ≃ A)
+    (U : (M ≃ₐ[K] M) →* (Matrix (Fin d) (Fin d) (ZMod (m^n)))ˣ)
+    (hU : ∀ γ : L ≃ₐ[K] L, (U (γ.restrictNormal M)).val =
+        physical w first (fun a => (c a).finiteMatrix (m^n) (NeZero.ne (m^n)) γ) e)
+    (γ : L ≃ₐ[K] L) (a : Label I J) (x y : Multiplicative (Fin d → ZMod (m^n))) :
+    threeShiftSlotProjN7 (m:=m) (k:=n) (threeGridSlotN6 e) a
+      (t.symm (threeGridAction t (U (γ.restrictNormal M)) (t (x+y)))) =
+    ((c (original w first a)).finiteMatrix (m^n) (NeZero.ne (m^n)) γ).mulVec
+      (threeShiftSlotProjN7 (m:=m) (k:=n) (threeGridSlotN6 e) a x +
+       threeShiftSlotProjN7 (m:=m) (k:=n) (threeGridSlotN6 e) a y) := by
+  rw [← map_add]
+  simp only [threeGridAction, Equiv.coe_fn_mk, Equiv.symm_apply_apply]
+  funext i
+  exact threeGridProjectionN6 w first e c U hU γ a (x+y).toAdd i
+
+#print axioms threeShiftLedgerTranslateN7
+end Q484.ChartPhysical

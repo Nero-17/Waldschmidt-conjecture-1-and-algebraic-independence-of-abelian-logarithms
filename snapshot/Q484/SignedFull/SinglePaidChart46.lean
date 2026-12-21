@@ -1,0 +1,151 @@
+import Q484.SignedFull.SingleTowerFrames83
+namespace Q484.CompareFull.Split
+open Q484.TraceNext Q484.Quant Q484.TraceFull Q484.HeightGrid Q484.Upper
+open Q484.Criterion Q484.Tensor Q484.Spectral Q484.Smooth Q484.Readout Real
+open Q484.Scales Q484.Corners Q484.Compression Q484.General Q484.MovingCompare
+open Q484.Arch Q484.Mixed Q484.ChartPhysical Q484.FourierCut Q484.Height Q484.Crystal MvPolynomial Matrix
+open Q484.Height.MarkedProjection Q484.Main Filter
+open scoped Classical
+set_option maxHeartbeats 1700000
+set_option maxRecDepth 16384
+set_option backward.isDefEq.respectTransparency true
+variable {I : Type} [LinearOrder I] [Fintype I] [Fintype (PairIndex I)]
+    [Fintype (Col I (PairIndex I))] [DecidableEq (Col I (PairIndex I))]
+    {H : I ⊕ (Fin 2 ⊕ Fin 2) → Type} [∀ i, Fintype (H i)] [∀ i, IsEmpty (H i)]
+    {r d d₀ : ℕ}
+local notation "J" => PairIndex I
+set_option synthInstance.maxSize 8192
+noncomputable section
+open Q484.Signed.Direct Q484.HeightDisk
+local instance diagPaidChart46 : DecidableEq (PairIndex I) := inferInstance
+open Q484.HeightFull Q484.JointCrystal
+theorem singlePaidChart46 {marks : I → Type} [∀ i,Fintype (marks i)] [Fintype (MarkParam I J)] [Nonempty (MarkParam I J)]
+    {E : ℝ} {target : Option ℝ} {K Cside C : ℝ}
+    (e : Fin d ≃ SingleCol I J) (idx : Fin d₀ ≃ Col I J) (row col : J → I)
+    (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
+    (u v : ℕ) {S : Type} [Fintype S] (U : S → Matrix (Fin 2) (Fin 2) ℂ)
+    (Ω : S → (ℂ × ℂ) ≃ₗ[ℂ] (ℂ × ℂ)) (hτ : ∀ s, (U s).det ≠ 0)
+    (hU : ∀ s, ∀ w : ℂ × ℂ, U s *ᵥ periodPair w = periodPair ((U s).det • (Ω s).symm w))
+    (hdet : ∀ s, (U s).det = 2 * Real.pi * Complex.I)
+    (periods : S → FW.Periods) (ha : ∀ s, (Ω s (1,0)).1 = (periods s).a)
+    (hb : ∀ s, (Ω s (0,1)).1 = (periods s).b)
+    (curve : S → EllipticChart H) (simple : ∀ s z, (curve s).S z = 0 → deriv (curve s).S z ≠ 0)
+    (zeros : ∀ s z, (curve s).S z = 0 → ∃ j, z = FW.period (periods s) j)
+    (n : ℕ) (hn : 0 < n) (hd : 0 < d) (hr : 0 < r) (hu : 41 ≤ u) (hv : 154 ≤ v)
+    (side : ((u+v+50:ℕ):ℝ) ≤ Cside) (cost : ((u+v+50:ℕ):ℝ) ≤ C)
+    (E₀ : WeierstrassCurve ℚ) (W T : PowerSeries ℚ)
+    (hw : LongWEquation E₀ W) (hflow : PowerSeries.derivative (PowerSeries.X*T) =
+      PowerSeries.subst (PowerSeries.X*T) (longField E₀ W))
+    {A₀ : PsiAxis I → Type} [Fintype (Unit × P A₀)] (axis : Sigma A₀ ≃ J)
+    (z₀ : I → ℚ) (b₀ a₀ : ℕ) (h₁ : b₀+8 ≤ a₀) (h₂ : a₀+4 ≤ u)
+    {seq Δ : ℕ → ℕ} (scale : PaperScale seq Δ)
+    {α Ccut : ℝ} (hα : 0 ≤ α) (hα' : α ≤ exponent d (2*r)) (hc₀ : 1 ≤ Ccut)
+    (loss : target.elim 2 (fun t => max (E+3) t + 4) ≤ (u:ℝ)) :
+    ∃ power : ℕ, ∀ᶠ i in atTop, let m := seq i
+    let D := (Δ i:ℝ)
+    ∀ [NeZero (m^(2*r))] [Nonempty (Fin ⌈(Q484.Scales.X m)^3⌉₊)],
+    let N := m^(2*r)
+    let R := smoothR m
+    let Y := Multiplicative (Fin d → ZMod N)
+    (2:ℝ)^30 * (2*d+2:ℕ) ≤ K →
+    ∀ {F B B₀ G₀ : Type} [Field F] [NumberField F] [AddCommGroup B] [AddCommGroup B₀] [AddCommGroup G₀]
+      (σ₀ : F →ₐ[ℚ] ℂ) (root : ZMod N ≃+ killedBy N (Additive Fˣ))
+      (β : killedBy N B ≃+ ZMod N × ZMod N) (coord : B → Fin 3 → F)
+      (β₀ : killedBy N B₀ ≃+ ZMod N × ZMod N)
+      (R₀ Q : G₀) (hQ : N • Q = R₀) (basis : killedBy N G₀ ≃+ TorsionCoords I N)
+      (base : G₀ →+ (I → B₀)) (mark : ∀ i, marks i → B₀)
+      (coords : ∀ z, (basis z).1 = coordinateKilledBy N I β₀ (torsionProjection N base z)),
+    let mult : N • (n • Q) = n • R₀ := (smul_comm N n Q).trans (congrArg (n • ·) hQ)
+    let ok := singleNodeRows e (n • R₀) (n • Q) mult basis β₀ (manyNodeDoubleGood base mark)
+    let proj := fun i => (Pi.evalAddMonoidHom (fun _ : I => B₀) i).comp base
+    ∃ (ζ : F) (χ : Y → Y →* Fˣ) (changeRoot : (F →ₐ[ℚ] ℂ) → (ZMod N ≃+ ZMod N))
+      (chart arch : Finset Y),
+      σ₀ ζ = ZMod.stdAddChar (1:ZMod N) ∧ ζ^N = 1 ∧ Function.Injective χ ∧
+      (∀ x y, (χ x y : F) = ζ ^ (dotProduct x.toAdd y.toAdd).val) ∧
+      ((root ((changeRoot σ₀).symm 1)).val.toMul : F) = ζ ∧
+      (∀ t, ((root t).val.toMul : F)^N = 1) ∧
+      (∀ (σ : F →ₐ[ℚ] ℂ) t, σ ((root t).val.toMul : F) =
+        Complex.exp ((↑(changeRoot σ t).val : ℂ) * (2 * Real.pi * Complex.I / (N:ℂ)))) ∧
+      chart.card * (2 * ⌊R⌋₊^40) ≤ Fintype.card Y ∧ (∀ y ∉ chart, ok y.toAdd) ∧
+      chart ⊆ arch ∧ (arch \ chart).card * N^2 ≤ (Fintype.card I + 2) * Fintype.card Y ∧
+      arch.card * ⌊R⌋₊^40 ≤ Fintype.card Y ∧
+      (∀ (β' : killedBy N B ≃+ ZMod N × ZMod N) (δ : ZMod N ≃+ ZMod N),
+        ∀ y ∉ arch, ∀ i, chosenGeneratorBase β'
+          (chosenBasisChange β β' δ ((y.toAdd ∘ e.symm) ∘ collapseCol)) i ≠ 0) ∧
+      (∀ {K C : Type} [AddCommGroup C]
+        [NontriviallyNormedField K] [CharZero K] [CompleteSpace K] [IsUltrametricDist K]
+        (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] K]
+        (hpN : ¬ p ∣ N) (P : B₀ →+ C) (inj : Function.Injective P)
+        (D : AddSubgroup C) (param : parameterDisk p K ≃+ D)
+        (size : Nat.card {a : C // N • a = 0} = N^2)
+        (small : ∀ i, base R₀ i ∈ D.comap P),
+      ∃ except : Finset Y, arch ⊆ except ∧ chart ⊆ except ∧
+        except.card * ⌊smoothR m⌋₊^40 ≤ 2 * Fintype.card Y ∧
+        ∀ y ∉ except, ∀ i, rankArchTorusRow (proj i) (D.comap P)
+          (orbitMarkedPoint (n • Q) basis ((y.toAdd ∘ e.symm) ∘ collapseCol)) ≠ 0) ∧
+    ∀ (L : ℕ) (_ : 1 ≤ L) (_ : L ≤ m^5) (x : MarkParam I J → Fin L)
+      (σ : F →ₐ[ℚ] ℂ) (s : S) {A : Type} [AddCommGroup A] (β' : killedBy N B ≃+ ZMod N × ZMod N)
+      (cop : n.Coprime N) (expE : (ℂ × ℂ) →+ A) (ι : B →+ A)
+      (period : ∀ w : ℤ × ℤ, ι (β'.symm ((w.1 : ZMod N),(w.2 : ZMod N))).val =
+        expE (Ω s ((w.1:ℂ)/N,(w.2:ℂ)/N)))
+      (hg : σ (algebraMap ℚ F (E₀.c₄/12)) = (curve s).g₂)
+      (hc : ∀ b z t, b ≠ 0 → expE (z,t) = ι b →
+        (curve s).S z ≠ 0 ∧ ∀ j : Fin 3, σ (coord b j) = ![t - (curve s).ζ z, (curve s).X z, (curve s).Y z] j),
+    let g₂ := algebraMap ℚ F (E₀.c₄/12)
+    let node := fun i => gridNode F (x i)
+    let diagMap := e.symm ∘ collapseCol ∘ idx
+    let point := fun t : Y => chosenGeneratorPoint idx β coord (fun b => ((root b).val.toMul : F))
+      (Multiplicative.ofAdd (t.toAdd ∘ diagMap))
+    let act := rank61SingleAct (I:=I) β β' (changeRoot σ) n cop
+    let hn₀ : (n:ℂ) ≠ 0 := by exact_mod_cast hn.ne'
+    let M := (2 * Real.pi * Complex.I : ℂ) •
+      ((singleMatrix (markedIncrementMatrix row col (fullPoint a (some x)) (n:ℂ) hn₀ (Ω s) (U s) (hτ s))).submatrix e e)ᵀ
+    let h₀ := fun j : Fin (2*r) → Fin d => eval node (coefficients row col r f a F (selectCol ∘ e ∘ j))
+    ∀ (letter : ((Fin (2*r) × Fin ⌈(Q484.Scales.X m)^3⌉₊) × BoundedFrequency d m) →
+        MvPolynomial (Unit × P A₀) F) (D₀ bits : ℕ) (G : ℝ),
+      (∀ t, (letter t).totalDegree ≤ D₀) →
+      (∀ (ψ : F →+* ℂ) t j, ‖ψ ((letter t).coeff j)‖ ≤ Real.exp G) →
+      (D₀:ℝ) ≤ (m:ℝ)*R^(b₀+7) → G + (bits:ℝ)*Real.log 2 ≤ (m:ℝ)*R^(b₀+7) →
+    let ξ := scalarSeries (longX W⁻¹ T E₀.b₂)
+    let cut := ⌈Ccut*precision α m (Δ i)⌉₊
+    let series := fun b w => psiChartSeries g₂ n row col
+      (PowerSeries.map (algebraMap ℚ F) ξ) axis (letter (b,w))
+    let q := fun b w => chosenPsiCut (chosenTotalTerms (series b w)) (chosenTotalCoeff (series b w))
+      chosenTotalIndex (fun j => algebraMap ℚ F (z₀ j)) cut
+    let left := fun b w => productJet (jetOrder m) (fun y : Y =>
+      rank61SingleSymbolic idx e row col (chosenGeneratorField (n:F) g₂) (point y) (q b w))
+    (∀ j, eval node (coefficients row col r f a F (selectCol ∘ e ∘ j)) = h₀ j) ∧
+    LocalModel D E target power K Cside C (orbitGridUnit e act)
+      (globalFullTransform (fun _ : Fin (2*r) => M) (fun j => σ (h₀ j))) σ.toRingHom divisionQ (fun _ => χ) h₀ ζ
+      (fun b w => (left b w).map (eval node)) := by
+  obtain ⟨power, frames⟩ := rank83SingleTowerFrames (marks:=marks) (E:=E) (target:=target)
+    (K:=K) (Cside:=Cside) (C:=C) e idx row col f a u v U Ω hτ hU hdet periods ha hb curve
+    simple zeros n hn hd hr hu hv side cost E₀ W T hw hflow axis z₀ b₀ a₀ h₁ h₂ scale hα hα' hc₀ loss
+  refine ⟨power, ?_⟩
+  filter_upwards [frames] with i run
+  intro m D nz ne N R Y hK F B B₀ G₀ _ _ _ _ _ σ₀ root β coord β₀ R₀ Q hQ basis base mark coords mult ok proj
+  obtain ⟨ζ,χ,changeRoot,chart,arch,hζ,hroot,hχ,hval,heq,hpow,hrr,hcard,valid,sub,count,
+    fee,good,recv,model⟩ :=
+    run hK σ₀ root β coord β₀ R₀ Q hQ basis base mark coords
+  refine ⟨ζ,χ,changeRoot,chart,arch,hζ,hroot,hχ,hval,heq,hpow,hrr,hcard,valid,sub,count,
+    fee,good,?_,?_⟩
+  · intro K' C' _ _ _ _ _ p _ _ hpN P inj D' param size small
+    obtain ⟨bad,_,hb',safe⟩ := recv (K:=K') p hpN P inj D' param size small
+    have hY : Fintype.card Y = (seq i ^ (2*r))^d := by
+      rw [Fintype.card_congr (Multiplicative.toAdd : Y ≃ (Fin d → ZMod (seq i^(2*r))))]
+      rw [Fintype.card_fun, ZMod.card, Fintype.card_fin]
+    refine ⟨arch ∪ bad, Finset.subset_union_left, sub.trans Finset.subset_union_left, ?_, ?_⟩
+    have hm : m = seq i := rfl
+    rw [hm]
+    · calc
+        _ ≤ (arch.card + bad.card) * ⌊smoothR m⌋₊^40 :=
+          Nat.mul_le_mul_right _ (Finset.card_union_le _ _)
+        _ ≤ _ := by simpa [m, hY, Nat.add_mul, two_mul] using (Nat.add_le_add fee hb')
+    · intro y hy
+      exact safe y (fun h => hy (Finset.mem_union.mpr (Or.inr h)))
+  · intro L hl hL x σ s A _ β' cop expE ι period hg hc g₂ node diagMap point act hn₀ M h₀
+      letter D₀ bits G hdeg hcoeff hD hG ξ cut series q left
+    exact ⟨fun _ => rfl, model L hl hL x σ s β' cop expE ι period hg hc letter D₀ bits G hdeg hcoeff hD hG⟩
+#print axioms singlePaidChart46
+end
+end Q484.CompareFull.Split

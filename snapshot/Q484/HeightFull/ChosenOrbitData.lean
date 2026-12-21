@@ -1,0 +1,87 @@
+import Q484.SignedFull.DirectChosenOrbitPrecise
+namespace Q484.HeightGrid.Direct
+open Q484.Signed Q484.Upper Q484.Smooth Q484.Compression Q484.Division IsDedekindDomain Q484.Height NumberField Q484.Crystal Q484.Readout Q484.Criterion Q484.Tensor Q484.Spectral MvPolynomial
+noncomputable section
+variable {I J : Type}
+variable [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+variable [Fintype (Col I J)] [DecidableEq (Col I J)]
+variable (row col : J → I) (r : ℕ) (f : MvPolynomial (MarkIndex I J) ℚ) (a : MarkIndex I J → ℤ)
+
+
+
+open Q484.Corners Q484.General Q484.TraceFull Q484.ExtensionsFull Q484.MovingCompare Q484.TraceNext Q484.CompareFull Q484.Quant Q484.Scales Filter Asymptotics
+set_option maxHeartbeats 12500000
+set_option maxRecDepth 16384
+set_option synthInstance.maxSize 8192
+open Q484.Signed.Direct
+open Q484.ReceivingFull
+set_option backward.isDefEq.respectTransparency true
+/-- Geometric and quantitative inputs on one orbit, before a test space is chosen. -/
+inductive ChosenOrbitData
+    (k d₀ eF eD : ℕ) (BF cW cM cA E b α₁ : ℝ)
+    {Base : Type} [Field Base] [NumberField Base]
+    (p : ℕ) [Fact p.Prime] (place : Ideal (𝓞 Base)) [place.IsMaximal]
+    [place.LiesOver (Ideal.span {(p : ℤ)})]
+    [(Ideal.span {(p : ℤ)}).IsMaximal] (L : Type) [Field L] [NumberField L] [Algebra L ℂ]
+    (x : MarkParam I J → ℚ_[p]) (m Δ : ℕ) (initial : ℝ) : Prop where
+  | mk {F : Type} [Field F] [NumberField F] [Algebra Base F]
+    [Algebra L F] [FiniteDimensional L F] [IsScalarTower ℚ L F] [IsGalois L F]
+    [Fintype (F ≃ₐ[L] F)] {event : (F ≃ₐ[L] F) → Prop}
+    {W₀ R prec : ℝ} (o : OrbitStream event (auxU k m) m eF W₀ R prec)
+    (d : ℕ) (hfield : (Module.finrank ℚ F : ℝ) + Q484.Division.rootDiscr F ≤ BF*(m:ℝ)^eF)
+    (hdGrid : d ≤ m^eD)
+
+    (letters : ↥(primesOverFinset place (𝓞 F)) → o.Ξ → Matrix o.X o.X (MvPolynomial (MarkParam I J) F))
+    {n deg len : ℕ}
+    (hdeg : n*(len*deg) + fixedDegree row col r f a ≤ d)
+    {den : Ideal (𝓞 F)}
+    (hlen : ∀ wt : sliceWords o.n o.l, (word wt).length ≤ n)
+    (degBound : ∀ v t i j, (letters v t i j).totalDegree ≤ deg)
+
+    (hl : ∀ t z, (o.digits t z).length ≤ len)
+    (hletters : ∀ v t i j, gridIdealClear den (letters v t i j))
+
+    (hden : den ≠ ⊥)
+    (M archM : ℝ) (hM : 0 ≤ M) (hdM : (deg:ℝ) ≤ archM)
+    (hArch : ∀ v (σ : F →ₐ[ℚ] ℂ) q x, ∑ y, nodeMass σ 1 (letters v q x y) ≤ (2:ℝ)^archM)
+
+    (hbb₁ : 20*W₀ ≤ ((m:ℝ)*(Δ:ℝ)^(2*exponent d₀ k))*(smoothR m)^cA) (harch₁ : archM ≤ ((m:ℝ)*(Δ:ℝ)^(2*exponent d₀ k))*(smoothR m)^cA)
+    (hM₀ : M ≤ (m:ℝ)*(smoothR m)^cM)
+
+    (pair : ∀ v l i j, localPair ((2:ℝ)^M) ((2:ℝ)^(-40*(Q484.Scales.precision α₁ m Δ))) (algebraMap F (receiveField F p place v) (o.Z l i j))
+      (eval ((algebraMap ℚ_[p] (receiveField F p place v)) ∘ x)
+        (MvPolynomial.map (algebraMap F (receiveField F p place v)) (letters v l i j))))
+
+    (imag : L) (hi : imag ^ 2 = -1)
+    [DecidablePred (pairedProlongation (F := F) L)]
+    (fw : Q484.Local.complexBallApproximation F)
+    (hdenCost : normalizedLogNorm den / Real.log 2 ≤ ((m:ℝ)*(Δ:ℝ)^(2*exponent d₀ k))*(smoothR m)^cA)
+    (hn₁ : n ≤ d₀^k*⌈(X m)^3⌉₊^k*gridS k m) (hl₁₀ : len ≤ k*(k*(3*2^k)))
+    {Γ : Type} (plane : PlanarInput Γ)
+    (hwidth : W₀*R ≤ (m:ℝ)*(smoothR m)^cW)
+    (size : ((o.n*o.l : ℕ):ℝ) + Real.logb 2 (Fintype.card (sliceData o.H o.n o.N₀ o.l)) ≤ ((auxU k m):ℝ)/2)
+    [Nonempty (↥(primesOverFinset place (𝓞 F)) × (MarkParam I J → Fin ((auxU k m)^100*d+1)) × (F →ₐ[L] ℂ))]
+
+    [Nonempty (Fin ⌈(X m)^3⌉₊)] [NeZero (m^k)]
+    (power : ℕ) (heightLoss loss Cside C₁ z : ℝ)
+    (S : AddSubgroup ((Fin k → Fin d₀) → ZMod (m^k)))
+    (hτ : ∀ a : L, o.τ (algebraMap L F a) = algebraMap L ℂ a)
+    (register : RealizedRegister (Base:=L) r m k d₀ power (Δ:ℝ) heightLoss loss Cside C₁ E z (b+4+6)
+      row col a o.H o.N₀ o.x o.digits (receiveField F p place)
+      (fun v => algebraMap F (receiveField F p place v))
+      (fun v => (algebraMap ℚ_[p] (receiveField F p place v)) ∘ x) letters o.Z
+      1 1 (fun _ => Equiv.refl o.X) (fun _ _ => 0) 0 1 1 M (Q484.Scales.precision α₁ m Δ))
+    (models : ∀ (v : ↥(primesOverFinset place (𝓞 F))) (j : MarkParam I J → Fin ((auxU k m)^100*d+1)) (g : F ≃ₐ[L] F),
+      ∃ (g₀ : (Matrix (Fin d₀) (Fin d₀) (ZMod (m^k)))ˣ) (direction : (Fin k → Fin d₀) → ℂ),
+        Four (relabelGroup g₀ S) (Δ:ℝ) heightLoss m direction ∧
+        Q484.CompareFull.Split.LocalizedLetters (Δ:ℝ) E (some (b+4+6)) power loss Cside C₁ S g₀ direction
+          (orbitEmbedding o.τ g).toRingHom o.X
+          (fun q => (letters v q).map (eval (fun a => gridNode F (j a)))) o.H o.n o.N₀ o.l)
+    (hsu : o.n*o.l ≤ (auxU k m))
+
+    (hrank : (o.r:ℝ) ≤ initial*Fintype.card o.X) (hradius : o.x = gridY m)
+    (hlen₀ : 1 ≤ len)
+
+end
+end Q484.HeightGrid.Direct
+

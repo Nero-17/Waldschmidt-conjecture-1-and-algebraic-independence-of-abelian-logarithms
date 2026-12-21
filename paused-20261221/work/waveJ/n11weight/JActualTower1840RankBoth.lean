@@ -1,0 +1,28 @@
+import JActualTower1814Forward
+namespace Q484.Curve
+open Module
+
+theorem tower1840RankBoth {F L : Type} {E G : Type*} [Field F] [Field L] [CharZero L] [Algebra F L] [AddCommGroup E] [Module L E]
+    [FiniteDimensional L E] [AddCommGroup G] (H : AddSubgroup G) (logMap : G →+ E)
+    {J : Type*} [Fintype J] (B : J → Type*) [∀ j, Fintype (B j)] (r a : J → ℕ)
+    (R : ∀ j, B j → E →ₗ[L] (Fin (a j) → L))
+    (M : ∀ j, Matrix (Fin (r j)) (Fin (a j)) L)
+    (e : ∀ j, (Fin (r j) ⊕ Fin (a j - r j)) ≃ Fin (a j))
+    (generic : AlgebraicIndependent F (fun s : Σ j, Fin (r j) × Fin (a j) =>
+      M s.1 s.2.1 s.2.2))
+    (D : J → Type*) [∀ j, AddCommGroup (D j)]
+    (embed : (∀ i : Σ j, B j, D i.1) →+ H) [Finite (H ⧸ embed.range)]
+    (factorLog : ∀ j, D j →+ (Fin (a j) → L))
+    (factorBasis : ∀ j, Fin (r j) → D j)
+    (rows : ∀ j k, factorLog j (factorBasis j k) = M j k)
+    (split : ∀ u j b, R j b (logMap (embed u).val) = factorLog j (u ⟨j,b⟩))
+    (generate : ∀ j (y : D j), ∃ n : ℕ, 0 < n ∧ ∃ z : Fin (r j) → ℤ,
+      n • y = ∑ k, z k • factorBasis j k) :
+    (∀ y ∈ H, ∀ j b, R j b (logMap y) ∈ Submodule.span L (Set.range fun k => M j k)) ∧
+    (∑ j, Fintype.card (B j) * r j) ≤
+      finrank L (Submodule.span L (logMap '' (H : Set G))) := by
+  exact ⟨tower1814Forward H logMap B r a R M D embed factorLog factorBasis rows split generate,
+    tower1752Dual H logMap B r a R M e generic D embed factorLog factorBasis rows split⟩
+
+#print axioms tower1840RankBoth
+end Q484.Curve

@@ -1,0 +1,26 @@
+import JU31Frame
+namespace Q484.Unnumbered
+open Real Filter Asymptotics Q484.Spectral
+
+theorem coherent_frequent_frame_contradiction {ι : Type*} {l : Filter ι} (h E B : ι → ℕ)
+    (hh : Tendsto h l atTop) (r : ι → ℝ)
+    (hr : r =o[l] (fun i => (h i : ℝ)))
+    (he : ∀ᶠ i in l, (E i : ℝ) = (2 : ℝ) ^ ((h i : ℝ) + r i))
+    (k : ℕ) (K : ℝ)
+    (hb : ∀ᶠ i in l, (B i : ℝ) ≤ (E i : ℝ) * (K * (h i : ℝ)^k))
+    {δ : ℝ} (hd : 0 < δ)
+    (C Z accelerated F : ∀ i, Matrix (Fin (2^(E i))) (Fin (2^(E i))) ℝ)
+    (frame : ∀ᶠ i in l, Z i = 1 + F i)
+    (den : ∀ᶠ i in l, ∀ u v, ∃ b ≤ B i, ∃ a : ℤ, (2:ℝ)^b * C i u v = a)
+    (first : ∀ᶠ i in l, ∀ u v, ∃ a : ℤ, |Z i u v - accelerated i u v - C i u v -
+      (2:ℝ)^(100*E i) * a| ≤ 1/(2:ℝ)^(100*E i))
+    (second : ∀ᶠ i in l, ∀ u v, ∃ b : ℤ, |F i u v - accelerated i u v -
+      (2:ℝ)^(20*E i) * b| ≤ 1/(2:ℝ)^(19*E i))
+    (save : ∃ᶠ i in l, C i ≠ 0 → sSup (Set.range (fun q : RealSpectrumN6 =>
+        2 * (log (q.value (C i)) / log 2))) ≤ 2 * (E i : ℝ) - δ * E i / 2) : False := by
+  apply u31_frame_contradiction h E B hh r hr he k K hb hd
+  refine (save.and_eventually (frame.and (den.and (first.and second)))).mono ?_
+  rintro i ⟨hs, hf, hdC, h₁, h₂⟩
+  exact ⟨C i, Z i, accelerated i, F i, hf, hdC, h₁, h₂, hs⟩
+
+end Q484.Unnumbered

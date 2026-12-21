@@ -1,0 +1,121 @@
+import Q484.SingleCrystal.ChainWindowLetters
+import Q484.JointCrystal.ManyNodeWindowDimensions
+namespace Q484.JointCrystal
+open Q484.PositiveSection
+open Q484.Quant Q484.Spectral Q484.MovingCompare Q484.Corners
+open Q484.Upper Q484.Height Q484.Crystal Q484.General
+open Q484.Main (sampledIndex integralSolutions)
+open Q484.Readout Q484.Smooth Q484.Scales Q484.Compression Q484.Stopping Q484.Tensor Filter
+open scoped Classical
+set_option maxHeartbeats 3500000
+set_option synthInstance.maxHeartbeats 400000
+set_option Elab.async false
+set_option maxRecDepth 8192
+set_option synthInstance.maxSize 8192
+set_option backward.isDefEq.respectTransparency true
+
+
+
+open Q484.CompareFull Q484.Mixed
+theorem chainWindowEvent {I : Type} [LinearOrder I] [Fintype (Col I (PairIndex I))]
+    [DecidableEq (Col I (PairIndex I))] {d k : ℕ}
+    (h : Fin d ≃ Col I (PairIndex I))
+    (u v₀ : Matrix (Fin 2) (Fin 2) ℂ)
+    (mark : MarkIndex I (PairIndex I) → ℂ) (cross : Cross I (PairIndex I) ℂ)
+    {seq deg : ℕ → ℕ} (scale : PaperScale seq deg)
+    (a C : ℝ) (d₀ exponent cc : ℕ) (hk : 2 ≤ k) (hd : 0 < d)
+    (hd₀ : k+75 ≤ windowPhysicalDegree d₀) (he : 29 ≤ exponent)
+    (B : ℝ) (hB : 1 ≤ B)
+    (A : Fin k → Matrix (Fin d) (Fin d) ℂ) (hAM : ∀ i, A i * curveBoxBasis h u v₀ mark cross = 1)
+    (hM : ∀ i j, ‖curveBoxBasis h u v₀ mark cross i j‖ ≤ B) (hA : ∀ a i j, ‖A a i j‖ ≤ B) :
+    ∀ᶠ i in atTop,
+      let m := seq i
+      let D := deg i
+      ∀ [NeZero (m^k)] [Nonempty (Fin ⌈X m^3⌉₊)]
+    {K K₀ : Type} [Field K₀] [NumberField K₀] [Field K] [NumberField K] [Algebra K₀ K]
+    [IsScalarTower ℚ K₀ K] [FiniteDimensional K₀ K] [IsGalois K₀ K] [Fintype (K ≃ₐ[K₀] K)]
+    (S₀ : AddSubgroup ((Fin k → Col I (PairIndex I)) → ZMod (m^k)))
+    (σ : (K ≃ₐ[K₀] K) →* CoordinateAut (Fin k → Col I (PairIndex I)) (m^k))
+    (event : (K ≃ₐ[K₀] K) → Prop) (hindex : S₀.index = m),
+
+      let N := m^k
+      let R := smoothR m
+      let β := Fin ⌈X m^3⌉₊
+      let J := jetOrder m
+      let J₀ := m*⌈R⌉₊^(k+65)
+      let side := ⌊(m:ℝ)*(D:ℝ)^(2*a)*R^C⌋₊
+      let Wmax := (2:ℝ)^((m:ℝ)*R^((d₀+10:ℕ):ℝ))
+      let tol := (2:ℝ)^(-3*precision a m D)
+      let M := fun _ : Fin k => curveBoxBasis h u v₀ mark cross
+      let direction := pureCoordinates k (jetDirection I (PairIndex I) ℂ ∘ h)
+      let k₃ := k*(⌈X m^3⌉₊*d)
+      let m₁ := d^k*⌈X m^3⌉₊^k
+      let s := gridS k m
+      let e := Equiv.arrowCongr (Equiv.refl (Fin k)) h
+      let P₀ := allowedLabels β (S₀.map (targetEquiv N e).toAddMonoidHom : Set _)
+      let G := Multiplicative (Fin d → ZMod N)
+      let full := collapsedFull (↥((fullSelectionIndices (Fin k) (β × Fin d))ᶜ)) (Fin k → β)
+      let Ξ := (Fin (m₁*s) × Bool) × ((Fin k → ℤ) ⊕ Finset (Fin k))
+      let P₁ := ↥((fullSelectionIndices (Fin k) (β × Fin d))ᶜ)
+      let T := Fin (m₁*s) × Bool
+
+      let cutoff := ⌈precision 0 m D * R ^ ((windowPhysicalDegree d₀+1:ℕ):ℝ)⌉₊
+      let ε := (1/2:ℝ)^(cutoff/4)
+      ∃ (order : Fin k₃ ≃ Fin k × β × Fin d) (slot : T → Fin k ↪ Fin k₃),
+      ∀ (τ : K →ₐ[ℚ] ℂ) (ii : K₀)
+        (hii : τ (algebraMap K₀ K ii) = Complex.I)
+        (base : (Fin k × β) × BoundedFrequency d m → Matrix (JetIndex d J₀ × G) (JetIndex d J₀ × G) K)
+        (input : CurveShiftInput m exponent cc R base)
+        (bad : ℕ) (B₀ : ℝ) (hb : bad * ⌊R⌋₊^40 ≤ 2 * Fintype.card G)
+        (hB₀ : 1 ≤ B₀) (hbound : B₀+1 ≤ (2:ℝ)^((m:ℝ)*R^(windowPhysicalDegree d₀-4)))
+        (ζ : K) (hz : ζ ^ N = 1) (hζ : τ ζ = ZMod.stdAddChar (1 : ZMod N)),
+      (∀ (pick : Ξ × (Fin k × β) → (Fin k × β) × BoundedFrequency d m),
+      ∃ (χ₀ : G → G →* Kˣ) , Function.Injective χ₀ ∧
+        (∀ a b, χ₀ (a*b) = χ₀ a * χ₀ b) ∧
+        ∃
+        (w : ↥(allSelections (Fin k) (β × Fin d)) → P₁ ⊕ (Fin k → β) → K),
+        ( ∀ i j, τ (w i j) = expandMatrix (fullSelectionIndices (Fin k) (β × Fin d))
+          (fullDirectionMatrix β direction) i j) ∧
+        ( ∀ i j, ((1:ℕ):K) * w i j ∈ (integralClosure ℤ K).toSubring) ∧
+        ( ∀ ψ : K →+* ℂ, ∀ i j, ‖ψ (w i j)‖ ≤ 1) ∧
+      let χ := fun _ : Fin k × β => χ₀
+      let Z := letterBlocks (G := G) P₀ full m J J₀ (towerLetter slot) towerSign (fun p => base (pick p)) w χ ζ divisionQ
+      (∀ (p : Fin k → β × Fin d) (z : Fin k → ℤ), (∀ a, (z a).natAbs ≤ m) →
+        let Z₀ := globalShiftIdeal τ.toRingHom J₀ χ divisionQ divisionQ_bijective (fun a => M a.1) order
+          (activeShift (activeEmbedding order p) z)
+        (∀ a i j, ‖Z₀ a i j‖ ≤ B₀) ∧
+        ∀ a, ∃ L E' : Matrix (JetIndex d J₀ × G) (JetIndex d J₀ × G) ℂ,
+          (base (a,activeFrequency order p z a)).map τ.toRingHom = Z₀ a + L + E' ∧ L.rank ≤ bad * (jetIndices d J₀).card ∧
+            ∀ i j, ‖E' i j‖ ≤ ε) ∧
+      (∀ g, event g →
+        let Sg := S₀.map (σ g).toAddEquiv.toAddMonoidHom
+        BoxStageInput (k := k₃) (m := m) (J := J) (J₀ := J₀) (G := G)
+          (Equiv.arrowCongr (Equiv.refl (Fin k)) h) Sg P₀ (orbitEmbedding τ g).toRingHom
+          M direction side ⌈R⌉₊ tol Z Wmax)) →
+      WindowLetters h u v₀ mark cross a C d₀ exponent cc m D S₀ σ event := by
+  filter_upwards [manyNodeWindowDimensions scale hk hd, eventually_physicalInput scale hk hd hd₀ hB,
+    scale.m_top.eventually (eventually_ge_atTop 1),
+    (smooth_top.comp scale.m_top).eventually (eventually_ge_atTop (max 4 (cc:ℝ)))] with i dim run hm hr
+  intro m D nz ne K K₀ _ _ _ _ _ _ _ _ _ S₀ σ event hindex
+  intro N R β J J₀ side Wmax tol M direction k₃ m₁ s e P₀ G full Ξ P₁ T cutoff ε
+  let order : Fin k₃ ≃ Fin k × β × Fin d := (Fintype.equivFinOfCardEq (by
+    simp only [Fintype.card_prod,Fintype.card_fin,k₃,β])).symm
+  let coord : Fin m₁ ≃ ↥full × (Fin k → Col I (PairIndex I)) := (Fintype.equivFinOfCardEq (by
+    simp only [full,collapsedFull,Fintype.card_prod,Fintype.card_coe,Finset.card_map,
+      Finset.card_univ,Fintype.card_fun,Fintype.card_fin,← Fintype.card_congr h,β,m₁]
+    exact Nat.mul_comm _ _)).symm
+  let slot := fun t : T => activeEmbedding order (targetGridKey e coord (gridActive t))
+  obtain ⟨H,row,col,idx,hH,hsize,hX,hs₀,b₀,sl,hb₀,⟨data⟩⟩ := dim e order S₀ hindex
+  have hJ : 0 < J₀ := Nat.mul_pos hm (pow_pos (Nat.ceil_pos.mpr (smoothR_pos m)) _)
+  refine ⟨order,slot,?_⟩
+  intro τ ii hii base input bad B₀ hb hB₀ hbound ζ hz hζ supply
+  let pick := fun l : Ξ × (Fin k × β) =>
+    (l.2, activeFrequency (m := m) order (targetGridKey e coord (gridActive l.1.1))
+      (Sum.elim id (fun _ => 0) l.1.2) l.2)
+  obtain ⟨χ₀,hi,hmul,w,hw,hint,hall,hs,box⟩ := supply pick
+  exact chainWindowLetters h u v₀ mark cross a C d₀ exponent cc m D S₀ σ event
+    τ ii hii idx row col hH hsize hX hs₀ hb₀ data coord order slot B run A hAM (fun _ => hM) hA
+    hJ hm he ((le_max_left _ _).trans hr) ((le_max_right _ _).trans hr) base input bad B₀ hb
+    hB₀ hbound ζ hz hζ χ₀ hi hmul w hw hint hall hs box
+#print axioms chainWindowEvent
+end Q484.JointCrystal

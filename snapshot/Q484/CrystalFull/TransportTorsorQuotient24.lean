@@ -1,0 +1,110 @@
+import Q484.CrystalFull.TransportTorsorMerge24
+import Q484.CrystalFull.TransportLiftSquareFactor
+import Q484.CrystalFull.TransportPowerKillTwin
+import Q484.CrystalFull.TransportLiftSquareHenselCharts
+namespace Q484.Crystal
+universe u
+set_option maxHeartbeats 7000000
+set_option backward.isDefEq.respectTransparency true
+variable {R K : Type u} [CommRing R] [CommRing K] [Algebra R K]
+theorem transport_reference_quotient24 {I : Ideal R} (g : DividedPowers I) (m : R)
+    (hm : I = Ideal.span {m}) {p n : ℕ} (hp : p.Prime) (hn : (p:R)^n = 0)
+    (W : WeierstrassCurve.Affine R) [W.IsElliptic] (T : WeierstrassCurve.Affine R) [T.IsElliptic]
+    {k : Type u} [CommRing k] [Algebra k K] (E F : WeierstrassCurve.Affine k)
+    (eq : E.map (algebraMap k K) = (W.map (algebraMap R K)))
+    (eqT : F.map (algebraMap k K) = T.map (algebraMap R K))
+    (sur : Function.Surjective (algebraMap R K))
+    (nil : ∀ z, algebraMap R K z = 0 → IsNilpotent z)
+    (ker : RingHom.ker (algebraMap R K) ≤ I)
+   {V JW U S : Type u} [CommRing V] [CommRing JW]
+  [CommRing U] [CommRing S]
+  [Algebra R V] [Algebra R JW]
+  [Algebra R U] [Algebra R S]
+  [Algebra W.CoordinateRing JW] [Algebra (pdInfinityRing W) JW] [Algebra V JW] [Algebra (pdAffineIntersection W) JW] [Algebra (pdInfinityRing W) V]
+  [IsScalarTower R W.CoordinateRing JW] [IsScalarTower R (pdInfinityRing W) JW] [IsScalarTower R V JW]
+  [IsScalarTower R (pdAffineIntersection W) JW] [IsScalarTower R (pdInfinityRing W) V]
+  [IsScalarTower W.CoordinateRing (pdAffineIntersection W) JW] [IsScalarTower (pdInfinityRing W) (pdAffineIntersection W) JW] [IsScalarTower (pdInfinityRing W) V JW]
+  [Algebra V S] [Algebra W.CoordinateRing S] [Algebra U S] [Algebra JW S] [Algebra W.CoordinateRing U]
+  [IsScalarTower R V S] [IsScalarTower R W.CoordinateRing S] [IsScalarTower R U S]
+  [IsScalarTower R JW S] [IsScalarTower R W.CoordinateRing U]
+  [IsScalarTower V JW S] [IsScalarTower W.CoordinateRing JW S] [IsScalarTower W.CoordinateRing U S]
+   {V₀ JW₀ U₀ S₀ : Type u} [CommRing V₀] [CommRing JW₀]
+  [CommRing U₀] [CommRing S₀]
+  [Algebra K V₀] [Algebra K JW₀]
+  [Algebra K U₀] [Algebra K S₀]
+  [Algebra (W.map (algebraMap R K)).CoordinateRing JW₀] [Algebra (pdInfinityRing (W.map (algebraMap R K))) JW₀] [Algebra V₀ JW₀] [Algebra (pdAffineIntersection (W.map (algebraMap R K))) JW₀] [Algebra (pdInfinityRing (W.map (algebraMap R K))) V₀]
+  [IsScalarTower K (W.map (algebraMap R K)).CoordinateRing JW₀] [IsScalarTower K (pdInfinityRing (W.map (algebraMap R K))) JW₀] [IsScalarTower K V₀ JW₀]
+  [IsScalarTower K (pdAffineIntersection (W.map (algebraMap R K))) JW₀] [IsScalarTower K (pdInfinityRing (W.map (algebraMap R K))) V₀]
+  [IsScalarTower (W.map (algebraMap R K)).CoordinateRing (pdAffineIntersection (W.map (algebraMap R K))) JW₀] [IsScalarTower (pdInfinityRing (W.map (algebraMap R K))) (pdAffineIntersection (W.map (algebraMap R K))) JW₀] [IsScalarTower (pdInfinityRing (W.map (algebraMap R K))) V₀ JW₀]
+  [Algebra V₀ S₀] [Algebra (W.map (algebraMap R K)).CoordinateRing S₀] [Algebra U₀ S₀] [Algebra JW₀ S₀] [Algebra (W.map (algebraMap R K)).CoordinateRing U₀]
+  [IsScalarTower K V₀ S₀] [IsScalarTower K (W.map (algebraMap R K)).CoordinateRing S₀] [IsScalarTower K U₀ S₀]
+  [IsScalarTower K JW₀ S₀] [IsScalarTower K (W.map (algebraMap R K)).CoordinateRing U₀]
+  [IsScalarTower V₀ JW₀ S₀] [IsScalarTower (W.map (algebraMap R K)).CoordinateRing JW₀ S₀] [IsScalarTower (W.map (algebraMap R K)).CoordinateRing U₀ S₀]
+   {V₁ JW₁ U₁ S₁ : Type u} [CommRing V₁] [CommRing JW₁]
+  [CommRing U₁] [CommRing S₁]
+  [Algebra k V₁] [Algebra k JW₁]
+  [Algebra k U₁] [Algebra k S₁]
+  [Algebra E.CoordinateRing JW₁] [Algebra (pdInfinityRing E) JW₁] [Algebra V₁ JW₁] [Algebra (pdAffineIntersection E) JW₁] [Algebra (pdInfinityRing E) V₁]
+  [IsScalarTower k E.CoordinateRing JW₁] [IsScalarTower k (pdInfinityRing E) JW₁] [IsScalarTower k V₁ JW₁]
+  [IsScalarTower k (pdAffineIntersection E) JW₁] [IsScalarTower k (pdInfinityRing E) V₁]
+  [IsScalarTower E.CoordinateRing (pdAffineIntersection E) JW₁] [IsScalarTower (pdInfinityRing E) (pdAffineIntersection E) JW₁] [IsScalarTower (pdInfinityRing E) V₁ JW₁]
+  [Algebra V₁ S₁] [Algebra E.CoordinateRing S₁] [Algebra U₁ S₁] [Algebra JW₁ S₁] [Algebra E.CoordinateRing U₁]
+  [IsScalarTower k V₁ S₁] [IsScalarTower k E.CoordinateRing S₁] [IsScalarTower k U₁ S₁]
+  [IsScalarTower k JW₁ S₁] [IsScalarTower k E.CoordinateRing U₁]
+  [IsScalarTower V₁ JW₁ S₁] [IsScalarTower E.CoordinateRing JW₁ S₁] [IsScalarTower E.CoordinateRing U₁ S₁]
+
+    [Algebra R U₀] [Algebra R V₀] [Algebra R S₀]
+    [IsScalarTower R K U₀] [IsScalarTower R K V₀] [IsScalarTower R K S₀]
+    [IsScalarTower R (W.map (algebraMap R K)).CoordinateRing U₀] [IsScalarTower R (W.map (algebraMap R K)).CoordinateRing S₀]
+    [IsScalarTower R (pdInfinityRing (W.map (algebraMap R K))) V₀]
+    [Algebra k U₀] [Algebra k V₀] [Algebra k S₀]
+    [IsScalarTower k K U₀] [IsScalarTower k K V₀] [IsScalarTower k K S₀]
+    [IsScalarTower k (W.map (algebraMap R K)).CoordinateRing U₀] [IsScalarTower k (W.map (algebraMap R K)).CoordinateRing S₀]
+    [IsScalarTower k (pdInfinityRing (W.map (algebraMap R K))) V₀]
+    (d : W.CoordinateRing) (b : pdInfinityRing W) (h : W.CoordinateRing)
+    (d₁ : E.CoordinateRing) (b₁ : pdInfinityRing E) (h₁ : E.CoordinateRing)
+    (hd : (traceCurveExtension E K).affine d₁ ≍ (traceCurveExtension W K).affine d)
+    (hb : (traceCurveExtension E K).infinity b₁ ≍ (traceCurveExtension W K).infinity b)
+    (hh : (traceCurveExtension E K).affine h₁ ≍ (traceCurveExtension W K).affine h)
+    [IsLocalization.Away d U] [IsLocalization.Away b V] [IsLocalization.Away h S]
+    [IsLocalization.Away d₁ U₁] [IsLocalization.Away b₁ V₁] [IsLocalization.Away h₁ S₁]
+    [IsLocalization.Away ((traceCurveExtension W K).affine d) U₀]
+    [IsLocalization.Away ((traceCurveExtension W K).infinity b) V₀]
+    [IsLocalization.Away ((traceCurveExtension W K).affine h) S₀]
+    (wl : F.CoordinateRing →ₐ[k] U₁) (wr : pdInfinityRing F →ₐ[k] V₁)
+    (wh : pdAffineIntersection F →ₐ[k] S₁)
+    (wu : ∀ x, wh (algebraMap F.CoordinateRing (pdAffineIntersection F) x) = algebraMap U₁ S₁ (wl x))
+    (wv : ∀ x, wh (traceTransportOverlapMap F x) = algebraMap V₁ S₁ (wr x)) :
+    ∃ (w : PrimitiveCover R T.CoordinateRing (pdInfinityRing T) (pdAffineIntersection T)
+        U V S PUnit.{u+1} PUnit.{u+1} (ULift.{u} Bool))
+      (gu : U₁ →+* U ⧸ (I.map (algebraMap R U))) (gv : V₁ →+* V ⧸ (I.map (algebraMap R V))),
+      w.realized g (p^n) ∧
+      (∀ z r, algebraMap k K z = algebraMap R K r →
+        gu (algebraMap E.CoordinateRing U₁ (algebraMap k E.CoordinateRing z)) = Ideal.Quotient.mk _ (algebraMap R U r)) ∧
+      (∀ i, gu (algebraMap E.CoordinateRing U₁ (![traceFrobX E,traceFrobY E] i)) =
+        Ideal.Quotient.mk _ (algebraMap W.CoordinateRing U (![traceFrobX W,traceFrobY W] i))) ∧
+      (∀ i, gu (wl (![traceFrobX F,traceFrobY F] i)) =
+        Ideal.Quotient.mk _ (w.left.f PUnit.unit (![traceFrobX T,traceFrobY T] i))) ∧
+      (∀ z r, algebraMap k K z = algebraMap R K r →
+        gv (algebraMap (pdInfinityRing E) V₁ (algebraMap k (pdInfinityRing E) z)) = Ideal.Quotient.mk _ (algebraMap R V r)) ∧
+      (∀ i, gv (algebraMap (pdInfinityRing E) V₁ (![traceFrobT E,traceFrobZ E] i)) =
+        Ideal.Quotient.mk _ (algebraMap (pdInfinityRing W) V (![traceFrobT W,traceFrobZ W] i))) ∧
+      (∀ i, gv (wr (![traceFrobT F,traceFrobZ F] i)) =
+        Ideal.Quotient.mk _ (w.right.f PUnit.unit (![traceFrobT T,traceFrobZ T] i)))
+
+    := by
+  obtain ⟨w,a,v,gu,gv,real,sa,ka,cu,xu,yu,sv,kv,cv,xv,yv⟩ :=
+    transport_reference_merge24 (JW:=JW) (JW₀:=JW₀) (JW₁:=JW₁)
+      (U:=U) (V:=V) (S:=S) (U₀:=U₀) (V₀:=V₀) (S₀:=S₀)
+      g m hm hp hn W T E F eq eqT sur nil ker d b h d₁ b₁ h₁ hd hb hh wl wr wh wu wv
+  obtain ⟨l,hl⟩ := transport_level_factor I a sa ka
+  obtain ⟨r,hr⟩ := transport_level_factor I v sv kv
+  refine ⟨w,l.comp gu.toRingHom,r.comp gv.toRingHom,real,?_,?_,?_,?_,?_,?_⟩
+  · exact fun z t e => (congrArg l (cu z t e)).trans (hl _)
+  · exact fun i => (congrArg l (xu i)).trans (hl _)
+  · exact fun i => (congrArg l (yu i)).trans (hl _)
+  · exact fun z t e => (congrArg r (cv z t e)).trans (hr _)
+  · exact fun i => (congrArg r (xv i)).trans (hr _)
+  · exact fun i => (congrArg r (yv i)).trans (hr _)
+#print axioms transport_reference_quotient24
+end Q484.Crystal

@@ -1,0 +1,111 @@
+import Q484.HeightFull.GridUniformGauss
+import Q484.HeightFull.VectorDiskExtract
+open scoped Classical
+namespace Q484.Height.MarkedProjection
+open Q484.Crystal Q484.CrystalFull PowerSeries Q484.HeightGrid Q484.HeightDisk WeierstrassCurve.Affine SigmaPeriods
+set_option maxHeartbeats 3000000
+variable {K L I R D : Type} [NormedField K] [CharZero K] [NontriviallyNormedField L] [CharZero L]
+  [CompleteSpace L] [IsUltrametricDist L] [Field D] [Algebra D K] [DecidableEq K] [Algebra K ℂ]
+  {J : R → Type} {n : ℕ} (C₀ : WeierstrassCurve.Affine D)
+local notation "Pt" => Point (C₀.baseChange K)
+theorem gridPhysicalGauss (p : ℕ) [hp : Fact p.Prime] [NormedAlgebra ℚ_[p] L]
+    (g : K →+* L) (M : WeierstrassCurve K) (Λ : PeriodPair)
+    (H : EllipticChart J) (A : FrameForms J n)
+    (ex : H.X = Λ.weierstrassP) (ey : H.Y = Λ.derivWeierstrassP)
+    {r : ℂ → ℂ} (d : SlopeDisc H.S r H.X H.Y H.ζ ⊤)
+    (zero : ∀ w ∈ Λ.lattice, H.S w = 0)
+    (dz : ∀ w, H.S w ≠ 0 → HasDerivAt H.ζ (-Λ.weierstrassP w) w)
+    (hf₂ : algebraMap K ℂ (M.c₄/12) = Λ.g₂) (hf₃ : algebraMap K ℂ (M.c₆/216) = Λ.g₃)
+    (u : ℂ →+ Point ((C₀.baseChange K).baseChange ℂ))
+    (aff : ∀ t, H.S t ≠ 0 → ∃ he, u t = Point.some (H.X t) (H.Y t/2) he)
+    (zeroes : ∀ z, H.S z = 0 ↔ u z = 0)
+    {periods η : ℤ × ℤ →+ ℂ} (h : SigmaPeriods H.S periods η)
+    (period : ∀ a, u (periods a) = 0)
+    (row : I → R) (point : I → Fin n → ℂ)
+    (m : I → ℕ) (N : ℕ) (Q : I → R → Pt) (P : ∀ i, J i → Pt)
+    (B : I → R → K) (c : I → ∀ i, J i → K)
+    (grid : ∀ i, GridValues (algebraMap K ℂ) (gridPhysical C₀ (m i) N (Q i) P (B i) (c i)) A H (point i))
+    {k : Type} [Field k] [DecidableEq k] (D₀ : WeierstrassCurve k)
+    (e : killedBy N M.toAffine.Point ≃+ killedBy N D₀.toAffine.Point)
+
+    (pos : 0 < N) (cop : ¬ p ∣ N)
+    (card : Nat.card {P : D₀.toAffine.Point // N • P = 0} = N^2)
+    [Countable K] (size : Cardinal.mk L ≤ Cardinal.mk ℂ)
+    [(M.map g).IsElliptic]
+    (h1 : ‖g M.a₁‖ ≤ 1) (h2 : ‖g M.a₂‖ ≤ 1) (h3 : ‖g M.a₃‖ ≤ 1)
+    (h4 : ‖g M.a₄‖ ≤ 1) (h6 : ‖g M.a₆‖ ≤ 1)
+    (surj : Function.Surjective u) (lat : ∀ z, u z = 0 ↔ z ∈ Λ.lattice)
+    {G V₀ : Type} [AddCommGroup G] [AddCommGroup V₀] [Module ℚ V₀]
+    (ρ : G →+ (M.map g).toAffine.Point) (onto : Function.Surjective ρ) (key : ρ.ker ≃+ V₀)
+    (mark : G → L)
+    (chord : ∀ P Q, mark (P+Q) = mark P + mark Q - longDiskSlope (M.map g) (ρ P) (ρ Q))
+    (Y Z : I → G) (div : ∀ i, N • Y i = m i • Z i)
+    (hy : ∀ i, ∃ (x y : L) (h : (M.map g).toAffine.Nonsingular x y),
+      ρ (Y i) = .some x y h ∧ ‖x‖ < (p:ℝ)^12)
+    (hz : ∀ i, (ρ (Z i) = 0 ∧ ‖mark (Z i)‖ ≤ ((p:ℝ)^6)⁻¹) ∨
+      ∃ (x y : L) (h : (M.map g).toAffine.Nonsingular x y),
+        ρ (Z i) = .some x y h ∧ (p:ℝ)^20 ≤ ‖x‖ ∧
+          ‖mark (Z i) - y/x - (M.map g).a₁/2‖ ≤ ((p:ℝ)^6)⁻¹)
+    [M.IsElliptic] [(C₀.baseChange K).IsElliptic]
+    (s1 : (C₀.baseChange K).a₁ = 0) (s2 : (C₀.baseChange K).a₂ = 0)
+    (s3 : (C₀.baseChange K).a₃ = 0) (s4 : (C₀.baseChange K).a₄ = -M.c₄/48)
+    (s6 : (C₀.baseChange K).a₆ = -M.c₆/864)
+    (matchY : ∀ i, ρ (Y i) = jetPointMap M g
+      ((gridModelEquiv M.toAffine (C₀.baseChange K) s1 s2 s3 s4 s6).symm (Q i (row i))))
+    (matchB : ∀ i, g (B i (row i)) = mark (Y i))
+    (target : (M.map g).toAffine.Point)
+    (large : (p:ℝ)^12 ≤ ‖affineCoords (M.map g).toAffine target false‖) :
+    ∃ W T : PowerSeries L, LongWEquation (M.map g) W ∧
+    derivative (X*T) = PowerSeries.subst (X*T) (longField (M.map g) W) ∧
+    ∃ δ : I → parameterDisk p L, (∀ i, ρ (Z i) = longGroupPoint (M.map g) W T (δ i).val) ∧
+    (∀ i, ‖mark (Z i) + longL (M.map g) W T (δ i).val‖ ≤ ((p:ℝ)^6)⁻¹) ∧
+    let U := affineCoords (M.map g).toAffine target false
+    let v := affineCoords (M.map g).toAffine target true
+    let E := M.map g
+    let a := fun i => (longDivisionParam p N cop (δ i) (m i)).val
+    let c' := fun i => (m i:L)*(mark (Z i) + longL E W T (δ i).val)/(N:L)
+    ∃ (β : D₀.toAffine.Point → K) (R₀ : I → D₀.toAffine.Point),
+    JetModelSlopeLaw D₀ M e β ∧ (∀ i, N • R₀ i = 0 ∧ R₀ i ≠ 0) ∧
+    (∀ i, ρ (Y i) = jetPointMap M g (jetLabelPoint e (R₀ i)) + longGroupPoint E W T (a i)) ∧
+    let r₁ := fun i => affineCoords M.toAffine (jetLabelPoint e (R₀ i)) false
+    let r₂ := fun i => affineCoords M.toAffine (jetLabelPoint e (R₀ i)) true
+    let X' := fun i => g (r₁ i + M.b₂/12)
+    let Y' := fun i => g (2*r₂ i + M.a₁*r₁ i + M.a₃)
+    let B' := fun i => g (β (R₀ i))
+    let X₀ := fun i => initialX (X' i) (Y' i) (B' i) (g (M.c₄/12))
+    let Y₀ := fun i => initialY (X' i) (Y' i) (B' i) (g (M.c₄/12))
+    let B₀ := fun i => initialB (X' i) (Y' i) (B' i) (g (M.c₄/12))
+    let x := fun i => gridAffineX C₀ (Q i (row i))
+    let y := fun i => gridAffineY C₀ (Q i (row i))
+    let b := fun i => B i (row i)
+    let z := fun i => A.z (row i) (point i)
+    let t := fun i => A.t (row i) (point i)
+    ∃ q : L, ‖q‖ ≤ ((p:ℝ)^6)⁻¹ ∧ q ≠ 0 ∧
+    let F' := longX W⁻¹ T E.b₂
+    let V := fun i => hValue (initialH F' (g (x i)) (g (y i)) (g (b i)) (g (M.c₄/12))) q
+    let xq := U + E.b₂/12
+    let yq := 2*v + E.a₁*U + E.a₃
+    let s := -2*xq/yq
+    (∀ i, let D' := scalarSeries F' *
+      hExpSeries (hJetKernel (jetShift (X₀ i) (a i)) (jetShiftB (B₀ i) (a i) (c' i) 0))
+      V i = hValue D' q ∧ V i * hValue D'⁻¹ q = 1 ∧
+      ∀ n : ℕ, ‖coeff n D'‖ * (((p:ℝ)^6)⁻¹)^n ≤ ((p:ℝ)⁻¹)^n ∧
+        ‖coeff n D'⁻¹‖ * (((p:ℝ)^6)⁻¹)^n ≤ ((p:ℝ)⁻¹)^n) ∧
+    (∀ i, V i = hValue (sSeries F') q / hValue (sigmaSeries F') q *
+      NormedSpace.exp (hValue (hJetKernel (jetShift (X₀ i) (a i))
+        (jetShiftB (B₀ i) (a i) (c' i) 0)) q)) ∧
+    (∀ i, ‖V i‖ = 1) ∧
+    (∀ i j k a, z k = z i + z j + periods a → t k = t i + t j + η a →
+      let m := g (b i) + g (b j) - g (b k) + (g (y k)-yq)/(2*(g (x k)-xq))
+      g (x k) ≠ xq ∧ s ≠ 0 ∧ m ≠ 0 ∧ V k = V i * V j / (-s * m)) ∧
+    (∀ i j a, z j = -z i + periods a → t j = -t i + η a →
+      xq ≠ g (x i) ∧ s ≠ 0 ∧ V j = s^2 * (xq-g (x i)) / V i) := by
+  obtain ⟨W,T,hw,hflow,H₀,φ,agree,δ,hr,outside,small⟩ :=
+    vectorDiskExtract p (M.map g) h1 h2 h3 h4 h6 (ρ ∘ Y) (ρ ∘ Z) (mark ∘ Z) hy hz
+  refine ⟨W,T,hw,hflow,δ,fun i => (hr i).trans (agree (δ i)),small,?_⟩
+  exact gridUniformGauss C₀ p g M Λ H A ex ey d zero dz hf₂ hf₃ u aff zeroes
+    h period row point m N Q P B c grid D₀ e pos cop card size W T
+    h1 h2 h3 h4 h6 hw hflow surj lat H₀ φ agree ρ onto key mark chord
+    Y Z div δ hr outside small s1 s2 s3 s4 s6 matchY matchB target large
+#print axioms gridPhysicalGauss
+end Q484.Height.MarkedProjection

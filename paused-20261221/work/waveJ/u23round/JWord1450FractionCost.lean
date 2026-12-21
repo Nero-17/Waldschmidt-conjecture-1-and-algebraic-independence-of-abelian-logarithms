@@ -1,0 +1,34 @@
+import JWord1450Cost
+import JWord1450Fraction
+namespace Q484.TraceFull
+open NumberField Q484.Local Q484.Smooth
+open scoped Classical NumberField
+variable {X U F A : Type} [Fintype X] [DecidableEq X] [Nonempty X] [Field F] [NumberField F]
+
+theorem word1450_fraction_cost (letters : U → Matrix X X F) (s : Finset A)
+    (coeff : A → F) (digits : A → List U) (corr : Matrix X X F)
+    (m : ℕ) (hlen : ∀ a ∈ s, (digits a).length ≤ m)
+    (D : Ideal (𝓞 F)) (hne : D ≠ ⊥) (d a h : ℝ) (ha : 0 ≤ a) (hh : 0 ≤ h)
+    (hd : normalizedLogNorm D ≤ d * Real.log 2)
+    (hk : ((1 + s.card * (Fintype.card X) ^ m : ℕ) : ℝ) ≤ (2 : ℝ) ^ a)
+    (hl : ∀ u i j, IdealClears D (letters u i j) ∧
+      ∀ σ : F →ₐ[ℚ] ℂ, ‖σ (letters u i j)‖ ≤ (2 : ℝ) ^ h)
+    (hc : ∀ r ∈ s, ∃ b c : 𝓞 F, algebraMap (𝓞 F) F c ≠ 0 ∧ D ≤ Ideal.span {c} ∧
+      algebraMap (𝓞 F) F c * coeff r = algebraMap (𝓞 F) F b ∧
+      ∀ σ : F →ₐ[ℚ] ℂ, ‖σ (algebraMap (𝓞 F) F b)‖ ≤ ‖σ (algebraMap (𝓞 F) F c)‖ * (2 : ℝ) ^ h)
+    (hr : ∀ i j, ∃ b c : 𝓞 F, algebraMap (𝓞 F) F c ≠ 0 ∧ D ≤ Ideal.span {c} ∧
+      algebraMap (𝓞 F) F c * corr i j = algebraMap (𝓞 F) F b ∧
+      ∀ σ : F →ₐ[ℚ] ℂ, ‖σ (algebraMap (𝓞 F) F b)‖ ≤ ‖σ (algebraMap (𝓞 F) F c)‖ * (2 : ℝ) ^ h) :
+    let M := (∑ r ∈ s, coeff r • ((digits r).map letters).prod) + corr
+    ∃ G : Ideal (𝓞 F), G ≠ ⊥ ∧ (∀ i j, IdealClears G (M i j)) ∧
+      ∀ (σ : F →ₐ[ℚ] ℂ) i j, normalizedLogNorm G / Real.log 2 +
+        Real.logb 2 (max 1 ‖σ (M i j)‖) ≤
+          (((m + 2 : ℕ) : ℝ) * d + (a + ((m + 2 : ℕ) : ℝ) * h)) := by
+  refine word1450_cost letters s coeff digits corr m hlen D hne d a h ha hh hd hk hl ?_ ?_
+  · intro r hmem
+    obtain ⟨b,c,hn,hle,he,hb⟩ := hc r hmem
+    exact word1450_fraction D _ b c hn hle he h hb
+  · intro i j
+    obtain ⟨b,c,hn,hle,he,hb⟩ := hr i j
+    exact word1450_fraction D _ b c hn hle he h hb
+end Q484.TraceFull
