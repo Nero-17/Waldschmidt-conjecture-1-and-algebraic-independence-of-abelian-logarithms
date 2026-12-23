@@ -1,0 +1,101 @@
+import Q484.OneEquation.AllPrimesHeightStopping
+import U28CanonicalOrdinary
+open Q484.Unnumbered20
+namespace Q484.OneEquation
+open Q484.NodeVary
+open Q484.General Q484.Upper Q484.Readout Asymptotics Q484.MovingCompare
+open Q484.Scales Q484.Stopping Q484.Main Q484.Criterion Filter Finset Module MvPolynomial
+open scoped Classical
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8000
+
+open Q484.CompareFull Q484.Spectral Q484.Perimeter Q484.TraceNext Q484.OnePlaceFull Q484.TraceComplex Q484.ExtensionsFull Q484.Quant Q484.TraceFull Q484.HeightGrid Q484.Smooth Q484.Corners Q484.Compression
+theorem n13Flux (extension : n6SpectralExtension n6CompleteTargets n6CatTargets)
+    (boundary : n6PricedBoundary n6CompleteTargets) :
+    fixedTerminalFlux ordinaryTargets := u28OrdinaryFlux extension boundary
+
+theorem n13FluxStopping (extension : n6SpectralExtension n6CompleteTargets n6CatTargets)
+    (boundary : n6PricedBoundary n6CompleteTargets) :
+∀ (k : ℕ) {d₀ : ℕ} {θ : Type} [Fintype θ] [DecidableEq θ]
+    (T : Matrix (Fin d₀) (Fin d₀) (MvPolynomial θ ℚ)) (h : Fin d₀ → ℂ)
+    (hT : T.det ≠ 0) (e : Fin d₀)
+    {p : ℕ}
+    (he : h e ≠ 0)
+    (hprime : p.Prime)
+    {K : Type} [Field K] [NumberField K]
+    (hk : 2 ≤ k) (ef : ℕ)
+    (seed : ∃ cost, (Q484.Tensor.probeEuclideanTarget cost).ordinary)
+    (power : ℕ) (K₁ C₁ : ℝ) (hC₁ : 0 ≤ C₁)
+    (u T₁ A₁ C₂ : ℝ) (hT₁ : 49 ≤ T₁) (hu : 45 ≤ u),
+    let d := d₀^k
+    let b := 100*d*k
+    let pool := fun r j => primeWindowSet (window b r j)
+    let c₁ := ((2*(k+65):ℕ):ℝ)
+    let z := max (10*c₁) (u+3)
+    let E₁ := 2*(2*(z+1)+1)
+    ∃ (den : ℕ) (L : Matrix (Fin d₀) (Fin d₀) (MvPolynomial θ ℤ)), 0 < den ∧
+      (∀ x y, MvPolynomial.map (Int.castRingHom ℚ) (L x y) = den • T x y) ∧
+    ∃ j q : ℕ → ℕ, Tendsto (fun r => stageSize d (level b d r) (j r)) atTop atTop ∧
+      Tendsto (fun r => Q484.Scales.degree b r (j r)) atTop atTop ∧
+      (∀ᶠ r in atTop, Q484.General.DenseSelectedAt (fun _ => e) (fun x => ∏ j, h (x j)) (symmetryForms (Fin d₀) k) k p b d r (j r) (q r) (pool r (j r))) ∧
+      PaperScale (fun r => sampledIndex (Q484.General.stageSystem (fun x => ∏ i, h (x i))
+        (symmetryForms (Fin d₀) k) d (level b d) (cutoff b) r (j r)) (pool r (j r)) (q r))
+        (fun r => degree b r (j r)) ∧
+      ((fun r => Real.log ((2:ℝ)^Q484.Scales.count b r (j r))) =o[atTop]
+        (fun r => Real.log (degree b r (j r) : ℝ))) ∧
+    ∀ {E : ℕ → Type} [∀ r, Field (E r)] [∀ r, NumberField (E r)]
+    [∀ r, Algebra K (E r)] [∀ r, IsScalarTower ℚ K (E r)]
+    [∀ r, FiniteDimensional K (E r)] [∀ r, IsGalois K (E r)]
+    [∀ r, Fintype (E r ≃ₐ[K] E r)],
+    let P := fun r => pool r (j r)
+
+    let F := fun r => Q484.General.stageSystem (fun x => ∏ i, h (x i)) (symmetryForms (Fin d₀) k) d (level b d) (cutoff b) r (j r)
+
+    let W := fun r (p : ↥(P r)) => reducedEquationLattice p.val (F r)
+    ∀ (B : ∀ r, ∀ p : ↥(P r), Submodule (ZMod p.val) ((Fin k → (Fin d₀)) → ZMod p.val))
+      [∀ r, ∀ p : ↥(P r), Fintype (B r p →ₗ[ZMod p.val] W r p)]
+      (hcpl : ∀ r, ∀ p : ↥(P r), IsCompl (W r p) (B r p))
+      (ρ : ∀ r, ∀ p : ↥(P r), (E r ≃ₐ[K] E r) →*
+        (((Fin k → (Fin d₀)) → ZMod p.val) ≃ₗ[ZMod p.val] ((Fin k → (Fin d₀)) → ZMod p.val))),
+      (∀ u : θ → ℤ, ∀ᶠ r in atTop, ∀ p : ↥(P r),
+        ((L.map (eval u)).det : ZMod p.val) ≠ 0 →
+        ∃ (g : (E r ≃ₐ[K] E r)) (M : Matrix (Fin d₀) (Fin d₀) (ZMod p.val)) (c : ZMod p.val),
+          (L.map (eval u)).map (Int.castRingHom (ZMod p.val)) = c • M ∧
+          ∀ v, ρ r p g v = (tensorMatrix k M).mulVec v) →
+      (let m := fun r => sampledIndex (F r) (P r) (q r)
+       let N := fun r => (m r)^k
+       ∀ᶠ r in atTop, ∀ [NeZero (N r)] (haux : q r ∣ N r)
+        (hdv : ∀ l : ↥(P r), l.val ∣ N r)
+        (z : ∀ l : ↥(P r), B r l →ₗ[ZMod l.val] W r l),
+        ∃ g : (E r ≃ₐ[K] E r) → (Matrix (Fin d₀) (Fin d₀) (ZMod (N r)))ˣ,
+          (∀ γ l v, residueMap (Fin k → Fin d₀) (hdv l)
+            (Q484.Tensor.tensorRelabel k (g γ) v) =
+              ρ r l γ (residueMap (Fin k → Fin d₀) (hdv l) v)) ∧
+          let S := samplingSubgroup (fun _ => e) (P r) haux hdv
+            (fun l => pulledGraph (hcpl r l) (z l))
+          ShiftAt K (E r) k d₀ (m r) (degree b r (j r):ℝ) ef power E₁ K₁ C₁ (u+1) T₁ A₁ C₂ S g h ∨
+          ShiftAt K (E r) k d₀ (m r) (degree b r (j r):ℝ) ef power E₁ K₁ C₁ (u+1) T₁ A₁ C₂ S (fun γ => g γ⁻¹) h) →
+    ∃ R : ℕ → ℕ, Tendsto R atTop atTop ∧
+      Tendsto (fun n => stageSize d (level b d (R n)) (j (R n))) atTop atTop ∧
+      Tendsto (fun n => degree b (R n) (j (R n))) atTop atTop ∧
+      ((fun n => Real.log ((2:ℝ)^Q484.Scales.count b (R n) (j (R n)))) =o[atTop]
+        (fun n => Real.log (degree b (R n) (j (R n)) : ℝ))) ∧
+      ∀ᶠ n in atTop,
+        (let V := equationSpace ℚ (F (R n))
+         0 < finrank ℤ (Q484.MovingCompare.lattice V) ∧
+         ∃ t : ℕ, ∃ basis : Module.Basis (Fin t) ℤ (Q484.MovingCompare.lattice V),
+           (∀ i y, |(basis i : (Fin k → Fin d₀) → ℤ) y| ≤
+             (2:ℤ)^Q484.Scales.count b (R n) (j (R n))) ∧
+           V = Submodule.span ℚ (Set.range fun i => fun y =>
+             ((basis i : (Fin k → Fin d₀) → ℤ) y : ℚ))) ∧
+        StoppedAt T h k p (stageSize d (level b d (R n)) (j (R n)))
+        (degree b (R n) (j (R n))) (sampledIndex (F (R n)) (P (R n)) (q (R n))) (F (R n)) ∧
+        Metric.infDist (WithLp.toLp 2 (fun x : Fin k → Fin d₀ => ∏ i, h (x i)) :
+          EuclideanSpace ℂ (Fin k → Fin d₀))
+          (complexSpace (equationSpace ℚ (F (R n))) : Set _) ≤
+          ((2:ℝ)^((stageSize d (level b d (R n)) (j (R n)))^5))⁻¹ := by
+  intro k d₀ θ ft de T h hT e p he hprime K fld nf hk ef
+  exact @height_stopping_all_primes k d₀ θ ft de T h hT e p he hprime K fld nf hk ef
+    (n13Flux extension boundary)
+#print axioms n13FluxStopping
+end Q484.OneEquation
